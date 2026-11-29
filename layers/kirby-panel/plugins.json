@@ -5,7 +5,7 @@
   },
   "copilot": {
     "repository": "https://github.com/kirby-tools/kirby-copilot.git",
-    "ref": "01e4dc558a94fa2ccc3efa625b84d18c25705820"
+    "ref": "6bfbf6055cff997893fd74c3ce5f5af4fd018a43"
   },
   "deploy-trigger": {
     "repository": "https://github.com/johannschopplich/kirby-deploy-trigger.git",
