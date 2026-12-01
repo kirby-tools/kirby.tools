@@ -1,67 +1,64 @@
 <script setup lang="ts">
 // Tools run as if the user had chosen Always allow, so no approval card shows.
 // Spacing takes Tailwind's steps rather than claude.ai's pixels.
-import type { ChatEntry } from "~/composables/exhibition-chat";
+import type { ChatEntry } from '~/composables/exhibition-chat'
 
 const props = defineProps<{
-  entries: ChatEntry[];
-  composer: string;
-  isPlaying?: boolean;
-  canFollowLinks?: boolean;
-}>();
+  entries: ChatEntry[]
+  composer: string
+  isPlaying?: boolean
+  canFollowLinks?: boolean
+}>()
 
-const emit = defineEmits<{ link: [href: string] }>();
+const emit = defineEmits<{ link: [href: string] }>()
 
-const thread = useTemplateRef<HTMLElement>("thread");
-const footer = useTemplateRef<HTMLElement>("footer");
+const thread = useTemplateRef<HTMLElement>('thread')
+const footer = useTemplateRef<HTMLElement>('footer')
 
 // The working indicator shows while the agent has the turn and hasn't begun
 // its reply.
 const isWorking = computed(
-  () =>
-    props.isPlaying && !props.composer && props.entries.at(-1)?.kind !== "text",
-);
+  () => props.isPlaying && !props.composer && props.entries.at(-1)?.kind !== 'text',
+)
 
 // Rows of the agent's work sit close together; a message starts a new block.
 function spacingClass(index: number) {
-  if (index === 0) return "";
-  const isRow = (kind?: ChatEntry["kind"]) =>
-    kind === "think" || kind === "tool";
-  return isRow(props.entries[index]?.kind) &&
-    isRow(props.entries[index - 1]?.kind)
-    ? "mt-2"
-    : "mt-4";
+  if (index === 0) return ''
+  const isRow = (kind?: ChatEntry['kind']) => kind === 'think' || kind === 'tool'
+  return isRow(props.entries[index]?.kind) && isRow(props.entries[index - 1]?.kind)
+    ? 'mt-2'
+    : 'mt-4'
 }
 
 // Follows the reply as it grows, as claude.ai does, until the reader scrolls
 // back; scrolling to the end again, or a Replay, resumes it.
-let isFollowing = true;
+let isFollowing = true
 
 function scrollToEnd() {
-  if (!isFollowing || !thread.value) return;
-  thread.value.scrollTo({ top: thread.value.scrollHeight });
+  if (!isFollowing || !thread.value) return
+  thread.value.scrollTo({ top: thread.value.scrollHeight })
 }
 
 useEventListener(
   thread,
-  "scroll",
+  'scroll',
   () => {
-    const { scrollHeight, scrollTop, clientHeight } = thread.value!;
-    isFollowing = scrollHeight - scrollTop - clientHeight < 2;
+    const { scrollHeight, scrollTop, clientHeight } = thread.value!
+    isFollowing = scrollHeight - scrollTop - clientHeight < 2
   },
   { passive: true },
-);
+)
 watch(
   () => props.entries,
   (entries) => {
-    if (!entries.length) isFollowing = true;
-    nextTick(scrollToEnd);
+    if (!entries.length) isFollowing = true
+    nextTick(scrollToEnd)
   },
   { deep: true },
-);
+)
 // Showing the tab again resizes the thread; a wrapping composer only grows
 // its content, so the composer is observed too.
-useResizeObserver([thread, footer], scrollToEnd);
+useResizeObserver([thread, footer], scrollToEnd)
 </script>
 
 <template>
@@ -172,16 +169,12 @@ useResizeObserver([thread, footer], scrollToEnd);
         >
           <p
             class="min-h-10 px-2 pt-1 text-sm/6 whitespace-pre-wrap"
-            :class="
-              composer ? 'after:-me-px after:border-e' : 'text-(--client-dim)'
-            "
+            :class="composer ? 'after:-me-px after:border-e' : 'text-(--client-dim)'"
           >
-            {{ composer || "Reply to Claude…" }}
+            {{ composer || 'Reply to Claude…' }}
           </p>
           <div class="flex items-center gap-2">
-            <span
-              class="flex size-8 items-center justify-center rounded-[8px] text-(--client-dim)"
-            >
+            <span class="flex size-8 items-center justify-center rounded-[8px] text-(--client-dim)">
               <UIcon name="i-ri-add-line" class="size-4" />
             </span>
             <span class="ms-auto text-xs text-(--client-dim)">Opus 5.5</span>
@@ -206,7 +199,7 @@ useResizeObserver([thread, footer], scrollToEnd);
 /* claude.ai's palette, close to its light and dark UI. The dark JSON colors
    are measured from claude.ai. */
 .exhibition-chat,
-.exhibition-window-tab[data-kind="claude"] {
+.exhibition-window-tab[data-kind='claude'] {
   --client-back: rgb(250 249 245);
   --client-text: rgb(20 20 19);
   --client-dim: rgb(115 114 108);
@@ -223,12 +216,10 @@ useResizeObserver([thread, footer], scrollToEnd);
   --client-json-string: rgb(60 120 30);
   --client-json-literal: rgb(30 100 190);
   --client-json-punctuation: rgb(90 90 86);
-  --client-font:
-    ui-sans-serif, -apple-system, system-ui, "Segoe UI", Helvetica, Arial,
-    sans-serif;
+  --client-font: ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif;
 }
 
-.dark :is(.exhibition-chat, .exhibition-window-tab[data-kind="claude"]) {
+.dark :is(.exhibition-chat, .exhibition-window-tab[data-kind='claude']) {
   --client-back: rgb(21 21 21);
   --client-text: rgb(240 239 236);
   --client-dim: rgb(156 154 146);

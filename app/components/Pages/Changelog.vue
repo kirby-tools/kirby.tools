@@ -1,31 +1,31 @@
 <script setup lang="ts">
-import type { ChangelogCollectionItem } from "@nuxt/content";
+import type { ChangelogCollectionItem } from '@nuxt/content'
 defineProps<{
-  page: ChangelogCollectionItem;
-}>();
+  page: ChangelogCollectionItem
+}>()
 
-const { copy, copied } = useClipboard();
-const { productId, product } = useProduct();
+const { copy, copied } = useClipboard()
+const { productId, product } = useProduct()
 
 if (!productId.value || !product.value) {
   throw createError({
     statusCode: 404,
-    statusMessage: "Page not found",
+    statusMessage: 'Page not found',
     fatal: true,
-  });
+  })
 }
 
-const { composerPackage, githubRepo } = product.value;
+const { composerPackage, githubRepo } = product.value
 
-const { data: versions } = await useProductVersions(productId);
+const { data: versions } = await useProductVersions(productId)
 
-const latestVersion = computed(() => versions.value?.[0]);
+const latestVersion = computed(() => versions.value?.[0])
 
 const latestReleaseUrl = computed(() =>
   latestVersion.value
     ? `https://github.com/${githubRepo}/releases/tag/${latestVersion.value.title}`
     : undefined,
-);
+)
 </script>
 
 <template>
@@ -95,8 +95,7 @@ const latestReleaseUrl = computed(() =>
             header: 'border-b border-default pb-4',
             title: '-mt-1 text-3xl',
             date: 'font-mono text-xs/9 text-highlighted',
-            indicator:
-              'sticky top-0 -mt-16 pt-16 sm:-mt-24 sm:pt-24 lg:-mt-32 lg:pt-32',
+            indicator: 'sticky top-0 -mt-16 pt-16 sm:-mt-24 sm:pt-24 lg:-mt-32 lg:pt-32',
           }"
         >
           <template #body>

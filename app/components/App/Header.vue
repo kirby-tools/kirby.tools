@@ -1,61 +1,53 @@
 <script setup lang="ts">
-import type { ContentNavigationItem } from "@nuxt/content";
-import type { NavigationMenuItem } from "@nuxt/ui";
-import { withoutTrailingSlash } from "ufo";
-import {
-  PRODUCT_LIST,
-  productChangelogPath,
-  productDocsPath,
-  productPath,
-} from "#shared/products";
+import type { ContentNavigationItem } from '@nuxt/content'
+import type { NavigationMenuItem } from '@nuxt/ui'
+import { withoutTrailingSlash } from 'ufo'
+import { PRODUCT_LIST, productChangelogPath, productDocsPath, productPath } from '#shared/products'
 
-const route = useRoute();
-const { productId, product } = useProduct();
+const route = useRoute()
+const { productId, product } = useProduct()
 
-const headerProducts = PRODUCT_LIST.filter((listed) => listed.id !== "helpers");
+const headerProducts = PRODUCT_LIST.filter((listed) => listed.id !== 'helpers')
 
-const isCommercialProduct = computed(
-  () => product.value?.license === "commercial",
-);
+const isCommercialProduct = computed(() => product.value?.license === 'commercial')
 
-const isProductSwitcherOpen = ref(false);
-const openNavigationValue = ref("");
+const isProductSwitcherOpen = ref(false)
+const openNavigationValue = ref('')
 
 // Close on navigation rather than on click, so a click that opens a new tab or window keeps the grid open.
 watch(
   () => route.fullPath,
   () => {
-    isProductSwitcherOpen.value = false;
-    openNavigationValue.value = "";
+    isProductSwitcherOpen.value = false
+    openNavigationValue.value = ''
   },
-);
+)
 
-const { data: docsNavigation } = await useDocsNavigation();
-const { data: version } = await useLatestProductVersion(productId);
+const { data: docsNavigation } = await useDocsNavigation()
+const { data: version } = await useLatestProductVersion(productId)
 
 const navigationItems = computed<NavigationMenuItem[]>(() =>
   product.value && productId.value
     ? [
         {
-          label: "Features",
+          label: 'Features',
           to: productPath(productId.value),
-          active:
-            withoutTrailingSlash(route.path) === productPath(productId.value),
+          active: withoutTrailingSlash(route.path) === productPath(productId.value),
         },
         {
-          label: "Documentation",
+          label: 'Documentation',
           to: productDocsPath(productId.value),
           active: route.path.startsWith(`/docs/${productId.value}`),
         },
         ...(version.value
           ? [
               {
-                label: "Changelog",
+                label: 'Changelog',
                 to: productChangelogPath(productId.value),
                 badge: {
                   label: version.value.title,
-                  color: "primary" as const,
-                  variant: "soft" as const,
+                  color: 'primary' as const,
+                  variant: 'soft' as const,
                 },
               },
             ]
@@ -63,31 +55,31 @@ const navigationItems = computed<NavigationMenuItem[]>(() =>
         ...(product.value.playground
           ? [
               {
-                label: "Playground",
+                label: 'Playground',
                 to: product.value.playground,
-                target: "_blank",
+                target: '_blank',
               },
             ]
           : []),
       ]
     : [
         {
-          label: "Plugins",
-          slot: "plugins" as const,
+          label: 'Plugins',
+          slot: 'plugins' as const,
         },
         {
-          label: "Blog",
-          to: "/blog",
+          label: 'Blog',
+          to: '/blog',
         },
       ],
-);
+)
 
 const mobileNavigation = computed<ContentNavigationItem[]>(() => {
   if (!product.value || !productId.value) {
     return [
       {
-        title: "Plugins",
-        path: "/",
+        title: 'Plugins',
+        path: '/',
         children: headerProducts.map((listed) => ({
           title: listed.label,
           path: productPath(listed.id),
@@ -95,50 +87,50 @@ const mobileNavigation = computed<ContentNavigationItem[]>(() => {
         })),
       },
       {
-        title: "Resources",
-        path: "/blog",
-        children: [{ title: "Blog", path: "/blog", icon: "i-ri-article-line" }],
+        title: 'Resources',
+        path: '/blog',
+        children: [{ title: 'Blog', path: '/blog', icon: 'i-ri-article-line' }],
       },
-    ];
+    ]
   }
 
-  const id = productId.value;
+  const id = productId.value
 
   return [
     {
       title: product.value.label,
       path: productPath(id),
       children: [
-        { title: "Features", path: productPath(id), icon: "i-ri-shapes-line" },
+        { title: 'Features', path: productPath(id), icon: 'i-ri-shapes-line' },
         {
-          title: "Documentation",
+          title: 'Documentation',
           path: productDocsPath(id),
-          icon: "i-ri-book-2-line",
+          icon: 'i-ri-book-2-line',
         },
         ...(version.value
           ? [
               {
                 title: `Changelog ${version.value.title}`,
                 path: productChangelogPath(id),
-                icon: "i-ri-download-line",
+                icon: 'i-ri-download-line',
               },
             ]
           : []),
         ...(product.value.playground
           ? [
               {
-                title: "Playground",
+                title: 'Playground',
                 path: product.value.playground,
-                icon: "i-ri-play-circle-line",
-                target: "_blank",
+                icon: 'i-ri-play-circle-line',
+                target: '_blank',
               },
             ]
           : []),
       ],
     },
     ...(docsNavigation.value ?? []),
-  ];
-});
+  ]
+})
 </script>
 
 <template>
@@ -154,15 +146,8 @@ const mobileNavigation = computed<ContentNavigationItem[]>(() => {
       </NuxtLink>
 
       <template v-if="product">
-        <span
-          class="ms-2.5 h-5 w-px rotate-20 bg-(--ui-border-accented)"
-          aria-hidden="true"
-        />
-        <UPopover
-          v-model:open="isProductSwitcherOpen"
-          :modal="false"
-          :content="{ align: 'start' }"
-        >
+        <span class="ms-2.5 h-5 w-px rotate-20 bg-(--ui-border-accented)" aria-hidden="true" />
+        <UPopover v-model:open="isProductSwitcherOpen" :modal="false" :content="{ align: 'start' }">
           <UButton
             :icon="product.icon"
             :label="product.label"
@@ -188,9 +173,7 @@ const mobileNavigation = computed<ContentNavigationItem[]>(() => {
       <UContentSearchButton v-if="!product" class="max-lg:hidden" />
       <UButton
         label="Hub"
-        :trailing-icon="
-          isCommercialProduct ? undefined : 'i-ri-arrow-right-line'
-        "
+        :trailing-icon="isCommercialProduct ? undefined : 'i-ri-arrow-right-line'"
         color="neutral"
         variant="ghost"
         to="https://hub.kirby.tools"

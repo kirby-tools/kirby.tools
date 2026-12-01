@@ -1,9 +1,9 @@
 <script setup lang="ts">
-const isInert = inject(panelMockInertKey, false);
+const isInert = inject(panelMockInertKey, false)
 // Copilot appends to the `text` blocks, which a Crop would hide below saved
 // ones.
-const page = useExhibitionPage(isInert ? {} : { text: [], description: "" });
-const typedLength = ref(0);
+const page = useExhibitionPage(isInert ? {} : { text: [], description: '' })
+const typedLength = ref(0)
 const {
   cursor,
   isPending,
@@ -15,52 +15,50 @@ const {
   hasReaderOpenedDialog,
   closeDialog,
   restart,
-} = useScene("copilot", page, [
-  { click: "Copilot" },
+} = useScene('copilot', page, [
+  { click: 'Copilot' },
   { run: typePrompt },
-  { click: "Fields" },
-  { click: "Text" },
-  { click: "Description" },
-  { click: "Generate" },
-]);
+  { click: 'Fields' },
+  { click: 'Text' },
+  { click: 'Description' },
+  { click: 'Generate' },
+])
 const {
   isGenerating,
   generate,
   abort: abortGeneration,
-} = useSceneGeneration(page, openNotification);
+} = useSceneGeneration(page, openNotification)
 
 const userPrompt = computed(() =>
   isPending.value ? COPILOT_PROMPT.slice(0, typedLength.value) : COPILOT_PROMPT,
-);
-const preview = computed(() =>
-  userPrompt.value.replace("{title}", page.content.value.title),
-);
+)
+const preview = computed(() => userPrompt.value.replace('{title}', page.content.value.title))
 
 // In Kirby, a language switch loads another view, which ends the stream.
-watch(page.languageCode, abortGeneration);
+watch(page.languageCode, abortGeneration)
 
 const viewButton = computed<PanelViewButton>(() => ({
-  plugin: "copilot",
+  plugin: 'copilot',
   isGenerating: isGenerating.value,
   click: openPromptDialog,
   abort: abortGeneration,
-}));
+}))
 
 function openPromptDialog() {
-  abortGeneration();
-  restart();
+  abortGeneration()
+  restart()
 }
 
 function submit(value: { selectedFieldNames: string[] }) {
-  closeDialog();
-  generate(value.selectedFieldNames);
+  closeDialog()
+  generate(value.selectedFieldNames)
 }
 
 // Types from where a paused run stopped.
 async function typePrompt(signal: AbortSignal) {
   while (typedLength.value < COPILOT_PROMPT.length) {
-    await sleep(keystrokeDuration(typedLength.value), signal);
-    typedLength.value++;
+    await sleep(keystrokeDuration(typedLength.value), signal)
+    typedLength.value++
   }
 }
 </script>

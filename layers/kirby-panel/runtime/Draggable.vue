@@ -1,17 +1,17 @@
 <script setup lang="ts">
 withDefaults(
   defineProps<{
-    data?: Record<string, unknown>;
-    disabled?: boolean;
-    element?: string;
-    group?: string;
-    handle?: string | boolean;
-    list?: unknown[];
-    move?: (...args: unknown[]) => unknown;
-    options?: Record<string, unknown>;
+    data?: Record<string, unknown>
+    disabled?: boolean
+    element?: string
+    group?: string
+    handle?: string | boolean
+    list?: unknown[]
+    move?: (...args: unknown[]) => unknown
+    options?: Record<string, unknown>
   }>(),
-  { element: "div" },
-);
+  { element: 'div' },
+)
 </script>
 
 <template>

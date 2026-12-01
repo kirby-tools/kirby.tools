@@ -26,7 +26,7 @@ fields:
     type: serp-preview
     titleContentKey: metaTitle
     descriptionContentKey: metaDescription
-    defaultDescription: "{{ site.metaDescription }}"
+    defaultDescription: '{{ site.metaDescription }}'
 ```
 
 A content key takes a field name, not a query – a `{{ ... }}` there is read literally and finds nothing. Without a `titleContentKey` the title line is the page title as last saved.
@@ -41,7 +41,7 @@ A content key takes a field name, not a query – a `{{ ... }}` there is read li
 fields:
   serpPreview:
     type: serp-preview
-    faviconUrl: "{{ site.favicon.toFile.url }}"
+    faviconUrl: '{{ site.favicon.toFile.url }}'
     siteUrl: https://example.com
 ```
 

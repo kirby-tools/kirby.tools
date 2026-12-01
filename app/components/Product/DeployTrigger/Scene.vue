@@ -1,33 +1,33 @@
 <script setup lang="ts">
-import { translate } from "#panel-mock/translate";
+import { translate } from '#panel-mock/translate'
 
-const DEPLOY_DURATION = 1500;
+const DEPLOY_DURATION = 1500
 
 const SUCCESS_NOTIFICATION: PanelNotificationProps = {
-  text: translate("johannschopplich.deploy-trigger.success"),
-};
+  text: translate('johannschopplich.deploy-trigger.success'),
+}
 
-const isInert = inject(panelMockInertKey, false);
-const reducedMotion = usePreferredReducedMotion();
-const page = useExhibitionPage();
-const { notification, open, close } = usePanelNotification();
+const isInert = inject(panelMockInertKey, false)
+const reducedMotion = usePreferredReducedMotion()
+const page = useExhibitionPage()
+const { notification, open, close } = usePanelNotification()
 const { isPending, start } = useTimeoutFn(notifySuccess, DEPLOY_DURATION, {
   immediate: false,
-});
+})
 
 const viewButton = computed<PanelViewButton>(() => ({
-  plugin: "deploy-trigger",
+  plugin: 'deploy-trigger',
   isDeploying: isPending.value,
   click: deploy,
-}));
+}))
 
 function deploy() {
-  if (reducedMotion.value === "reduce") notifySuccess();
-  else start();
+  if (reducedMotion.value === 'reduce') notifySuccess()
+  else start()
 }
 
 function notifySuccess() {
-  open(SUCCESS_NOTIFICATION);
+  open(SUCCESS_NOTIFICATION)
 }
 </script>
 

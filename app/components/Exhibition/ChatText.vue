@@ -1,33 +1,30 @@
 <script setup lang="ts">
 // A reply as far as it has streamed.
-import type { ChatSegment } from "~/composables/exhibition-chat";
+import type { ChatSegment } from '~/composables/exhibition-chat'
 
 const props = defineProps<{
-  segments: ChatSegment[];
-  shownLength: number;
+  segments: ChatSegment[]
+  shownLength: number
   /** Whether a link hands its click to the host; without it, a link reads as text. */
-  canFollowLinks?: boolean;
-}>();
+  canFollowLinks?: boolean
+}>()
 
-const emit = defineEmits<{ link: [href: string] }>();
+const emit = defineEmits<{ link: [href: string] }>()
 
 const paragraphs = computed(() => {
-  const result: ChatSegment[][] = [[]];
+  const result: ChatSegment[][] = [[]]
   for (const segment of sliceChatSegments(props.segments, props.shownLength)) {
-    if (segment.type === "break") result.push([]);
-    else result.at(-1)!.push(segment);
+    if (segment.type === 'break') result.push([])
+    else result.at(-1)!.push(segment)
   }
-  return result.filter((paragraph) => paragraph.length);
-});
+  return result.filter((paragraph) => paragraph.length)
+})
 </script>
 
 <template>
   <div class="text-pretty [&>p+p]:mt-4">
     <p v-for="(paragraph, index) in paragraphs" :key="index">
-      <template
-        v-for="(segment, segmentIndex) in paragraph"
-        :key="segmentIndex"
-      >
+      <template v-for="(segment, segmentIndex) in paragraph" :key="segmentIndex">
         <strong v-if="segment.type === 'bold'" class="font-semibold">
           {{ segment.text }}
         </strong>

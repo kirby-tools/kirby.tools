@@ -1,28 +1,24 @@
 <script setup lang="ts">
-import type { ExhibitionProductId } from "#shared/exhibition";
-import { isExhibitionProductId } from "#shared/exhibition";
+import type { ExhibitionProductId } from '#shared/exhibition'
+import { isExhibitionProductId } from '#shared/exhibition'
 
 definePageMeta({
   layout: false,
   standalone: true,
   validate(route) {
-    const { product } = route.params;
-    return (
-      import.meta.dev &&
-      typeof product === "string" &&
-      isExhibitionProductId(product)
-    );
+    const { product } = route.params
+    return import.meta.dev && typeof product === 'string' && isExhibitionProductId(product)
   },
-});
+})
 
-const route = useRoute();
-const productId = computed(() => route.params.product as ExhibitionProductId);
+const route = useRoute()
+const productId = computed(() => route.params.product as ExhibitionProductId)
 
-provide(panelMockInertKey, true);
-provide(panelMockFramedKey, true);
-provide(sceneInPngKey, true);
+provide(panelMockInertKey, true)
+provide(panelMockFramedKey, true)
+provide(sceneInPngKey, true)
 
-useSeoMeta({ title: "Scene Still" });
+useSeoMeta({ title: 'Scene Still' })
 </script>
 
 <template>

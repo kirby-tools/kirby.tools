@@ -1,39 +1,36 @@
 <script setup lang="ts">
-import type { Product } from "#shared/products";
-import { PRODUCT_LIST, productPath } from "#shared/products";
-import { DEFAULT_THEME_COLOR } from "#shared/theme";
+import type { Product } from '#shared/products'
+import { PRODUCT_LIST, productPath } from '#shared/products'
+import { DEFAULT_THEME_COLOR } from '#shared/theme'
 
-const colorMode = useColorMode();
-const { productId } = useProduct();
+const colorMode = useColorMode()
+const { productId } = useProduct()
 
-const gridProducts = PRODUCT_LIST.filter((listed) => listed.id !== "helpers");
+const gridProducts = PRODUCT_LIST.filter((listed) => listed.id !== 'helpers')
 
 const groups = [
   {
     id: useId(),
-    label: "Commercial",
-    products: gridProducts.filter((listed) => listed.license === "commercial"),
+    label: 'Commercial',
+    products: gridProducts.filter((listed) => listed.license === 'commercial'),
   },
   {
     id: useId(),
-    label: "Free",
-    products: gridProducts.filter((listed) => listed.license === "free"),
+    label: 'Free',
+    products: gridProducts.filter((listed) => listed.license === 'free'),
   },
-];
+]
 
 function productColor(item: Product) {
-  const shade = colorMode.value === "dark" ? 400 : 500;
-  return `var(--color-${item.color ?? DEFAULT_THEME_COLOR}-${shade})`;
+  const shade = colorMode.value === 'dark' ? 400 : 500
+  return `var(--color-${item.color ?? DEFAULT_THEME_COLOR}-${shade})`
 }
 </script>
 
 <template>
   <div class="w-[min(34rem,calc(100vw-2rem))] divide-y divide-default">
     <div v-for="group in groups" :key="group.id" class="p-2">
-      <p
-        :id="group.id"
-        class="px-3 py-1.5 text-xs font-semibold text-highlighted"
-      >
+      <p :id="group.id" class="px-3 py-1.5 text-xs font-semibold text-highlighted">
         {{ group.label }}
       </p>
       <ul :aria-labelledby="group.id" class="grid gap-2 sm:grid-cols-2">

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 defineProps<{
-  options?: PanelDropdownOption[];
-  alignX?: "start" | "end";
-  selected?: number;
-}>();
+  options?: PanelDropdownOption[]
+  alignX?: 'start' | 'end'
+  selected?: number
+}>()
 </script>
 
 <template>
@@ -37,15 +37,13 @@ defineProps<{
 /* Kirby's cap on `.k-picklist-input-body`, where the half row leaves the tenth
    item visibly cut so the list reads as scrollable. */
 .panel-mock {
-  --panel-dropdown-cap: calc(
-    var(--button-height) * 9.5 + 2px * 9 + var(--dropdown-padding)
-  );
+  --panel-dropdown-cap: calc(var(--button-height) * 9.5 + 2px * 9 + var(--dropdown-padding));
 }
 
 /* Kirby's script measures `left` and leaves the `end` alignment itself to a
    `-100%` translation. The Mock has no script, so `left` comes off the trigger
    the dropdown follows in flow. */
-.panel-dropdown[data-align-x="end"] {
+.panel-dropdown[data-align-x='end'] {
   left: 100%;
 }
 

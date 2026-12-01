@@ -1,9 +1,9 @@
 title: Kirby Tools – AI, Translation & SEO Plugins for Kirby CMS
-description: "Kirby CMS plugins for editors and developers: AI generation, agents over MCP, translation, SEO analysis, Panel navigation, and a headless toolkit."
+description: 'Kirby CMS plugins for editors and developers: AI generation, agents over MCP, translation, SEO analysis, Panel navigation, and a headless toolkit.'
 navigation: false
 hero:
   headline:
-    label: "New: Copilot Agents"
+    label: 'New: Copilot Agents'
     to: /blog/agents-prepare-editors-publish
     icon: i-ri-plug-line
     color: neutral

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 defineProps<{
-  title: string;
-  dates: string;
-  description: string;
-  text: PanelBlock[];
-}>();
+  title: string
+  dates: string
+  description: string
+  text: PanelBlock[]
+}>()
 </script>
 
 <template>

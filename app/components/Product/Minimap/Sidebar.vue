@@ -1,11 +1,7 @@
 <template>
   <PanelMock class="product-minimap-sidebar min-h-96">
     <PanelFieldset>
-      <PanelBlocksField
-        name="text"
-        label="Text"
-        :value="EXHIBITION_PAGE.text"
-      />
+      <PanelBlocksField name="text" label="Text" :value="EXHIBITION_PAGE.text" />
 
       <PanelField label="Description" name="description" type="textarea">
         <PanelInput

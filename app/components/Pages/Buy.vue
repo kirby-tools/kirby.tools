@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import type { BuyCollectionItem } from "@nuxt/content";
+import type { BuyCollectionItem } from '@nuxt/content'
 
 const props = defineProps<{
-  page: BuyCollectionItem;
-}>();
+  page: BuyCollectionItem
+}>()
 
-const licenseHolder = ref("");
-const { openCheckout: openPaddleCheckout } = usePaddleCheckout();
+const licenseHolder = ref('')
+const { openCheckout: openPaddleCheckout } = usePaddleCheckout()
 
 function openCheckout() {
   return openPaddleCheckout({
@@ -14,11 +14,10 @@ function openCheckout() {
     customData: {
       licenseHolder: licenseHolder.value || undefined,
     },
-  });
+  })
 }
 
-const [DefinePricingPlanTemplate, ReusePricingPlanTemplate] =
-  createReusableTemplate();
+const [DefinePricingPlanTemplate, ReusePricingPlanTemplate] = createReusableTemplate()
 </script>
 
 <template>
@@ -32,11 +31,7 @@ const [DefinePricingPlanTemplate, ReusePricingPlanTemplate] =
             container: 'mt-2',
           }"
         >
-          <UInput
-            v-model="licenseHolder"
-            placeholder="Your name"
-            class="w-full"
-          />
+          <UInput v-model="licenseHolder" placeholder="Your name" class="w-full" />
         </UFormField>
 
         <UButton
@@ -50,9 +45,7 @@ const [DefinePricingPlanTemplate, ReusePricingPlanTemplate] =
 
       <template #terms>
         By buying, you accept the
-        <NuxtLink to="/license" class="text-highlighted underline"
-          >license agreement</NuxtLink
-        >.
+        <NuxtLink to="/license" class="text-highlighted underline">license agreement</NuxtLink>.
       </template>
     </UPricingPlan>
   </DefinePricingPlanTemplate>
@@ -66,22 +59,15 @@ const [DefinePricingPlanTemplate, ReusePricingPlanTemplate] =
 
     <UContainer
       :class="
-        page.illustration
-          ? 'max-w-[min(var(--container-6xl),var(--ui-container))]'
-          : 'max-w-lg'
+        page.illustration ? 'max-w-[min(var(--container-6xl),var(--ui-container))]' : 'max-w-lg'
       "
     >
       <div
         v-if="page.illustration"
         class="flex justify-center lg:grid lg:grid-cols-2 lg:items-end lg:gap-16 lg:rounded-xl lg:bg-primary-500 lg:p-12 dark:lg:bg-primary-600"
       >
-        <div
-          class="[--illustration-ink:var(--ui-color-neutral-900)] max-lg:hidden"
-        >
-          <Illustration
-            :name="page.illustration.name"
-            :class="page.illustration.class"
-          />
+        <div class="[--illustration-ink:var(--ui-color-neutral-900)] max-lg:hidden">
+          <Illustration :name="page.illustration.name" :class="page.illustration.class" />
         </div>
 
         <ReusePricingPlanTemplate />

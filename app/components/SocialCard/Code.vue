@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { SocialCardSnippet } from "~/utils/social-card-code";
+import type { SocialCardSnippet } from '~/utils/social-card-code'
 
 const props = defineProps<{
-  source: SocialCardSnippet;
-  result: SocialCardSnippet;
-}>();
+  source: SocialCardSnippet
+  result: SocialCardSnippet
+}>()
 
 const { data: highlightedLines } = await useAsyncData(
   `social-card-code-${props.source.label}`,
@@ -13,7 +13,7 @@ const { data: highlightedLines } = await useAsyncData(
       highlightCode(props.source.code, props.source.language),
       highlightCode(props.result.code, props.result.language),
     ]),
-);
+)
 </script>
 
 <template>
@@ -30,9 +30,7 @@ const { data: highlightedLines } = await useAsyncData(
     >
       <div
         class="social-card-code-mono pt-5 pb-3 text-[14px]"
-        :class="
-          index === 0 ? 'text-neutral-500' : 'font-semibold text-primary-700'
-        "
+        :class="index === 0 ? 'text-neutral-500' : 'font-semibold text-primary-700'"
       >
         {{ snippet.label }}
       </div>
@@ -71,7 +69,7 @@ const { data: highlightedLines } = await useAsyncData(
 }
 
 .social-card-code-mono {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-variant-ligatures: none;
   white-space: pre;
 }

@@ -3,58 +3,56 @@
  * wait for the palette to open.
  */
 export function useContentSearchData() {
-  const { open } = useContentSearch();
-  const navigation = useSiteNavigation();
-  const files = useSiteSearch();
+  const { open } = useContentSearch()
+  const navigation = useSiteNavigation()
+  const files = useSiteSearch()
 
   watch(
     open,
     () => {
-      navigation.execute();
-      files.execute();
+      navigation.execute()
+      files.execute()
     },
     { once: true },
-  );
+  )
 
   return {
     navigation: navigation.data,
     files: files.data,
     isLoading: computed(
-      () =>
-        navigation.status.value === "pending" ||
-        files.status.value === "pending",
+      () => navigation.status.value === 'pending' || files.status.value === 'pending',
     ),
-  };
+  }
 }
 
 function useSiteNavigation() {
   return useLazyAsyncData(
-    "navigation",
+    'navigation',
     async () => {
       const result = await Promise.all([
-        queryCollectionNavigation("docs"),
-        queryCollectionNavigation("posts"),
-      ]);
-      return result.flat();
+        queryCollectionNavigation('docs'),
+        queryCollectionNavigation('posts'),
+      ])
+      return result.flat()
     },
     { server: false, immediate: false },
-  );
+  )
 }
 
 // Shiki appends its highlighting rules as a `style` node to each document body.
-const SEARCH_SECTION_OPTIONS = { ignoredTags: ["style"] };
+const SEARCH_SECTION_OPTIONS = { ignoredTags: ['style'] }
 
 function useSiteSearch() {
   return useLazyAsyncData(
-    "search",
+    'search',
     async () => {
       const result = await Promise.all([
-        queryCollectionSearchSections("pages", SEARCH_SECTION_OPTIONS),
-        queryCollectionSearchSections("docs", SEARCH_SECTION_OPTIONS),
-        queryCollectionSearchSections("posts", SEARCH_SECTION_OPTIONS),
-      ]);
-      return result.flat();
+        queryCollectionSearchSections('pages', SEARCH_SECTION_OPTIONS),
+        queryCollectionSearchSections('docs', SEARCH_SECTION_OPTIONS),
+        queryCollectionSearchSections('posts', SEARCH_SECTION_OPTIONS),
+      ])
+      return result.flat()
     },
     { server: false, immediate: false },
-  );
+  )
 }

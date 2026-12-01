@@ -1,61 +1,60 @@
 <script setup lang="ts" generic="T extends Record<string, unknown>">
-import { focusTarget } from "#kirby-panel/helpers/focus";
-import { HtmlString } from "#kirby-panel/panel/html";
-import { translate } from "#panel-mock/translate";
+import { focusTarget } from '#kirby-panel/helpers/focus'
+import { HtmlString } from '#kirby-panel/panel/html'
+import { translate } from '#panel-mock/translate'
 // Kirby's `k-dialog` teleports into a portal the Panel owns, which puts its
 // content beside the page rather than in the Mock.
-import "#kirby-panel/components/Dialogs/Dialog.vue?vue&type=style&index=0&lang.css";
-import "#kirby-panel/components/Dialogs/Elements/Fields.vue?vue&type=style&index=0&lang.css";
-import "#kirby-panel/components/Layout/Overlay.vue?vue&type=style&index=0&lang.css";
+import '#kirby-panel/components/Dialogs/Dialog.vue?vue&type=style&index=0&lang.css'
+import '#kirby-panel/components/Dialogs/Elements/Fields.vue?vue&type=style&index=0&lang.css'
+import '#kirby-panel/components/Layout/Overlay.vue?vue&type=style&index=0&lang.css'
 
-type DialogButton =
-  boolean | string | { text?: string; icon?: string; theme?: string };
+type DialogButton = boolean | string | { text?: string; icon?: string; theme?: string }
 
 const props = withDefaults(
   defineProps<{
-    size?: "small" | "default" | "medium" | "large" | "huge";
-    cancelButton?: DialogButton;
-    submitButton?: DialogButton;
-    fields?: Record<string, Record<string, unknown>>;
-    value?: T;
+    size?: 'small' | 'default' | 'medium' | 'large' | 'huge'
+    cancelButton?: DialogButton
+    submitButton?: DialogButton
+    fields?: Record<string, Record<string, unknown>>
+    value?: T
     /**
      * Whether the dialog takes focus as it mounts, as Kirby's overlay does as
      * it opens. Meant for a dialog the reader opens: one shown on load leaves
      * the page's focus alone.
      */
-    autofocus?: boolean;
+    autofocus?: boolean
   }>(),
   // `k-form-dialog`'s defaults, which every dialog with fields renders.
-  { size: "medium", cancelButton: true, submitButton: translate("save") },
-);
+  { size: 'medium', cancelButton: true, submitButton: translate('save') },
+)
 
-const emit = defineEmits<{ cancel: []; submit: [value: T] }>();
+const emit = defineEmits<{ cancel: []; submit: [value: T] }>()
 
 // The order Kirby's `focus` helper picks a target in once the overlay opens.
 const FOCUS_SELECTORS = [
-  ":where([autofocus], [data-autofocus])",
-  ":where(input, textarea, select, [contenteditable=true], .input-focus)",
-  "[type=submit]",
-  "button",
-];
+  ':where([autofocus], [data-autofocus])',
+  ':where(input, textarea, select, [contenteditable=true], .input-focus)',
+  '[type=submit]',
+  'button',
+]
 
 // Kirby escapes field text unless the key marks it trusted, so `<help>` is what
 // lets a Mock's help text carry a link.
-const fields = computed(() => HtmlString.resolve(props.fields));
+const fields = computed(() => HtmlString.resolve(props.fields))
 
 // Kirby's inputs change the arrays they are given in place, which the Panel
 // builds fresh for every dialog it opens.
-const values = shallowRef(props.value && structuredClone(props.value));
+const values = shallowRef(props.value && structuredClone(props.value))
 
-const dialog = useTemplateRef<HTMLFormElement>("dialog");
+const dialog = useTemplateRef<HTMLFormElement>('dialog')
 
 onMounted(() => {
-  if (!props.autofocus) return;
-  focusTarget(dialog.value!, FOCUS_SELECTORS)?.focus({ preventScroll: true });
-});
+  if (!props.autofocus) return
+  focusTarget(dialog.value!, FOCUS_SELECTORS)?.focus({ preventScroll: true })
+})
 
 function submit() {
-  if (values.value) emit("submit", values.value);
+  if (values.value) emit('submit', values.value)
 }
 </script>
 

@@ -1,25 +1,23 @@
 <script setup lang="ts">
-import type { MockCursor } from "~/composables/mock-cursor";
+import type { MockCursor } from '~/composables/mock-cursor'
 
-defineProps<MockCursor>();
+defineProps<MockCursor>()
 
 // Kirby opens a dropdown with `showModal()`, into the top layer, above which
 // only another element of the top layer is drawn. So the cursor is a popover,
 // placed over its Stage, that shows itself again whenever a dropdown opens.
-const element = useCurrentElement<HTMLElement>();
-const stage = computed(() =>
-  element.value?.closest<HTMLElement>(".panel-mock-stage"),
-);
-const { left, top } = useElementBounding(stage);
+const element = useCurrentElement<HTMLElement>()
+const stage = computed(() => element.value?.closest<HTMLElement>('.panel-mock-stage'))
+const { left, top } = useElementBounding(stage)
 
-useMutationObserver(stage, raise, { attributeFilter: ["open"], subtree: true });
-onMounted(raise);
+useMutationObserver(stage, raise, { attributeFilter: ['open'], subtree: true })
+onMounted(raise)
 
 function raise() {
-  const popover = element.value;
-  if (!popover?.isConnected) return;
-  if (popover.matches(":popover-open")) popover.hidePopover();
-  popover.showPopover();
+  const popover = element.value
+  if (!popover?.isConnected) return
+  if (popover.matches(':popover-open')) popover.hidePopover()
+  popover.showPopover()
 }
 </script>
 

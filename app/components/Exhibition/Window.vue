@@ -3,29 +3,29 @@
 // shows.
 
 export interface WindowTab {
-  value: string;
-  label: string;
+  value: string
+  label: string
   /** What the tab shows, which also picks its icon and background. */
-  kind: "panel" | "claude";
-  host: string;
+  kind: 'panel' | 'claude'
+  host: string
   /** Marks a tab whose page changed while it was in the background. */
-  hasActivity?: boolean;
+  hasActivity?: boolean
 }
 
 const props = defineProps<{
-  tabs: WindowTab[];
-  bodyClass?: string;
-}>();
+  tabs: WindowTab[]
+  bodyClass?: string
+}>()
 
-const emit = defineEmits<{ replay: [] }>();
-const activeTab = defineModel<string>({ required: true });
-provide(panelMockFramedKey, true);
+const emit = defineEmits<{ replay: [] }>()
+const activeTab = defineModel<string>({ required: true })
+provide(panelMockFramedKey, true)
 
 const TAB_KINDS: Record<
-  WindowTab["kind"],
+  WindowTab['kind'],
   {
-    icon: string;
-    iconClass?: string;
+    icon: string
+    iconClass?: string
     /**
      * What the tab's page paints first, so the active tab and its page read as
      * one surface. Kirby scopes `--panel-color-back` to the Mock, so the Panel
@@ -33,53 +33,51 @@ const TAB_KINDS: Record<
      * tab takes `--client-back` from Chat.vue's
      * `.exhibition-window-tab[data-kind="claude"]`.
      */
-    backClass: string;
+    backClass: string
   }
 > = {
   panel: {
-    icon: "i-simple-icons-kirby",
-    backClass: "[--tab-back:hsl(0_0%_94%)] dark:[--tab-back:hsl(0_0%_12%)]",
+    icon: 'i-simple-icons-kirby',
+    backClass: '[--tab-back:hsl(0_0%_94%)] dark:[--tab-back:hsl(0_0%_12%)]',
   },
   claude: {
-    icon: "i-simple-icons-claude",
-    iconClass: "text-(--client-brand)",
-    backClass: "[--tab-back:var(--client-back)]",
+    icon: 'i-simple-icons-claude',
+    iconClass: 'text-(--client-brand)',
+    backClass: '[--tab-back:var(--client-back)]',
   },
-};
+}
 
-const id = useId();
+const id = useId()
 
 // A page that stops showing while it holds the focus hands it to the active
 // tab before the platform drops it to the document. Runs ahead of the DOM
 // update, while the page still holds the focus.
 watch(activeTab, async (_, oldValue) => {
-  const page = document.getElementById(`${id}-panel-${oldValue}`);
-  if (!page?.contains(document.activeElement)) return;
-  await nextTick();
-  document.getElementById(`${id}-tab-${activeTab.value}`)?.focus();
-});
+  const page = document.getElementById(`${id}-panel-${oldValue}`)
+  if (!page?.contains(document.activeElement)) return
+  await nextTick()
+  document.getElementById(`${id}-tab-${activeTab.value}`)?.focus()
+})
 
-const activeHost = computed(
-  () => props.tabs.find((tab) => tab.value === activeTab.value)?.host,
-);
+const activeHost = computed(() => props.tabs.find((tab) => tab.value === activeTab.value)?.host)
 
 // Moves to and selects a tab from the focused one, as the WAI-ARIA tabs
 // pattern does; modified keys stay the browser's.
 function selectTabByKey(event: KeyboardEvent) {
-  if (event.altKey || event.ctrlKey || event.metaKey) return;
-  const buttons = [...(event.currentTarget as HTMLElement).children];
-  const index = buttons.indexOf(event.target as Element);
-  const last = props.tabs.length - 1;
+  if (event.altKey || event.ctrlKey || event.metaKey) return
+  const buttons = [...(event.currentTarget as HTMLElement).children]
+  const index = buttons.indexOf(event.target as Element)
+  const last = props.tabs.length - 1
   const next = {
     ArrowLeft: index > 0 ? index - 1 : last,
     ArrowRight: index < last ? index + 1 : 0,
     Home: 0,
     End: last,
-  }[event.key];
-  if (next === undefined) return;
-  event.preventDefault();
-  activeTab.value = props.tabs[next]!.value;
-  (buttons[next] as HTMLElement | undefined)?.focus();
+  }[event.key]
+  if (next === undefined) return
+  event.preventDefault()
+  activeTab.value = props.tabs[next]!.value
+  ;(buttons[next] as HTMLElement | undefined)?.focus()
 }
 </script>
 
@@ -87,13 +85,9 @@ function selectTabByKey(event: KeyboardEvent) {
   <!-- A browser's corners on a site that squares Nuxt UI's: Tailwind's default
        `xl` and `md` radii, spelled out, since Nuxt UI derives the named steps
        from `--ui-radius`. -->
-  <figure
-    class="min-w-0 overflow-clip rounded-[0.75rem] border border-default bg-default"
-  >
+  <figure class="min-w-0 overflow-clip rounded-[0.75rem] border border-default bg-default">
     <!-- The bottom line is an inset shadow, so the active tab covers it. -->
-    <div
-      class="flex h-11 items-stretch pe-1.5 shadow-[inset_0_-1px_0_var(--ui-border)]"
-    >
+    <div class="flex h-11 items-stretch pe-1.5 shadow-[inset_0_-1px_0_var(--ui-border)]">
       <div
         role="tablist"
         aria-label="Tabs"

@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { PanelCopilotButtonProps } from "../../types/plugins";
-import { ViewButtonBody } from "#kirby-plugin/copilot";
-import { translate } from "#panel-mock/translate";
+import type { PanelCopilotButtonProps } from '../../types/plugins'
+import { ViewButtonBody } from '#kirby-plugin/copilot'
+import { translate } from '#panel-mock/translate'
 
-defineProps<PanelCopilotButtonProps>();
+defineProps<PanelCopilotButtonProps>()
 </script>
 
 <template>

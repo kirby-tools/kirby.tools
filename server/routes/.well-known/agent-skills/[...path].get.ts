@@ -1,4 +1,4 @@
-import { PRODUCT_LIST, productSkillName } from "#shared/products";
+import { PRODUCT_LIST, productSkillName } from '#shared/products'
 
 /**
  * Serves one skill file. `SKILL.md` gets its frontmatter, heading, version
@@ -6,39 +6,35 @@ import { PRODUCT_LIST, productSkillName } from "#shared/products";
  * body holds nothing that would drift.
  */
 export default defineEventHandler(async (event) => {
-  const [skillName, ...filePath] = (getRouterParam(event, "path") ?? "").split(
-    "/",
-  );
+  const [skillName, ...filePath] = (getRouterParam(event, 'path') ?? '').split('/')
 
-  const product = PRODUCT_LIST.find(
-    (product) => productSkillName(product.id) === skillName,
-  );
+  const product = PRODUCT_LIST.find((product) => productSkillName(product.id) === skillName)
   if (!product || filePath.length === 0) {
-    throw createError({ statusCode: 404, statusMessage: "Skill not found" });
+    throw createError({ statusCode: 404, statusMessage: 'Skill not found' })
   }
 
-  const body = await useStorage("assets:server").getItem<string>(
-    ["skills", skillName, ...filePath].join(":"),
-  );
-  if (typeof body !== "string") {
-    throw createError({ statusCode: 404, statusMessage: "Skill not found" });
+  const body = await useStorage('assets:server').getItem<string>(
+    ['skills', skillName, ...filePath].join(':'),
+  )
+  if (typeof body !== 'string') {
+    throw createError({ statusCode: 404, statusMessage: 'Skill not found' })
   }
 
-  setResponseHeader(event, "Content-Type", "text/markdown; charset=utf-8");
+  setResponseHeader(event, 'Content-Type', 'text/markdown; charset=utf-8')
 
-  if (filePath.join("/") !== "SKILL.md") {
-    return body;
+  if (filePath.join('/') !== 'SKILL.md') {
+    return body
   }
 
   const frontmatter = [
-    "---",
+    '---',
     `name: ${productSkillName(product.id)}`,
     `description: ${JSON.stringify(product.skillDescription)}`,
-    "---",
-  ].join("\n");
+    '---',
+  ].join('\n')
 
-  const provenance = await skillProvenance(event, product.id);
-  const license = skillLicenseNote(product.id);
+  const provenance = await skillProvenance(event, product.id)
+  const license = skillLicenseNote(product.id)
 
   return `${[
     frontmatter,
@@ -49,5 +45,5 @@ export default defineEventHandler(async (event) => {
     license,
   ]
     .filter(Boolean)
-    .join("\n\n")}\n`;
-});
+    .join('\n\n')}\n`
+})

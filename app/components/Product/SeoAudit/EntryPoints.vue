@@ -1,8 +1,8 @@
 <script setup lang="ts">
 const VIEW_BUTTONS: PanelViewButton[] = [
-  { plugin: "seo-audit", rating: SEO_PAGE_RATING },
+  { plugin: 'seo-audit', rating: SEO_PAGE_RATING },
   ...kirbyViewButtons(),
-];
+]
 </script>
 
 <template>

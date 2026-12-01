@@ -1,19 +1,19 @@
 <script setup lang="ts">
-import type { PanelContentTranslatorOptions } from "../../types/plugins";
-import { ActionButtons, FieldBody } from "#kirby-plugin/content-translator";
-import { translate } from "#panel-mock/translate";
+import type { PanelContentTranslatorOptions } from '../../types/plugins'
+import { ActionButtons, FieldBody } from '#kirby-plugin/content-translator'
+import { translate } from '#panel-mock/translate'
 
 const props = withDefaults(
   defineProps<
     PanelContentTranslatorOptions & {
-      label?: string;
-      isTranslating?: boolean;
+      label?: string
+      isTranslating?: boolean
     }
   >(),
   { import: true, batch: true },
-);
+)
 
-const resolution = useTranslatorActions(props);
+const resolution = useTranslatorActions(props)
 </script>
 
 <template>
@@ -27,9 +27,7 @@ const resolution = useTranslatorActions(props);
       :is-translating="isTranslating"
       :info="
         resolution.hasDefaultLanguageInfo
-          ? translate(
-              'johannschopplich.content-translator.help.defaultLanguageInfo',
-            )
+          ? translate('johannschopplich.content-translator.help.defaultLanguageInfo')
           : undefined
       "
     />

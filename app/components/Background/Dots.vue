@@ -1,10 +1,10 @@
 <script setup lang="ts">
 withDefaults(
   defineProps<{
-    mask?: "radial" | "fade-bottom";
+    mask?: 'radial' | 'fade-bottom'
   }>(),
-  { mask: "radial" },
-);
+  { mask: 'radial' },
+)
 </script>
 
 <template>
@@ -17,19 +17,15 @@ withDefaults(
 
 <style>
 .background-dots {
-  background-image: radial-gradient(
-    circle,
-    --alpha(currentColor / 15%) 0.75px,
-    transparent 1px
-  );
+  background-image: radial-gradient(circle, --alpha(currentColor / 15%) 0.75px, transparent 1px);
   background-size: 8px 8px;
 }
 
-.background-dots[data-mask="radial"] {
+.background-dots[data-mask='radial'] {
   mask-image: radial-gradient(ellipse at center, black 25%, transparent 72%);
 }
 
-.background-dots[data-mask="fade-bottom"] {
+.background-dots[data-mask='fade-bottom'] {
   mask-image: linear-gradient(to bottom, black 40%, transparent);
 }
 </style>

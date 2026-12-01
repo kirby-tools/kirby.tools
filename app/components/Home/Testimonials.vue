@@ -1,50 +1,48 @@
 <script setup lang="ts">
-import type { IndexCollectionItem } from "@nuxt/content";
-import { isObject } from "utilful/object";
-import logoMetrics from "~/data/logo-metrics.json";
+import type { IndexCollectionItem } from '@nuxt/content'
+import { isObject } from 'utilful/object'
+import logoMetrics from '~/data/logo-metrics.json'
 
 const props = defineProps<{
-  items: IndexCollectionItem["testimonials"]["items"];
-}>();
+  items: IndexCollectionItem['testimonials']['items']
+}>()
 
-const LOGO_SCALE = 1.25;
+const LOGO_SCALE = 1.25
 
-const root = useTemplateRef("root");
-const isVisible = useElementVisibility(root, { threshold: 0.5, once: true });
-const reducedMotion = usePreferredReducedMotion();
+const root = useTemplateRef('root')
+const isVisible = useElementVisibility(root, { threshold: 0.5, once: true })
+const reducedMotion = usePreferredReducedMotion()
 
 // Auto-scroll options, false until the carousel is in view and motion is allowed – Nuxt UI
 // loads the plugin on the first truthy value, so scrolling starts from the first logo.
 const autoScroll = computed(
   () =>
     isVisible.value &&
-    reducedMotion.value !== "reduce" && {
+    reducedMotion.value !== 'reduce' && {
       speed: 1,
       startDelay: 250,
       stopOnInteraction: false,
       stopOnMouseEnter: true,
     },
-);
+)
 
 const logos = computed(() =>
   props.items.map((testimonial) => {
-    const logoPath = isObject(testimonial.logo)
-      ? testimonial.logo.light
-      : testimonial.logo;
-    const filename = logoPath.split("/").pop()!;
-    const metrics = logoMetrics[filename as keyof typeof logoMetrics];
+    const logoPath = isObject(testimonial.logo) ? testimonial.logo.light : testimonial.logo
+    const filename = logoPath.split('/').pop()!
+    const metrics = logoMetrics[filename as keyof typeof logoMetrics]
 
     return {
       ...testimonial,
       width: metrics && Math.round(metrics.width * LOGO_SCALE),
       height: metrics && Math.round(metrics.height * LOGO_SCALE),
-    };
+    }
   }),
-);
+)
 
 // Places the first logo where the `mask-x-from-85%` fade ends.
 function alignAfterFade(viewSize: number) {
-  return viewSize * 0.15;
+  return viewSize * 0.15
 }
 </script>
 
@@ -73,13 +71,7 @@ function alignAfterFade(viewSize: number) {
           :width="item.width"
           :height="item.height"
         />
-        <img
-          v-else
-          :src="item.logo"
-          :alt="item.brand"
-          :width="item.width"
-          :height="item.height"
-        />
+        <img v-else :src="item.logo" :alt="item.brand" :width="item.width" :height="item.height" />
       </span>
     </UCarousel>
   </div>

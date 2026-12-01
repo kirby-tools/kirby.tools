@@ -1,11 +1,11 @@
 <script setup lang="ts">
 defineProps<{
-  buttons?: Record<string, unknown>[];
-  layout?: string;
-  variant?: string;
-  theme?: string;
-  size?: string;
-}>();
+  buttons?: Record<string, unknown>[]
+  layout?: string
+  variant?: string
+  theme?: string
+  size?: string
+}>()
 </script>
 
 <template>

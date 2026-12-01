@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import type { NuxtError } from "#app";
+import type { NuxtError } from '#app'
 
 defineProps<{
-  error: NuxtError;
-}>();
+  error: NuxtError
+}>()
 
 useSeoMeta({
-  title: "Page not found",
-  description: "This page does not exist.",
-});
+  title: 'Page not found',
+  description: 'This page does not exist.',
+})
 
-const { navigation, files, isLoading } = useContentSearchData();
+const { navigation, files, isLoading } = useContentSearchData()
 </script>
 
 <template>

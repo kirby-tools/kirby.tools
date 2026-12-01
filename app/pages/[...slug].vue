@@ -1,20 +1,19 @@
 <script setup lang="ts">
-import { withoutTrailingSlash } from "ufo";
+import { withoutTrailingSlash } from 'ufo'
 
-const route = useRoute();
-const { productId } = useProduct();
+const route = useRoute()
+const { productId } = useProduct()
 
-const { data: page } = await useAsyncData(
-  withoutTrailingSlash(route.path),
-  () => queryCollection("pages").path(withoutTrailingSlash(route.path)).first(),
-);
+const { data: page } = await useAsyncData(withoutTrailingSlash(route.path), () =>
+  queryCollection('pages').path(withoutTrailingSlash(route.path)).first(),
+)
 
 if (!page.value) {
   throw createError({
     statusCode: 404,
-    statusMessage: "Page not found",
+    statusMessage: 'Page not found',
     fatal: true,
-  });
+  })
 }
 
 useSeoMeta({
@@ -22,15 +21,15 @@ useSeoMeta({
   ogTitle: `${page.value.title} – Kirby Tools`,
   description: page.value.description,
   ogDescription: page.value.description,
-});
+})
 
-useMarkdownAlternate();
+useMarkdownAlternate()
 
-defineOgImage("Default", {
+defineOgImage('Default', {
   productId: productId.value,
   title: page.value.title,
   description: page.value.description,
-});
+})
 </script>
 
 <template>

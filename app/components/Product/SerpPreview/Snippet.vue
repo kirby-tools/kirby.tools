@@ -1,9 +1,6 @@
 <template>
   <PanelMock>
-    <PanelViewHeader
-      :title="EXHIBITION_PAGE.title"
-      :buttons="kirbyViewButtons()"
-    />
+    <PanelViewHeader :title="EXHIBITION_PAGE.title" :buttons="kirbyViewButtons()" />
     <PanelSerpPreviewField
       :view-title="EXHIBITION_PAGE.title"
       :content="EXHIBITION_PAGE"

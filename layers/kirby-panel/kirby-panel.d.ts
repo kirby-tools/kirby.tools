@@ -1,1 +1,1 @@
-declare module "#kirby-panel/*";
+declare module '#kirby-panel/*'

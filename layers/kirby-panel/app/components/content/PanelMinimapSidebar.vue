@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import type { MinimapField } from "#kirby-plugin/minimap";
-import { SidebarBody } from "#kirby-plugin/minimap";
-import { translate } from "#panel-mock/translate";
+import type { MinimapField } from '#kirby-plugin/minimap'
+import { SidebarBody } from '#kirby-plugin/minimap'
+import { translate } from '#panel-mock/translate'
 // The minimap borrows the `--menu-*` tokens from Kirby's own menu, which no
 // other Mock renders and whose stylesheet is therefore not in the bundle.
-import "#kirby-panel/components/View/Menu.vue?vue&type=style&index=0&lang.css";
+import '#kirby-panel/components/View/Menu.vue?vue&type=style&index=0&lang.css'
 
 defineProps<{
-  fields: MinimapField[];
-}>();
+  fields: MinimapField[]
+}>()
 
-const isOpen = ref(true);
+const isOpen = ref(true)
 </script>
 
 <template>
@@ -33,7 +33,7 @@ const isOpen = ref(true);
   position: relative;
 }
 
-.panel-mock .k-panel:has(> .k-panel-minimap[data-open="false"]) {
+.panel-mock .k-panel:has(> .k-panel-minimap[data-open='false']) {
   --minimap-width: var(--minimap-width-closed);
 }
 

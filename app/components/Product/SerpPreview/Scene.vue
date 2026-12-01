@@ -1,6 +1,6 @@
 <script setup lang="ts">
-const page = useExhibitionPage();
-const { content } = page;
+const page = useExhibitionPage()
+const { content } = page
 </script>
 
 <template>

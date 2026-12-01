@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { data: navigation } = await useDocsNavigation();
+const { data: navigation } = await useDocsNavigation()
 </script>
 
 <template>

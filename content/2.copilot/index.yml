@@ -3,7 +3,7 @@ description: AI content generation for Kirby CMS. Layouts and text in the Panel 
 navigation.icon: i-ri-sparkling-line
 hero:
   headline:
-    label: "New: Copilot Agents"
+    label: 'New: Copilot Agents'
     to: /docs/copilot/agents
     icon: i-ri-plug-line
     color: neutral

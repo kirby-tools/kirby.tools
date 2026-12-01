@@ -1,14 +1,14 @@
 <script setup lang="ts">
 defineProps<{
-  name: string;
-  title: string;
-  description: string;
-  to?: string;
-  target?: string;
-  wide?: boolean;
-}>();
+  name: string
+  title: string
+  description: string
+  to?: string
+  target?: string
+  wide?: boolean
+}>()
 
-provide(panelMockInertKey, true);
+provide(panelMockInertKey, true)
 </script>
 
 <template>

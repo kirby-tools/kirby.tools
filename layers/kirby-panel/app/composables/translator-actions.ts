@@ -1,8 +1,8 @@
-import type { PanelContentTranslatorOptions } from "../types/plugins";
-import { resolveTranslatorActions } from "#kirby-plugin/content-translator";
-import { translate } from "#panel-mock/translate";
+import type { PanelContentTranslatorOptions } from '../types/plugins'
+import { resolveTranslatorActions } from '#kirby-plugin/content-translator'
+import { translate } from '#panel-mock/translate'
 
-const DEFAULT_LANGUAGES = ["en", "de"];
+const DEFAULT_LANGUAGES = ['en', 'de']
 
 /**
  * Resolves the plugin's actions for a site with a translation strategy set up.
@@ -11,12 +11,12 @@ const DEFAULT_LANGUAGES = ["en", "de"];
  */
 export function useTranslatorActions(
   options: PanelContentTranslatorOptions &
-    Required<Pick<PanelContentTranslatorOptions, "import" | "batch">> & {
-      isTranslating?: boolean;
+    Required<Pick<PanelContentTranslatorOptions, 'import' | 'batch'>> & {
+      isTranslating?: boolean
     },
 ) {
   return computed(() => {
-    const languages = options.languages ?? DEFAULT_LANGUAGES;
+    const languages = options.languages ?? DEFAULT_LANGUAGES
 
     return resolveTranslatorActions({
       languageCodes: languages,
@@ -28,6 +28,6 @@ export function useTranslatorActions(
       hasAnyStrategy: true,
       isDisabled: options.isTranslating ?? false,
       t: translate,
-    });
-  });
+    })
+  })
 }

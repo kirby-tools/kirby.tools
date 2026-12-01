@@ -1,32 +1,32 @@
 <script setup lang="ts">
-import type { ThemeColor } from "#shared/theme";
-import { PRODUCT_LIST, productDocsPath, productPath } from "#shared/products";
-import { DEFAULT_THEME_COLOR } from "#shared/theme";
+import type { ThemeColor } from '#shared/theme'
+import { PRODUCT_LIST, productDocsPath, productPath } from '#shared/products'
+import { DEFAULT_THEME_COLOR } from '#shared/theme'
 
 withDefaults(
   defineProps<{
     /** Edge the side rules sit on: the container's, or its padded content's. */
-    frame?: "container" | "content";
+    frame?: 'container' | 'content'
   }>(),
-  { frame: "container" },
-);
+  { frame: 'container' },
+)
 
 interface FooterLink {
-  label: string;
-  to: string;
-  icon?: string;
-  iconColor?: ThemeColor;
+  label: string
+  to: string
+  icon?: string
+  iconColor?: ThemeColor
 }
 
 interface FooterGroup {
-  label: string;
-  links: FooterLink[];
+  label: string
+  links: FooterLink[]
 }
 
 const cells: FooterGroup[][] = [
   [
     {
-      label: "Plugins",
+      label: 'Plugins',
       links: PRODUCT_LIST.map((product) => ({
         label: product.label,
         to: productPath(product.id),
@@ -37,7 +37,7 @@ const cells: FooterGroup[][] = [
   ],
   [
     {
-      label: "Documentation",
+      label: 'Documentation',
       links: PRODUCT_LIST.map((product) => ({
         label: product.label,
         to: productDocsPath(product.id),
@@ -46,37 +46,34 @@ const cells: FooterGroup[][] = [
   ],
   [
     {
-      label: "Resources",
+      label: 'Resources',
       links: [
-        { label: "Blog", to: "/blog" },
-        { label: "License & Compatibility", to: "/license-compatibility" },
-        { label: "Upgrading to Kirby 6", to: "/upgrading-to-kirby-6" },
-        { label: "For AI Agents", to: "/ai" },
-        { label: "Contact", to: "/contact" },
+        { label: 'Blog', to: '/blog' },
+        { label: 'License & Compatibility', to: '/license-compatibility' },
+        { label: 'Upgrading to Kirby 6', to: '/upgrading-to-kirby-6' },
+        { label: 'For AI Agents', to: '/ai' },
+        { label: 'Contact', to: '/contact' },
       ],
     },
     {
-      label: "Legal",
+      label: 'Legal',
       links: [
-        { label: "License", to: "/license" },
-        { label: "Privacy Policy", to: "/privacy-policy" },
-        { label: "Legal Notice", to: "/legal-notice" },
+        { label: 'License', to: '/license' },
+        { label: 'Privacy Policy', to: '/privacy-policy' },
+        { label: 'Legal Notice', to: '/legal-notice' },
       ],
     },
   ],
-];
+]
 
 const aboutText = `
 Kirby Tools is built on [Kirby](https://getkirby.com) – with gratitude to the team and community who make it. Help me improve the plugins: share feedback in [Discussions](https://github.com/kirby-tools/community/discussions) or report bugs via [Issues](https://github.com/kirby-tools/community/issues).
-`;
+`
 </script>
 
 <template>
   <footer class="border-t border-default">
-    <div
-      class="mx-auto max-w-(--ui-container)"
-      :class="frame === 'content' && 'lg:px-8'"
-    >
+    <div class="mx-auto max-w-(--ui-container)" :class="frame === 'content' && 'lg:px-8'">
       <div class="border-default lg:-mx-px lg:border-x">
         <div
           class="grid grid-cols-2 gap-px border-b border-default bg-(--ui-border) lg:grid-cols-[1.4fr_1fr_1fr_1fr]"
@@ -101,19 +98,14 @@ Kirby Tools is built on [Kirby](https://getkirby.com) – with gratitude to the 
             <!-- Below `lg`, only a right-column cell's corner sits on an inner rule. -->
             <BackgroundRuleCross
               class="top-0 left-0"
-              :class="
-                (index % 2 === 0 || index === cells.length - 1) &&
-                'max-lg:hidden'
-              "
+              :class="(index % 2 === 0 || index === cells.length - 1) && 'max-lg:hidden'"
             />
             <BackgroundRuleCross
               v-if="index === cells.length - 1"
               class="top-0 left-[calc(100%+1px)] max-lg:hidden"
             />
             <div v-for="group in groups" :key="group.label">
-              <h3
-                class="font-mono text-xs tracking-widest text-dimmed uppercase"
-              >
+              <h3 class="font-mono text-xs tracking-widest text-dimmed uppercase">
                 {{ group.label }}
               </h3>
               <ul class="mt-6 space-y-4">
@@ -140,15 +132,10 @@ Kirby Tools is built on [Kirby](https://getkirby.com) – with gratitude to the 
           </div>
         </div>
 
-        <div
-          class="flex items-center justify-between gap-x-3 px-4 sm:px-6 lg:px-8"
-        >
+        <div class="flex items-center justify-between gap-x-3 px-4 sm:px-6 lg:px-8">
           <p class="py-4 font-mono text-xs text-muted">
             © {{ new Date().getFullYear() }}
-            <NuxtLink
-              to="https://byjohann.link"
-              target="_blank"
-              class="text-highlighted"
+            <NuxtLink to="https://byjohann.link" target="_blank" class="text-highlighted"
               >Johann Schopplich</NuxtLink
             >
           </p>

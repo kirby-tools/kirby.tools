@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const SKILLS_PROMPT = `Write the teaser for "${EXHIBITION_PAGE.title}" @skill://brand-voice
-@skill://`;
+@skill://`
 </script>
 
 <template>

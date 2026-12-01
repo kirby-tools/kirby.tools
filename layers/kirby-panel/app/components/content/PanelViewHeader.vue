@@ -1,60 +1,54 @@
 <script setup lang="ts">
-import { translate } from "#panel-mock/translate";
+import { translate } from '#panel-mock/translate'
 
 const props = defineProps<{
-  title?: string;
-  buttons?: PanelViewButton[];
-  hasDiff?: boolean;
-}>();
+  title?: string
+  buttons?: PanelViewButton[]
+  hasDiff?: boolean
+}>()
 
-const emit = defineEmits<(event: "discard" | "save") => void>();
+const emit = defineEmits<(event: 'discard' | 'save') => void>()
 
-const PLUGIN_BUTTON_COMPONENTS: Record<
-  PanelPluginViewButton["plugin"],
-  string
-> = {
-  copilot: "PanelCopilotButton",
-  "content-translator": "PanelContentTranslatorDropdownButton",
-  "seo-audit": "PanelSeoAuditButton",
-  "deploy-trigger": "PanelDeployTriggerButton",
-};
+const PLUGIN_BUTTON_COMPONENTS: Record<PanelPluginViewButton['plugin'], string> = {
+  copilot: 'PanelCopilotButton',
+  'content-translator': 'PanelContentTranslatorDropdownButton',
+  'seo-audit': 'PanelSeoAuditButton',
+  'deploy-trigger': 'PanelDeployTriggerButton',
+}
 
 const buttons = computed(() =>
   (props.buttons ?? []).map((button, index) => {
-    if (typeof button === "string") return button;
-    if ("component" in button) return { key: index, ...button };
+    if (typeof button === 'string') return button
+    if ('component' in button) return { key: index, ...button }
     if (button.plugin) {
-      const { plugin, ...pluginProps } = button;
+      const { plugin, ...pluginProps } = button
       return {
         key: index,
         component: PLUGIN_BUTTON_COMPONENTS[plugin],
         props: pluginProps,
-      };
+      }
     }
-    if ("status" in button)
-      return { key: index, props: pageStatusButton(button.status) };
+    if ('status' in button) return { key: index, props: pageStatusButton(button.status) }
 
     // Kirby's `ViewButton` defaults `responsive` to `true`.
-    return { key: index, props: { responsive: true, ...button } };
+    return { key: index, props: { responsive: true, ...button } }
   }),
-);
+)
 
 // Mirrors Kirby's `PageStatusButton` for a page whose blueprint keeps the
 // default status label.
 function pageStatusButton(status: PanelPageStatus) {
-  const text = translate(`page.status.${status}`);
-  const theme = { draft: "negative", unlisted: "info", listed: "positive" }[
-    status
-  ];
+  const text = translate(`page.status.${status}`)
+  const theme = { draft: 'negative', unlisted: 'info', listed: 'positive' }[status]
 
   return {
     icon: `status-${status}`,
-    style: "--icon-size: 15px",
+    style: '--icon-size: 15px',
     text,
-    title: `${translate("page.status")}: ${text}`,
+    title: `${translate('page.status')}: ${text}`,
     theme: `${theme}-icon`,
     responsive: true,
-  };
+  }
 }
 </script>
 
@@ -65,11 +59,7 @@ function pageStatusButton(status: PanelPageStatus) {
     <template #buttons>
       <k-view-buttons :buttons="buttons">
         <template v-if="hasDiff" #after>
-          <k-form-controls
-            has-diff
-            @discard="emit('discard')"
-            @submit="emit('save')"
-          />
+          <k-form-controls has-diff @discard="emit('discard')" @submit="emit('save')" />
         </template>
       </k-view-buttons>
     </template>
@@ -84,11 +74,7 @@ function pageStatusButton(status: PanelPageStatus) {
   margin-bottom: 0;
 }
 
-.panel-mock
-  .panel-mock-stage:has(
-    > .panel-view-header,
-    > .panel-mock-view > .panel-view-header
-  ) {
+.panel-mock .panel-mock-stage:has(> .panel-view-header, > .panel-mock-view > .panel-view-header) {
   padding-top: 0;
 }
 

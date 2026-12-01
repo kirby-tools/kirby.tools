@@ -1,4 +1,4 @@
-import type { ComponentOptions } from "vue";
+import type { ComponentOptions } from 'vue'
 
 /**
  * Copies a Kirby input with its placeholder resolved up front, since Kirby's
@@ -7,10 +7,7 @@ import type { ComponentOptions } from "vue";
  * Spread rather than `extends`, which renders nothing on a server: Vue takes
  * `ssrRender` off the component itself.
  */
-export function withPlaceholder(
-  component: ComponentOptions,
-  placeholder: string,
-) {
+export function withPlaceholder(component: ComponentOptions, placeholder: string) {
   return {
     ...component,
     props: {
@@ -20,5 +17,5 @@ export function withPlaceholder(
         default: placeholder,
       },
     },
-  };
+  }
 }

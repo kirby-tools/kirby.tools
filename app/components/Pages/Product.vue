@@ -1,33 +1,33 @@
 <script setup lang="ts">
-import type { ProductCollectionItem } from "@nuxt/content";
-import { isObject } from "utilful/object";
+import type { ProductCollectionItem } from '@nuxt/content'
+import { isObject } from 'utilful/object'
 
 defineProps<{
-  page: ProductCollectionItem;
-}>();
+  page: ProductCollectionItem
+}>()
 
 const SECTION_SLOT_WIDTHS: Record<string, string> = {
-  mock: "max-w-4xl",
-};
+  mock: 'max-w-4xl',
+}
 
-const FEATURE_SLOTS = new Set(["features", "feature-cards"]);
+const FEATURE_SLOTS = new Set(['features', 'feature-cards'])
 
-const NuxtLink = resolveComponent("NuxtLink");
+const NuxtLink = resolveComponent('NuxtLink')
 
-provide(sceneAutoplayKey, true);
+provide(sceneAutoplayKey, true)
 
-const { isLoading } = useLoadingIndicator();
-const isEntering = ref(false);
-const hasEntered = ref(false);
+const { isLoading } = useLoadingIndicator()
+const isEntering = ref(false)
+const hasEntered = ref(false)
 
 onMounted(() => {
   setTimeout(() => {
-    isEntering.value = true;
+    isEntering.value = true
     setTimeout(() => {
-      hasEntered.value = true;
-    }, 1000);
-  }, 0);
-});
+      hasEntered.value = true
+    }, 1000)
+  }, 0)
+})
 </script>
 
 <template>
@@ -79,10 +79,7 @@ onMounted(() => {
     <slot name="sections-cta" />
 
     <template v-for="(section, index) of page.sections" :key="index">
-      <USeparator
-        v-if="FEATURE_SLOTS.has(section.slot!)"
-        :ui="{ border: 'border-primary/25' }"
-      />
+      <USeparator v-if="FEATURE_SLOTS.has(section.slot!)" :ui="{ border: 'border-primary/25' }" />
 
       <UPageSection
         :id="section.id"
@@ -98,8 +95,7 @@ onMounted(() => {
             'border-default lg:border-t',
         ]"
         :ui="{
-          container:
-            SECTION_SLOT_WIDTHS[section.slot!] ?? 'max-w-(--ui-container)',
+          container: SECTION_SLOT_WIDTHS[section.slot!] ?? 'max-w-(--ui-container)',
           features: section.slot === 'mock' ? 'lg:grid-cols-2' : undefined,
         }"
       >
@@ -144,10 +140,7 @@ onMounted(() => {
 
         <template v-else-if="section.slot === 'mock'">
           <slot :name="`mock-${section.id}`" />
-          <div
-            v-if="section.links?.length"
-            class="flex flex-wrap justify-center gap-x-6 gap-y-3"
-          >
+          <div v-if="section.links?.length" class="flex flex-wrap justify-center gap-x-6 gap-y-3">
             <UButton
               v-for="(link, linkIndex) in section.links"
               :key="linkIndex"
@@ -157,29 +150,19 @@ onMounted(() => {
           </div>
         </template>
 
-        <MediaCode
-          v-else-if="section.slot === 'code' && section.code"
-          v-bind="section.code"
-        />
+        <MediaCode v-else-if="section.slot === 'code' && section.code" v-bind="section.code" />
 
         <UPageGrid
           v-else-if="section.slot === 'feature-cards' && section.cards"
           class="gap-8 sm:gap-4"
         >
-          <ProductFeatureCard
-            v-for="card in section.cards"
-            :key="card.id"
-            v-bind="card"
-          >
+          <ProductFeatureCard v-for="card in section.cards" :key="card.id" v-bind="card">
             <slot :name="`feature-${card.id}`" />
           </ProductFeatureCard>
         </UPageGrid>
       </UPageSection>
 
-      <USeparator
-        v-if="FEATURE_SLOTS.has(section.slot!)"
-        :ui="{ border: 'border-primary/25' }"
-      />
+      <USeparator v-if="FEATURE_SLOTS.has(section.slot!)" :ui="{ border: 'border-primary/25' }" />
     </template>
 
     <UPageCTA v-bind="page.cta" variant="subtle" class="relative rounded-none">

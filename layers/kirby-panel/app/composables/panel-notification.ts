@@ -1,30 +1,26 @@
-import type PanelNotification from "../components/content/PanelNotification.vue";
+import type PanelNotification from '../components/content/PanelNotification.vue'
 
 // Kirby closes any notification but an error after four seconds.
-const NOTIFICATION_TIMEOUT = 4000;
+const NOTIFICATION_TIMEOUT = 4000
 
-export type PanelNotificationProps = InstanceType<
-  typeof PanelNotification
->["$props"];
+export type PanelNotificationProps = InstanceType<typeof PanelNotification>['$props']
 
 export function usePanelNotification() {
-  const notification = ref<PanelNotificationProps>();
+  const notification = ref<PanelNotificationProps>()
 
-  const { start: startTimeout, stop: stopTimeout } = useTimeoutFn(
-    close,
-    NOTIFICATION_TIMEOUT,
-    { immediate: false },
-  );
+  const { start: startTimeout, stop: stopTimeout } = useTimeoutFn(close, NOTIFICATION_TIMEOUT, {
+    immediate: false,
+  })
 
   function open(value: PanelNotificationProps) {
-    notification.value = value;
-    startTimeout();
+    notification.value = value
+    startTimeout()
   }
 
   function close() {
-    stopTimeout();
-    notification.value = undefined;
+    stopTimeout()
+    notification.value = undefined
   }
 
-  return { notification, open, close };
+  return { notification, open, close }
 }

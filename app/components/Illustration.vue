@@ -1,18 +1,18 @@
 <script setup lang="ts">
 const props = defineProps<{
-  name: string;
-}>();
+  name: string
+}>()
 
-const loadSvgMarkup = ILLUSTRATION_LOADERS[props.name];
+const loadSvgMarkup = ILLUSTRATION_LOADERS[props.name]
 if (!loadSvgMarkup) {
   throw createError({
     statusCode: 500,
     statusMessage: `Unknown illustration "${props.name}"`,
     fatal: true,
-  });
+  })
 }
 
-const svgMarkup = await loadSvgMarkup();
+const svgMarkup = await loadSvgMarkup()
 </script>
 
 <template>

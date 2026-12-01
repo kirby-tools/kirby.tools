@@ -1,58 +1,54 @@
 <script setup lang="ts">
-import type { ProductId } from "#shared/products";
-import { isObject } from "utilful/object";
-import { isProductId } from "#shared/products";
+import type { ProductId } from '#shared/products'
+import { isObject } from 'utilful/object'
+import { isProductId } from '#shared/products'
 
-const { data: page } = await useAsyncData("index", () =>
-  queryCollection("index").first(),
-);
+const { data: page } = await useAsyncData('index', () => queryCollection('index').first())
 
 if (!page.value) {
   throw createError({
     statusCode: 404,
-    statusMessage: "Page not found",
+    statusMessage: 'Page not found',
     fatal: true,
-  });
+  })
 }
 
-const NuxtLink = resolveComponent("NuxtLink");
-const PRODUCT_MOCKS: Partial<
-  Record<ProductId, ReturnType<typeof resolveComponent>>
-> = {
-  copilot: resolveComponent("ProductCopilotFieldPicker"),
-  "content-translator": resolveComponent("ProductTranslatorDialog"),
-  "seo-audit": resolveComponent("ProductSeoAuditReport"),
-  "serp-preview": resolveComponent("ProductSerpPreviewSnippet"),
-  minimap: resolveComponent("ProductMinimapSidebar"),
-  "deploy-trigger": resolveComponent("ProductDeployTriggerScene"),
-};
+const NuxtLink = resolveComponent('NuxtLink')
+const PRODUCT_MOCKS: Partial<Record<ProductId, ReturnType<typeof resolveComponent>>> = {
+  copilot: resolveComponent('ProductCopilotFieldPicker'),
+  'content-translator': resolveComponent('ProductTranslatorDialog'),
+  'seo-audit': resolveComponent('ProductSeoAuditReport'),
+  'serp-preview': resolveComponent('ProductSerpPreviewSnippet'),
+  minimap: resolveComponent('ProductMinimapSidebar'),
+  'deploy-trigger': resolveComponent('ProductDeployTriggerScene'),
+}
 
-const { isLoading } = useLoadingIndicator();
-const isEntering = ref(false);
-const hasEntered = ref(false);
+const { isLoading } = useLoadingIndicator()
+const isEntering = ref(false)
+const hasEntered = ref(false)
 
 onMounted(() => {
   setTimeout(() => {
-    isEntering.value = true;
+    isEntering.value = true
     setTimeout(() => {
-      hasEntered.value = true;
-    }, 1000);
-  }, 0);
-});
+      hasEntered.value = true
+    }, 1000)
+  }, 0)
+})
 
 useSeoMeta({
-  titleTemplate: "",
+  titleTemplate: '',
   title: page.value.seo?.title || page.value.title,
   ogTitle: page.value.seo?.title || page.value.title,
   description: page.value.seo?.description || page.value.description,
   ogDescription: page.value.seo?.description || page.value.description,
-});
+})
 
-defineOgImage("Default", {
-  headline: "Kirby Tools",
+defineOgImage('Default', {
+  headline: 'Kirby Tools',
   title: page.value.title,
   description: page.value.description,
-});
+})
 </script>
 
 <template>
@@ -140,9 +136,7 @@ defineOgImage("Default", {
       />
 
       <UPageSection
-        v-for="(product, index) in page.products.filter(
-          (product) => product.license === license,
-        )"
+        v-for="(product, index) in page.products.filter((product) => product.license === license)"
         :id="product.id"
         :key="index"
         :title="product.title"
@@ -156,10 +150,7 @@ defineOgImage("Default", {
       >
         <template #top>
           <BackgroundContainerRules>
-            <BackgroundDots
-              mask="fade-bottom"
-              class="h-[19rem] sm:h-[22rem] lg:h-[26rem]"
-            />
+            <BackgroundDots mask="fade-bottom" class="h-[19rem] sm:h-[22rem] lg:h-[26rem]" />
           </BackgroundContainerRules>
         </template>
 
@@ -169,9 +160,7 @@ defineOgImage("Default", {
             :as="product.headline.to ? NuxtLink : 'span'"
             :label="product.headline.label"
             :icon="
-              isObject(product.headline.icon)
-                ? product.headline.icon.name
-                : product.headline.icon
+              isObject(product.headline.icon) ? product.headline.icon.name : product.headline.icon
             "
             :to="product.headline.to"
             :color="product.headline.color"
@@ -202,10 +191,7 @@ defineOgImage("Default", {
         <span v-html="page.cta.title" />
       </template>
 
-      <Illustration
-        name="partnershapes-13"
-        class="w-1/3 max-lg:mt-4 lg:mx-auto lg:w-2/5"
-      />
+      <Illustration name="partnershapes-13" class="w-1/3 max-lg:mt-4 lg:mx-auto lg:w-2/5" />
     </UPageCTA>
   </div>
 </template>

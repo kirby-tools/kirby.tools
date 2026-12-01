@@ -16,7 +16,7 @@ plan:
   button:
     label: Get Your Translator
     color: primary
-    to: "#"
+    to: '#'
   features:
     - For Kirby 4, 5 & 6
     - Unlimited owned sites

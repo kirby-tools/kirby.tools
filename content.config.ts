@@ -1,23 +1,23 @@
-import { defineCollection, defineContentConfig, z } from "@nuxt/content";
+import { defineCollection, defineContentConfig, z } from '@nuxt/content'
 
-const variantEnum = z.enum(["solid", "outline", "subtle", "soft", "ghost", "link"]);
-const badgeVariantEnum = z.enum(["solid", "outline", "subtle", "soft"]);
-const colorEnum = z.enum(["primary", "neutral", "error", "warning", "success", "info"]);
-const sizeEnum = z.enum(["xs", "sm", "md", "lg", "xl"]);
-const orientationEnum = z.enum(["vertical", "horizontal"]);
+const variantEnum = z.enum(['solid', 'outline', 'subtle', 'soft', 'ghost', 'link'])
+const badgeVariantEnum = z.enum(['solid', 'outline', 'subtle', 'soft'])
+const colorEnum = z.enum(['primary', 'neutral', 'error', 'warning', 'success', 'info'])
+const sizeEnum = z.enum(['xs', 'sm', 'md', 'lg', 'xl'])
+const orientationEnum = z.enum(['vertical', 'horizontal'])
 
 const createBaseSchema = () =>
   z.object({
     title: z.string().nonempty(),
     description: z.string().nonempty(),
-  });
+  })
 
 const createFeatureItemSchema = () =>
   createBaseSchema().extend({
     orientation: orientationEnum.optional(),
     icon: z.string().nonempty(),
     class: z.string().optional(),
-  });
+  })
 
 const createLinkSchema = () =>
   z.object({
@@ -29,7 +29,7 @@ const createLinkSchema = () =>
     target: z.string().optional(),
     color: colorEnum.optional(),
     variant: variantEnum.optional(),
-  });
+  })
 
 const createBadgeSchema = () =>
   z.object({
@@ -46,7 +46,7 @@ const createBadgeSchema = () =>
     variant: badgeVariantEnum.optional(),
     size: sizeEnum.optional(),
     class: z.string().optional(),
-  });
+  })
 
 const createCodeSchema = () =>
   z.object({
@@ -58,7 +58,7 @@ const createCodeSchema = () =>
       }),
     ),
     minHeight: z.string().optional(),
-  });
+  })
 
 const createFeatureCardSchema = () =>
   createBaseSchema().extend({
@@ -67,13 +67,13 @@ const createFeatureCardSchema = () =>
     to: z.string().optional(),
     target: z.string().optional(),
     wide: z.boolean().optional(),
-  });
+  })
 
 export default defineContentConfig({
   collections: {
     index: defineCollection({
-      type: "page",
-      source: "index.yml",
+      type: 'page',
+      source: 'index.yml',
       schema: createBaseSchema().extend({
         hero: createBaseSchema().extend({
           headline: createBadgeSchema(),
@@ -97,7 +97,7 @@ export default defineContentConfig({
         }),
         products: z.array(
           createBaseSchema().extend({
-            license: z.enum(["commercial", "free"]),
+            license: z.enum(['commercial', 'free']),
             id: z.string().nonempty(),
             headline: createBadgeSchema().optional(),
             orientation: orientationEnum.optional(),
@@ -121,30 +121,30 @@ export default defineContentConfig({
       }),
     }),
     pages: defineCollection({
-      type: "page",
+      type: 'page',
       source: {
-        include: "**",
+        include: '**',
         exclude: [
-          "index.yml",
-          "1.docs/**", // Covered by the `docs` collection.
-          "**/changelog/**",
-          "blog.yml",
-          "blog/**",
+          'index.yml',
+          '1.docs/**', // Covered by the `docs` collection.
+          '**/changelog/**',
+          'blog.yml',
+          'blog/**',
         ],
       },
       schema: createBaseSchema(),
     }),
     blog: defineCollection({
-      type: "page",
-      source: "blog.yml",
+      type: 'page',
+      source: 'blog.yml',
       schema: createBaseSchema().extend({
         hero: createBaseSchema(),
       }),
     }),
     posts: defineCollection({
-      type: "page",
+      type: 'page',
       source: {
-        include: "blog/**/*.md",
+        include: 'blog/**/*.md',
       },
       schema: createBaseSchema().extend({
         image: z.object({ src: z.string().nonempty() }).optional(),
@@ -153,15 +153,15 @@ export default defineContentConfig({
       }),
     }),
     docs: defineCollection({
-      type: "page",
+      type: 'page',
       source: {
-        include: "1.docs/**/*",
+        include: '1.docs/**/*',
       },
       schema: createBaseSchema(),
     }),
     product: defineCollection({
-      source: "**/index.yml",
-      type: "page",
+      source: '**/index.yml',
+      type: 'page',
       schema: createBaseSchema().extend({
         orientation: orientationEnum.optional(),
         hero: createBaseSchema().extend({
@@ -203,8 +203,8 @@ export default defineContentConfig({
       }),
     }),
     buy: defineCollection({
-      source: "**/buy.yml",
-      type: "page",
+      source: '**/buy.yml',
+      type: 'page',
       schema: createBaseSchema().extend({
         hero: createBaseSchema(),
         illustration: z
@@ -233,16 +233,16 @@ export default defineContentConfig({
       }),
     }),
     changelog: defineCollection({
-      type: "page",
-      source: "**/changelog.md",
+      type: 'page',
+      source: '**/changelog.md',
       schema: createBaseSchema(),
     }),
     versions: defineCollection({
-      type: "page",
-      source: "**/changelog/*.md",
+      type: 'page',
+      source: '**/changelog/*.md',
       schema: createBaseSchema().extend({
         date: z.string().nonempty(),
       }),
     }),
   },
-});
+})

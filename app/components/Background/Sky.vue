@@ -1,54 +1,51 @@
 <script setup lang="ts">
-import { kebabCase } from "scule";
+import { kebabCase } from 'scule'
 
 interface Star {
-  x: number;
-  y: number;
-  size: number;
-  twinkleDelay: number;
-  id: string;
+  x: number
+  y: number
+  size: number
+  twinkleDelay: number
+  id: string
 }
 
 const props = withDefaults(
   defineProps<{
-    starCount?: number;
-    color?: string;
-    size?: { min: number; max: number };
-    speed?: "slow" | "normal" | "fast";
+    starCount?: number
+    color?: string
+    size?: { min: number; max: number }
+    speed?: 'slow' | 'normal' | 'fast'
   }>(),
   {
     starCount: 50,
-    color: "var(--ui-primary)",
+    color: 'var(--ui-primary)',
     size: () => ({
       min: 1,
       max: 3,
     }),
-    speed: "normal",
+    speed: 'normal',
   },
-);
+)
 
-const route = useRoute();
+const route = useRoute()
 
-const stars = useState<Star[]>(`${kebabCase(route.path)}-sky`, () =>
-  generateStars(props.starCount),
-);
+const stars = useState<Star[]>(`${kebabCase(route.path)}-sky`, () => generateStars(props.starCount))
 
 const twinkleDuration = computed(() => {
   const speedMap: Record<string, string> = {
-    slow: "4s",
-    normal: "2s",
-    fast: "1s",
-  };
-  return speedMap[props.speed];
-});
+    slow: '4s',
+    normal: '2s',
+    fast: '1s',
+  }
+  return speedMap[props.speed]
+})
 
 function generateStars(count: number): Star[] {
   return Array.from({ length: count }, () => {
-    const x = Math.floor(Math.random() * 100);
-    const y = Math.floor(Math.random() * 100);
-    const size =
-      Math.random() * (props.size.max - props.size.min) + props.size.min;
-    const twinkleDelay = Math.random() * 5;
+    const x = Math.floor(Math.random() * 100)
+    const y = Math.floor(Math.random() * 100)
+    const size = Math.random() * (props.size.max - props.size.min) + props.size.min
+    const twinkleDelay = Math.random() * 5
 
     return {
       x,
@@ -56,8 +53,8 @@ function generateStars(count: number): Star[] {
       size,
       twinkleDelay,
       id: Math.random().toString(36).substring(2, 9),
-    };
-  });
+    }
+  })
 }
 </script>
 

@@ -1,61 +1,60 @@
 <script lang="ts" setup>
-import { THEME_COLORS } from "#shared/theme";
+import { THEME_COLORS } from '#shared/theme'
 
 const props = withDefaults(
   defineProps<{
-    beamDuration?: number;
+    beamDuration?: number
   }>(),
   { beamDuration: 12 },
-);
+)
 
-const PERSPECTIVE = 100;
-const BEAMS_PER_SIDE = 3;
+const PERSPECTIVE = 100
+const BEAMS_PER_SIDE = 3
 
 /** Beam width, as a percentage of the side it rises along. */
-const BEAM_SIZE = 5;
+const BEAM_SIZE = 5
 
 /**
  * A beam takes the hue alone and renders it at one lightness and chroma, so the
  * four read as a set rather than as their ramps.
  */
-const BEAM_HUES = Object.values(THEME_COLORS).map(({ h }) => h);
+const BEAM_HUES = Object.values(THEME_COLORS).map(({ h }) => h)
 
 /**
  * How far into its rise a beam may already be on the first frame, as a
  * fraction of its duration.
  */
-const BEAM_HEAD_START = 0.25;
+const BEAM_HEAD_START = 0.25
 
 /**
  * Shortest and longest rise, as factors of `beamDuration`. Equal durations
  * would keep the phases bunched the way they start.
  */
-const [BEAM_DURATION_MIN, BEAM_DURATION_MAX] = [0.85, 1.15];
+const [BEAM_DURATION_MIN, BEAM_DURATION_MAX] = [0.85, 1.15]
 
 const SIDE_LAYOUTS = [
   {
-    key: "top",
-    class: "absolute h-[100cqmax] w-[100cqi] origin-top rotate-x-[-90deg]",
+    key: 'top',
+    class: 'absolute h-[100cqmax] w-[100cqi] origin-top rotate-x-[-90deg]',
   },
   {
-    key: "bottom",
-    class:
-      "absolute top-full h-[100cqmax] w-[100cqi] origin-top rotate-x-[-90deg]",
+    key: 'bottom',
+    class: 'absolute top-full h-[100cqmax] w-[100cqi] origin-top rotate-x-[-90deg]',
   },
   {
-    key: "left",
+    key: 'left',
     // Rotating around Z before X is what stands this side on edge. Tailwind's
     // `rotate-*` utilities always compose in X, Y, Z order, so they cannot
     // express it.
     class:
-      "absolute top-0 left-0 h-[100cqmax] w-[100cqh] origin-top-left [transform:rotate(90deg)_rotateX(-90deg)]",
+      'absolute top-0 left-0 h-[100cqmax] w-[100cqh] origin-top-left [transform:rotate(90deg)_rotateX(-90deg)]',
   },
   {
-    key: "right",
+    key: 'right',
     class:
-      "absolute top-0 right-0 h-[100cqmax] w-[100cqh] origin-top-right [transform:rotate(-90deg)_rotateX(-90deg)]",
+      'absolute top-0 right-0 h-[100cqmax] w-[100cqh] origin-top-right [transform:rotate(-90deg)_rotateX(-90deg)]',
   },
-];
+]
 
 /**
  * One step per stream. Sharing a single step and reading it at different
@@ -65,7 +64,7 @@ const SCATTER_STEPS = {
   delay: 0.618033988749895, // Golden ratio minus one
   duration: 0.414213562373095, // Square root of two, minus one
   aspectRatio: 0.732050807568877, // Square root of three, minus one
-};
+}
 
 /**
  * Distributes values over [0, 1): spread evenly enough to read as random, but
@@ -73,30 +72,24 @@ const SCATTER_STEPS = {
  * initial HTML instead of waiting for hydration.
  */
 function scatter(n: number, step: number) {
-  return (n * step) % 1;
+  return (n * step) % 1
 }
 
 function generateBeams(side: number) {
   return Array.from({ length: BEAMS_PER_SIDE }, (_, index) => {
-    const seed = side * BEAMS_PER_SIDE + index;
+    const seed = side * BEAMS_PER_SIDE + index
 
     return {
       x: `${(index * 100) / BEAMS_PER_SIDE}%`,
-      delay: -(
-        scatter(seed + 1, SCATTER_STEPS.delay) *
-        BEAM_HEAD_START *
-        props.beamDuration
-      ),
+      delay: -(scatter(seed + 1, SCATTER_STEPS.delay) * BEAM_HEAD_START * props.beamDuration),
       duration:
         props.beamDuration *
         (BEAM_DURATION_MIN +
-          scatter(seed + 1, SCATTER_STEPS.duration) *
-            (BEAM_DURATION_MAX - BEAM_DURATION_MIN)),
+          scatter(seed + 1, SCATTER_STEPS.duration) * (BEAM_DURATION_MAX - BEAM_DURATION_MIN)),
       hue: BEAM_HUES[seed % BEAM_HUES.length]!,
-      aspectRatio:
-        2 + Math.floor(scatter(seed + 1, SCATTER_STEPS.aspectRatio) * 8),
-    };
-  });
+      aspectRatio: 2 + Math.floor(scatter(seed + 1, SCATTER_STEPS.aspectRatio) * 8),
+    }
+  })
 }
 
 const sides = computed(() =>
@@ -104,7 +97,7 @@ const sides = computed(() =>
     ...layout,
     beams: generateBeams(index),
   })),
-);
+)
 </script>
 
 <template>

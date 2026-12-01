@@ -1,53 +1,48 @@
 <script setup lang="ts">
-import { withoutTrailingSlash } from "ufo";
+import { withoutTrailingSlash } from 'ufo'
 
 definePageMeta({
-  layout: "docs",
-});
+  layout: 'docs',
+})
 
-const route = useRoute();
-const { productId, product } = useProduct();
+const route = useRoute()
+const { productId, product } = useProduct()
 
-const { data: page } = await useAsyncData(
-  withoutTrailingSlash(route.path),
-  () => queryCollection("docs").path(withoutTrailingSlash(route.path)).first(),
-);
+const { data: page } = await useAsyncData(withoutTrailingSlash(route.path), () =>
+  queryCollection('docs').path(withoutTrailingSlash(route.path)).first(),
+)
 
 if (!page.value) {
   throw createError({
     statusCode: 404,
-    statusMessage: "Page not found",
+    statusMessage: 'Page not found',
     fatal: true,
-  });
+  })
 }
 
 const { data: surround } = await useAsyncData(
   `${withoutTrailingSlash(route.path)}-surround`,
   () => {
-    return queryCollectionItemSurroundings(
-      "docs",
-      withoutTrailingSlash(route.path),
-      {
-        fields: ["description"],
-      },
-    ).andWhere((query) => query.where("path", "LIKE", `%${productId.value}/%`));
+    return queryCollectionItemSurroundings('docs', withoutTrailingSlash(route.path), {
+      fields: ['description'],
+    }).andWhere((query) => query.where('path', 'LIKE', `%${productId.value}/%`))
   },
-);
+)
 
 useSeoMeta({
   title: page.value.title,
   ogTitle: `${page.value.title} – ${product.value?.name}`,
   description: page.value.description,
   ogDescription: page.value.description,
-});
+})
 
-useMarkdownAlternate();
+useMarkdownAlternate()
 
-defineOgImage("Default", {
+defineOgImage('Default', {
   productId: productId.value,
   title: page.value.title,
   description: page.value.description,
-});
+})
 </script>
 
 <template>

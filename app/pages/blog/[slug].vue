@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import { isProductId, productPath, PRODUCTS } from "#shared/products";
+import { isProductId, productPath, PRODUCTS } from '#shared/products'
 
-const route = useRoute();
+const route = useRoute()
 
 const { data: post } = await useAsyncData(route.path, () =>
-  queryCollection("posts").path(route.path).first(),
-);
+  queryCollection('posts').path(route.path).first(),
+)
 if (!post.value) {
   throw createError({
     statusCode: 404,
-    statusMessage: "Post not found",
+    statusMessage: 'Post not found',
     fatal: true,
-  });
+  })
 }
 
 useSeoMeta({
@@ -20,22 +20,20 @@ useSeoMeta({
   description: post.value.description,
   ogDescription: post.value.description,
   ...(post.value.image?.src ? { ogImage: post.value.image.src } : {}),
-});
+})
 
-const productId = isProductId(post.value.product)
-  ? post.value.product
-  : undefined;
-const productTile = getProductTile(productId);
+const productId = isProductId(post.value.product) ? post.value.product : undefined
+const productTile = getProductTile(productId)
 
-useMarkdownAlternate();
+useMarkdownAlternate()
 
 if (!post.value.image?.src) {
-  defineOgImage("Default", {
-    headline: "Blog",
+  defineOgImage('Default', {
+    headline: 'Blog',
     title: post.value.title,
     description: post.value.description,
     productId: post.value.product,
-  });
+  })
 }
 </script>
 
@@ -54,11 +52,11 @@ if (!post.value.image?.src) {
           />
           <span class="text-muted">&middot;</span>
           <time class="text-muted">{{
-            new Date(post.date).toLocaleDateString("en", {
-              year: "numeric",
-              month: "short",
-              day: "numeric",
-              timeZone: "UTC",
+            new Date(post.date).toLocaleDateString('en', {
+              year: 'numeric',
+              month: 'short',
+              day: 'numeric',
+              timeZone: 'UTC',
             })
           }}</time>
         </div>
@@ -68,25 +66,12 @@ if (!post.value.image?.src) {
         <PageMarkdownActions :product="post.product" />
       </template>
 
-      <div
-        class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6"
-      >
-        <ULink
-          to="https://byjohann.link"
-          target="_blank"
-          class="group flex items-center gap-3"
-        >
-          <UAvatar
-            src="/img/johann-schopplich.png"
-            alt="Johann Schopplich"
-            size="lg"
-          />
+      <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+        <ULink to="https://byjohann.link" target="_blank" class="group flex items-center gap-3">
+          <UAvatar src="/img/johann-schopplich.png" alt="Johann Schopplich" size="lg" />
           <div class="flex flex-col">
-            <span class="text-sm font-medium text-highlighted"
-              >Johann Schopplich</span
-            >
-            <span
-              class="text-xs text-muted transition-colors group-hover:text-primary"
+            <span class="text-sm font-medium text-highlighted">Johann Schopplich</span>
+            <span class="text-xs text-muted transition-colors group-hover:text-primary"
               >@johannschopplich</span
             >
           </div>
@@ -104,13 +89,10 @@ if (!post.value.image?.src) {
             <UIcon :name="productTile.icon" class="size-5" />
           </span>
           <div class="flex flex-col">
-            <span class="text-sm font-medium text-highlighted">{{
-              PRODUCTS[productId].name
+            <span class="text-sm font-medium text-highlighted">{{ PRODUCTS[productId].name }}</span>
+            <span class="text-xs text-muted transition-colors group-hover:text-primary">{{
+              PRODUCTS[productId].description
             }}</span>
-            <span
-              class="text-xs text-muted transition-colors group-hover:text-primary"
-              >{{ PRODUCTS[productId].description }}</span
-            >
           </div>
         </ULink>
       </div>

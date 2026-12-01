@@ -1,37 +1,27 @@
 <script setup lang="ts">
-import { withKeys, withModifiers } from "vue";
+import { withKeys, withModifiers } from 'vue'
 
-const mock = useTemplateRef("mock");
-const {
-  value,
-  acceptedValue,
-  suggestion,
-  isFading,
-  isPaused,
-  canPause,
-  togglePause,
-} = useCopilotSuggestionLoop(() => mock.value?.$el);
+const mock = useTemplateRef('mock')
+const { value, acceptedValue, suggestion, isFading, isPaused, canPause, togglePause } =
+  useCopilotSuggestionLoop(() => mock.value?.$el)
 
-provide(panelMockInertKey, true);
+provide(panelMockInertKey, true)
 
 // The Mock's `<figure>` is the toggle, since the Panel inside it is inert.
 const pauseButton = computed(() =>
   canPause.value
     ? {
-        role: "button",
+        role: 'button',
         tabindex: 0,
-        "aria-label": "Pause animation",
-        "aria-pressed": isPaused.value,
+        'aria-label': 'Pause animation',
+        'aria-pressed': isPaused.value,
         class:
-          "group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+          'group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
         onClick: togglePause,
-        onKeydown: withKeys(withModifiers(togglePause, ["prevent"]), [
-          "enter",
-          "space",
-        ]),
+        onKeydown: withKeys(withModifiers(togglePause, ['prevent']), ['enter', 'space']),
       }
     : {},
-);
+)
 </script>
 
 <template>
@@ -40,10 +30,7 @@ const pauseButton = computed(() =>
       <UIcon
         :name="isPaused ? 'i-ri-play-fill' : 'i-ri-pause-fill'"
         class="ms-auto size-4 text-dimmed transition-opacity"
-        :class="
-          !isPaused &&
-          'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'
-        "
+        :class="!isPaused && 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'"
       />
     </template>
 
@@ -68,7 +55,7 @@ const pauseButton = computed(() =>
 </template>
 
 <style>
-.panel-mock[aria-pressed="true"] .k-copilot-suggestion-indicator {
+.panel-mock[aria-pressed='true'] .k-copilot-suggestion-indicator {
   animation-play-state: paused;
 }
 </style>

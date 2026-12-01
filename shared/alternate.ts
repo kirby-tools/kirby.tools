@@ -1,57 +1,52 @@
-import type { ProductId } from "./products";
-import { withoutTrailingSlash } from "ufo";
-import { isProductId, PRODUCTS } from "./products";
+import type { ProductId } from './products'
+import { withoutTrailingSlash } from 'ufo'
+import { isProductId, PRODUCTS } from './products'
 
-export type AlternateCollection = "docs" | "posts" | "pages";
+export type AlternateCollection = 'docs' | 'posts' | 'pages'
 
 export type Alternate =
-  | { kind: "collection"; collection: AlternateCollection }
-  | { kind: "changelog"; productId: ProductId };
+  | { kind: 'collection'; collection: AlternateCollection }
+  | { kind: 'changelog'; productId: ProductId }
 
-const SUFFIX = ".md";
+const SUFFIX = '.md'
 
 /** Prose outside the docs and blog trees that agents get asked about, minus the legal boilerplate. */
-const PROSE_PATHS = new Set([
-  "/ai",
-  "/license",
-  "/license-compatibility",
-  "/upgrading-to-kirby-6",
-]);
+const PROSE_PATHS = new Set(['/ai', '/license', '/license-compatibility', '/upgrading-to-kirby-6'])
 
 /** Resolves what a page's alternate renders from, or `undefined` for a page without one. */
 export function resolveAlternate(path: string): Alternate | undefined {
-  const normalizedPath = withoutTrailingSlash(path);
-  const segments = normalizedPath.split("/").filter(Boolean);
+  const normalizedPath = withoutTrailingSlash(path)
+  const segments = normalizedPath.split('/').filter(Boolean)
 
   if (PROSE_PATHS.has(normalizedPath)) {
-    return { kind: "collection", collection: "pages" };
+    return { kind: 'collection', collection: 'pages' }
   }
 
   if (segments.length > 1) {
-    if (segments[0] === "docs") {
-      return { kind: "collection", collection: "docs" };
+    if (segments[0] === 'docs') {
+      return { kind: 'collection', collection: 'docs' }
     }
-    if (segments[0] === "blog") {
-      return { kind: "collection", collection: "posts" };
+    if (segments[0] === 'blog') {
+      return { kind: 'collection', collection: 'posts' }
     }
   }
 
-  const [productId, section] = segments;
+  const [productId, section] = segments
   if (
     segments.length === 2 &&
-    section === "changelog" &&
+    section === 'changelog' &&
     isProductId(productId) &&
     PRODUCTS[productId].hasChangelog
   ) {
-    return { kind: "changelog", productId };
+    return { kind: 'changelog', productId }
   }
 }
 
 export function alternatePath(path: string): string {
-  return `${withoutTrailingSlash(path)}${SUFFIX}`;
+  return `${withoutTrailingSlash(path)}${SUFFIX}`
 }
 
 /** Recovers the page an alternate belongs to, or `undefined` for any other path. */
 export function pagePath(path: string): string | undefined {
-  return path.endsWith(SUFFIX) ? path.slice(0, -SUFFIX.length) : undefined;
+  return path.endsWith(SUFFIX) ? path.slice(0, -SUFFIX.length) : undefined
 }

@@ -4,7 +4,7 @@ navigation.icon: i-ri-translate
 hero:
   orientation: horizontal
   headline:
-    label: "New: Translate Kirby Modules"
+    label: 'New: Translate Kirby Modules'
     to: /docs/content-translator/advanced/cascade
     icon: i-ri-translate-2
     color: neutral
@@ -24,7 +24,7 @@ sections:
       - id: batch-translation
         name: Batch Translation
         title: Pick languages and strategy in one dialog
-        description: "In the default language, tick the target languages and choose DeepL or the AI Kirby Copilot is set up with. Every eligible field comes with it, nested or not."
+        description: 'In the default language, tick the target languages and choose DeepL or the AI Kirby Copilot is set up with. Every eligible field comes with it, nested or not.'
         to: /docs/content-translator/configuration/local#batch
         wide: true
       - id: kirbytags

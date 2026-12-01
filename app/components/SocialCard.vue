@@ -1,25 +1,25 @@
 <script setup lang="ts">
-import type { ProductId } from "#shared/products";
-import type { SocialCardFormat } from "#shared/social-card";
-import { isExhibitionProductId } from "#shared/exhibition";
-import { PRODUCTS } from "#shared/products";
-import { SOCIAL_CARD_FORMATS } from "#shared/social-card";
+import type { ProductId } from '#shared/products'
+import type { SocialCardFormat } from '#shared/social-card'
+import { isExhibitionProductId } from '#shared/exhibition'
+import { PRODUCTS } from '#shared/products'
+import { SOCIAL_CARD_FORMATS } from '#shared/social-card'
 
 const props = withDefaults(
   defineProps<{
-    productId: ProductId;
-    format?: SocialCardFormat;
+    productId: ProductId
+    format?: SocialCardFormat
   }>(),
-  { format: "og" },
-);
+  { format: 'og' },
+)
 
-provide(panelMockInertKey, true);
-provide(panelMockFramedKey, true);
-provide(sceneInPngKey, true);
+provide(panelMockInertKey, true)
+provide(panelMockFramedKey, true)
+provide(sceneInPngKey, true)
 
-const product = computed(() => PRODUCTS[props.productId]);
-const size = computed(() => SOCIAL_CARD_FORMATS[props.format]);
-const isWide = computed(() => props.format === "og");
+const product = computed(() => PRODUCTS[props.productId])
+const size = computed(() => SOCIAL_CARD_FORMATS[props.format])
+const isWide = computed(() => props.format === 'og')
 </script>
 
 <template>
@@ -47,12 +47,9 @@ const isWide = computed(() => props.format === "og");
           v-if="isWide"
           class="mt-1.5 max-w-[960px] text-3xl leading-tight font-medium text-balance text-(--social-card-tagline)"
         >
-          {{ product.tagline.join(" ") }}
+          {{ product.tagline.join(' ') }}
         </p>
-        <p
-          v-else
-          class="mt-4 text-5xl leading-tight font-medium text-(--social-card-tagline)"
-        >
+        <p v-else class="mt-4 text-5xl leading-tight font-medium text-(--social-card-tagline)">
           <span v-for="line in product.tagline" :key="line" class="block">
             {{ line }}
           </span>
@@ -68,16 +65,10 @@ const isWide = computed(() => props.format === "og");
     <!-- The frame keeps its height, so a Tagline that wraps takes its room from the header and lifts the title. -->
     <div
       class="flex-none rounded-t-[12px] border-b-0 border-black/5 shadow-[0_0_100px] shadow-primary-500/30"
-      :class="
-        isWide
-          ? 'mx-[75px] h-[400px] border-4'
-          : 'mx-[100px] h-[640px] border-6'
-      "
+      :class="isWide ? 'mx-[75px] h-[400px] border-4' : 'mx-[100px] h-[640px] border-6'"
     >
       <!-- Chrome clips each layer on its own and leaves a light seam in the corners; a no-op mask clips the subtree in one pass. -->
-      <div
-        class="relative h-full overflow-hidden rounded-t-[8px] mask-[linear-gradient(#000_0_0)]"
-      >
+      <div class="relative h-full overflow-hidden rounded-t-[8px] mask-[linear-gradient(#000_0_0)]">
         <div class="h-full" :style="{ zoom: isWide ? 1 : 1.4 }">
           <component
             :is="EXHIBITION_SCENES[productId]"
@@ -86,9 +77,7 @@ const isWide = computed(() => props.format === "og");
           />
           <SocialCardCode v-else v-bind="SOCIAL_CARD_CODE[productId]" />
         </div>
-        <div
-          class="absolute inset-x-0 bottom-0 h-14 bg-linear-to-b from-transparent to-black/50"
-        />
+        <div class="absolute inset-x-0 bottom-0 h-14 bg-linear-to-b from-transparent to-black/50" />
       </div>
     </div>
   </div>
@@ -99,12 +88,8 @@ const isWide = computed(() => props.format === "og");
    card takes them at reduced chroma. */
 .social-card {
   --social-card-chroma: 0.8;
-  --social-card-back: oklch(
-    from var(--color-primary-950) l calc(c * var(--social-card-chroma)) h
-  );
-  --social-card-title: oklch(
-    from var(--color-primary-400) l calc(c * var(--social-card-chroma)) h
-  );
+  --social-card-back: oklch(from var(--color-primary-950) l calc(c * var(--social-card-chroma)) h);
+  --social-card-title: oklch(from var(--color-primary-400) l calc(c * var(--social-card-chroma)) h);
   --social-card-tagline: oklch(
     from var(--color-primary-500) l calc(c * var(--social-card-chroma)) h
   );

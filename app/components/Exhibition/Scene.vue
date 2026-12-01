@@ -1,35 +1,34 @@
 <script setup lang="ts">
 const props = defineProps<{
-  page: ExhibitionPage;
-  viewButton?: PanelViewButton;
-  notification?: PanelNotificationProps;
-  crop?: "hero";
-  cursor?: MockCursor;
-}>();
+  page: ExhibitionPage
+  viewButton?: PanelViewButton
+  notification?: PanelNotificationProps
+  crop?: 'hero'
+  cursor?: MockCursor
+}>()
 
 const emit = defineEmits<{
-  cancel: [];
-  discard: [];
-  save: [];
-  closeNotification: [];
-}>();
+  cancel: []
+  discard: []
+  save: []
+  closeNotification: []
+}>()
 
-const { languageCode, content, diff, hasDiff, update, save, discard } =
-  props.page;
-const isInert = inject(panelMockInertKey, false);
+const { languageCode, content, diff, hasDiff, update, save, discard } = props.page
+const isInert = inject(panelMockInertKey, false)
 // A host that frames the Scene sets its height, which crops the Stage too.
-const isFramed = inject(panelMockFramedKey, false);
+const isFramed = inject(panelMockFramedKey, false)
 
 const viewButtons = computed<PanelViewButton[]>(() => {
   // The languages button earns its place only where the reader can click it.
   const kirbyButtons = isInert
     ? kirbyViewButtons()
     : kirbyViewButtons(languageCode.value, (code) => {
-        languageCode.value = code;
-      });
+        languageCode.value = code
+      })
 
-  return props.viewButton ? [props.viewButton, ...kirbyButtons] : kirbyButtons;
-});
+  return props.viewButton ? [props.viewButton, ...kirbyButtons] : kirbyButtons
+})
 </script>
 
 <template>
@@ -46,11 +45,11 @@ const viewButtons = computed<PanelViewButton[]>(() => {
       :has-diff="hasDiff"
       @discard="
         discard();
-        emit('discard');
+        emit('discard')
       "
       @save="
         save();
-        emit('save');
+        emit('save')
       "
     />
 
@@ -99,10 +98,7 @@ const viewButtons = computed<PanelViewButton[]>(() => {
             type="text"
             :has-diff="'dates' in diff"
           >
-            <PanelInput
-              :value="content.dates"
-              @input="update({ dates: $event })"
-            />
+            <PanelInput :value="content.dates" @input="update({ dates: $event })" />
           </PanelField>
         </PanelFieldset>
       </k-column>

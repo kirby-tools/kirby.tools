@@ -1,68 +1,61 @@
 <script setup lang="ts">
-import type { ProductTile } from "~/utils/product-tile";
+import type { ProductTile } from '~/utils/product-tile'
 
 const SPRING_TRANSITION = {
-  type: "spring",
+  type: 'spring',
   stiffness: 300,
   damping: 30,
-} as const;
+} as const
 
-const route = useRoute();
+const route = useRoute()
 
-const { data: page } = await useAsyncData("blog", () =>
-  queryCollection("blog").first(),
-);
+const { data: page } = await useAsyncData('blog', () => queryCollection('blog').first())
 const { data: posts } = await useAsyncData(route.path, () =>
-  queryCollection("posts").order("date", "DESC").all(),
-);
+  queryCollection('posts').order('date', 'DESC').all(),
+)
 
 useSeoMeta({
   title: page.value?.title,
   ogTitle: `${page.value?.title} – Kirby Tools`,
   description: page.value?.description,
   ogDescription: page.value?.description,
-});
+})
 
-defineOgImage("Default", {
-  headline: "Kirby Tools",
+defineOgImage('Default', {
+  headline: 'Kirby Tools',
   title: page.value?.title,
   description: page.value?.description,
-});
+})
 
 const decoratedPosts = computed(() =>
   (posts.value ?? []).map((post) => ({
     ...post,
     productTile: getProductTile(post.product),
   })),
-);
-const latestPost = computed(() => decoratedPosts.value[0]);
-const olderPosts = computed(() => decoratedPosts.value.slice(1));
+)
+const latestPost = computed(() => decoratedPosts.value[0])
+const olderPosts = computed(() => decoratedPosts.value.slice(1))
 
 function productColorStyle(tile?: ProductTile) {
-  return tile ? { "--product-color": `var(--ui-${tile.color})` } : undefined;
+  return tile ? { '--product-color': `var(--ui-${tile.color})` } : undefined
 }
 
 function formatDate(date: string) {
-  return new Date(date).toLocaleDateString("en", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-    timeZone: "UTC",
-  });
+  return new Date(date).toLocaleDateString('en', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  })
 }
 
 function productTileClass(tile?: ProductTile) {
-  return tile
-    ? "bg-(--product-color)/15 text-(--product-color)"
-    : "bg-elevated text-dimmed";
+  return tile ? 'bg-(--product-color)/15 text-(--product-color)' : 'bg-elevated text-dimmed'
 }
 </script>
 
 <template>
-  <main
-    v-if="page"
-    class="relative flex min-h-[calc(100vh-var(--ui-header-height))] flex-col"
-  >
+  <main v-if="page" class="relative flex min-h-[calc(100vh-var(--ui-header-height))] flex-col">
     <UPageHero :ui="{ container: 'relative py-10 sm:py-16 lg:py-24' }">
       <template #top>
         <BackgroundContainerRules />
@@ -97,9 +90,7 @@ function productTileClass(tile?: ProductTile) {
               <div>
                 <p class="mb-4 font-mono text-xs text-muted">
                   Latest &middot;
-                  <time :datetime="latestPost.date">{{
-                    formatDate(latestPost.date)
-                  }}</time>
+                  <time :datetime="latestPost.date">{{ formatDate(latestPost.date) }}</time>
                 </p>
                 <h2
                   class="font-display text-4xl/tight text-balance text-highlighted sm:text-5xl/tight"
@@ -116,10 +107,7 @@ function productTileClass(tile?: ProductTile) {
                   class="flex size-10 items-center justify-center"
                   :class="productTileClass(latestPost.productTile)"
                 >
-                  <UIcon
-                    :name="latestPost.productTile?.icon ?? 'i-tools-favicon'"
-                    class="size-5"
-                  />
+                  <UIcon :name="latestPost.productTile?.icon ?? 'i-tools-favicon'" class="size-5" />
                   <span v-if="latestPost.productTile" class="sr-only">{{
                     latestPost.productTile.label
                   }}</span>
@@ -153,24 +141,16 @@ function productTileClass(tile?: ProductTile) {
                     class="flex size-7 items-center justify-center"
                     :class="productTileClass(post.productTile)"
                   >
-                    <UIcon
-                      :name="post.productTile?.icon ?? 'i-tools-favicon'"
-                      class="size-4"
-                    />
+                    <UIcon :name="post.productTile?.icon ?? 'i-tools-favicon'" class="size-4" />
                     <span v-if="post.productTile" class="sr-only">{{
                       post.productTile.label
                     }}</span>
                   </span>
-                  <time
-                    :datetime="post.date"
-                    class="font-mono text-xs text-muted"
-                  >
+                  <time :datetime="post.date" class="font-mono text-xs text-muted">
                     {{ formatDate(post.date) }}
                   </time>
                 </div>
-                <h2
-                  class="font-display text-2xl/tight text-balance text-highlighted"
-                >
+                <h2 class="font-display text-2xl/tight text-balance text-highlighted">
                   {{ post.title }}
                 </h2>
                 <p class="mt-2 line-clamp-3 text-sm/6 text-pretty text-muted">

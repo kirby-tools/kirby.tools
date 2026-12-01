@@ -4,35 +4,33 @@
 
 // Imported here rather than in the layer's plugin, so only pages that show a
 // Mock carry Kirby's stylesheet.
-import "#kirby-panel/styles/config.css";
-import "#kirby-panel/styles/reset.css";
-import "#kirby-panel/components/View/Panel.vue?vue&type=style&index=0&lang.css";
+import '#kirby-panel/styles/config.css'
+import '#kirby-panel/styles/reset.css'
+import '#kirby-panel/components/View/Panel.vue?vue&type=style&index=0&lang.css'
 // The `--item-*` tokens `k-choice-input` and `k-empty` read.
-import "#kirby-panel/components/Collection/Item.vue?vue&type=style&index=0&lang.css";
-import "#kirby-panel/styles/utilities.css";
-import { extensions } from "#panel-mock/extensions";
+import '#kirby-panel/components/Collection/Item.vue?vue&type=style&index=0&lang.css'
+import '#kirby-panel/styles/utilities.css'
+import { extensions } from '#panel-mock/extensions'
 
 withDefaults(
   defineProps<{
-    theme?: "light" | "dark" | "system";
-    label?: string;
-    dialogAlign?: "end";
+    theme?: 'light' | 'dark' | 'system'
+    label?: string
+    dialogAlign?: 'end'
   }>(),
-  { theme: "system" },
-);
+  { theme: 'system' },
+)
 
-const emit = defineEmits<{ cancel: [] }>();
+const emit = defineEmits<{ cancel: [] }>()
 
-const isInert = inject(panelMockInertKey, false);
-const isFramed = inject(panelMockFramedKey, false);
+const isInert = inject(panelMockInertKey, false)
+const isFramed = inject(panelMockFramedKey, false)
 </script>
 
 <template>
   <figure
     class="panel-mock"
-    :class="
-      isFramed ? 'h-full' : 'my-6 rounded-(--ui-radius) border border-default'
-    "
+    :class="isFramed ? 'h-full' : 'my-6 rounded-(--ui-radius) border border-default'"
   >
     <!-- As tall as a Window's tab strip, in its tabs' size. -->
     <figcaption
@@ -45,12 +43,7 @@ const isFramed = inject(panelMockFramedKey, false);
       <slot name="chrome" />
     </figcaption>
 
-    <div
-      class="k-panel"
-      :class="isFramed && 'h-full'"
-      :data-theme="theme"
-      :inert="isInert"
-    >
+    <div class="k-panel" :class="isFramed && 'h-full'" :data-theme="theme" :inert="isInert">
       <div class="panel-mock-stage" :class="isFramed && 'h-full'">
         <!-- Kirby's overlay is a `<dialog>` opened with `showModal()`, so the
              platform inerts the view behind it. Nothing here is in the top
@@ -105,8 +98,8 @@ const isFramed = inject(panelMockFramedKey, false);
 
 /* Kirby only ever declares `color-scheme: dark`, because a Panel sits in a
    document that is otherwise light. Here the page around it may be either. */
-.panel-mock:has(.k-panel[data-theme="light"]),
-:root:not(.dark) .panel-mock:has(.k-panel[data-theme="system"]) {
+.panel-mock:has(.k-panel[data-theme='light']),
+:root:not(.dark) .panel-mock:has(.k-panel[data-theme='system']) {
   color-scheme: light;
 }
 
@@ -136,7 +129,7 @@ const isFramed = inject(panelMockFramedKey, false);
   margin: auto;
 }
 
-.panel-mock .panel-mock-portal[data-align="end"] > * {
+.panel-mock .panel-mock-portal[data-align='end'] > * {
   margin-bottom: 0;
 }
 

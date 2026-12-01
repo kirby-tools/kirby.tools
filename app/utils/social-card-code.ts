@@ -1,12 +1,12 @@
-import type { ExhibitionProductId } from "#shared/exhibition";
-import type { ProductId } from "#shared/products";
+import type { ExhibitionProductId } from '#shared/exhibition'
+import type { ProductId } from '#shared/products'
 
-const exhibitionRequest = `GET ${EXHIBITION_URL.pathname}`;
+const exhibitionRequest = `GET ${EXHIBITION_URL.pathname}`
 
 export interface SocialCardSnippet {
-  label: string;
-  language: HighlightLanguage;
-  code: string;
+  label: string
+  language: HighlightLanguage
+  code: string
 }
 
 // Each result is the Plugin's output for its source, the JSON indented for reading.
@@ -16,8 +16,8 @@ export const SOCIAL_CARD_CODE: Record<
 > = {
   headless: {
     source: {
-      label: "site/templates/exhibition.php",
-      language: "php",
+      label: 'site/templates/exhibition.php',
+      language: 'php',
       code: `<?php
 
 echo \\Kirby\\Data\\Json::encode([
@@ -29,7 +29,7 @@ echo \\Kirby\\Data\\Json::encode([
     },
     result: {
       label: `${exhibitionRequest}\nAuthorization: Bearer <token>`,
-      language: "json",
+      language: 'json',
       code: JSON.stringify(
         {
           title: EXHIBITION_PAGE.title,
@@ -44,8 +44,8 @@ echo \\Kirby\\Data\\Json::encode([
   },
   helpers: {
     source: {
-      label: "site/snippets/head.php",
-      language: "php",
+      label: 'site/snippets/head.php',
+      language: 'php',
       code: `<title><?= $page->title()->escape() ?></title>
 <?= $page->meta()->social() ?>
 <?= vite()->css('src/main.js') ?>
@@ -53,7 +53,7 @@ echo \\Kirby\\Data\\Json::encode([
     },
     result: {
       label: exhibitionRequest,
-      language: "html",
+      language: 'html',
       code: `<title>${EXHIBITION_PAGE.title}</title>
 <meta content="${EXHIBITION_PAGE.description}" name="description">
 <meta content="${EXHIBITION_SITE.title}" property="og:site_name">
@@ -67,4 +67,4 @@ echo \\Kirby\\Data\\Json::encode([
 <link href="${EXHIBITION_URL.origin}/dist/assets/main-DiwrgTda.css" rel="stylesheet"><script src="${EXHIBITION_URL.origin}/dist/assets/main-BmA3xV9q.js" type="module"></script>`,
     },
   },
-};
+}

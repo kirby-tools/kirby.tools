@@ -1,25 +1,22 @@
 <script setup lang="ts">
-import type { ShowcaseProductId } from "#shared/exhibition";
-import { SHOWCASE_PRODUCT_IDS } from "#shared/exhibition";
-import { PRODUCTS } from "#shared/products";
+import type { ShowcaseProductId } from '#shared/exhibition'
+import { SHOWCASE_PRODUCT_IDS } from '#shared/exhibition'
+import { PRODUCTS } from '#shared/products'
 
-const COLOR_CLASSES: Record<
-  ShowcaseProductId,
-  { chipClass: string; accentClass: string }
-> = {
+const COLOR_CLASSES: Record<ShowcaseProductId, { chipClass: string; accentClass: string }> = {
   copilot: {
-    chipClass: "bg-copilot/10 text-copilot",
-    accentClass: "bg-copilot",
+    chipClass: 'bg-copilot/10 text-copilot',
+    accentClass: 'bg-copilot',
   },
-  "content-translator": {
-    chipClass: "bg-content-translator/10 text-content-translator",
-    accentClass: "bg-content-translator",
+  'content-translator': {
+    chipClass: 'bg-content-translator/10 text-content-translator',
+    accentClass: 'bg-content-translator',
   },
-  "seo-audit": {
-    chipClass: "bg-seo-audit/10 text-seo-audit",
-    accentClass: "bg-seo-audit",
+  'seo-audit': {
+    chipClass: 'bg-seo-audit/10 text-seo-audit',
+    accentClass: 'bg-seo-audit',
   },
-};
+}
 
 const SHOWCASE_TABS = SHOWCASE_PRODUCT_IDS.map((id) => ({
   value: id,
@@ -27,22 +24,20 @@ const SHOWCASE_TABS = SHOWCASE_PRODUCT_IDS.map((id) => ({
   description: PRODUCTS[id].description,
   icon: PRODUCTS[id].icon,
   ...COLOR_CLASSES[id],
-}));
+}))
 
-const PANEL_TABS = [PANEL_TAB];
+const PANEL_TABS = [PANEL_TAB]
 // A phone keeps the height the Content Translator dialog needs for its buttons.
-const BODY_CLASS = "h-120 sm:h-112";
+const BODY_CLASS = 'h-120 sm:h-112'
 
-const activeProductId = ref<ShowcaseProductId>("copilot");
-const activeTab = ref("panel");
+const activeProductId = ref<ShowcaseProductId>('copilot')
+const activeTab = ref('panel')
 // Bumping it remounts the Scene, so the Window's Replay plays it from the start.
-const replayCount = ref(0);
+const replayCount = ref(0)
 
-provide(sceneAutoplayKey, true);
+provide(sceneAutoplayKey, true)
 
-const accentClass = computed(
-  () => COLOR_CLASSES[activeProductId.value].accentClass,
-);
+const accentClass = computed(() => COLOR_CLASSES[activeProductId.value].accentClass)
 </script>
 
 <template>
@@ -56,8 +51,7 @@ const accentClass = computed(
         :ui="{
           list: '-mt-px mb-0 gap-2 border-t border-b-0',
           indicator: `-top-px bottom-auto h-px w-8 translate-x-[calc(var(--reka-tabs-indicator-position)+var(--reka-tabs-indicator-size)/2-calc(var(--spacing)*4))] ${accentClass}`,
-          trigger:
-            'flex-1 cursor-pointer flex-col justify-start gap-2 px-4 py-6 after:hidden',
+          trigger: 'flex-1 cursor-pointer flex-col justify-start gap-2 px-4 py-6 after:hidden',
           label: 'block w-full whitespace-normal',
         }"
       >
@@ -72,20 +66,14 @@ const accentClass = computed(
           <!-- What the indicator's `w-8` is measured against. -->
           <span
             class="flex size-8 items-center justify-center rounded-md transition-colors"
-            :class="
-              activeProductId === item.value
-                ? item.chipClass
-                : 'bg-elevated text-dimmed'
-            "
+            :class="activeProductId === item.value ? item.chipClass : 'bg-elevated text-dimmed'"
           >
             <UIcon :name="item.icon" class="size-5 shrink-0" />
           </span>
         </template>
 
         <template #default="{ item }">
-          <span
-            class="block text-sm font-semibold text-pretty text-highlighted"
-          >
+          <span class="block text-sm font-semibold text-pretty text-highlighted">
             {{ item.label }}
           </span>
           <span class="mt-1 hidden text-sm text-pretty text-muted sm:block">

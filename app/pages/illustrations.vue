@@ -1,27 +1,27 @@
 <script setup lang="ts">
-import { resolveThemeColor, THEME_COLORS } from "#shared/theme";
+import { resolveThemeColor, THEME_COLORS } from '#shared/theme'
 
-useSeoMeta({ title: "Illustrations" });
+useSeoMeta({ title: 'Illustrations' })
 
-const appConfig = useAppConfig();
+const appConfig = useAppConfig()
 const themeTabs = Object.keys(THEME_COLORS).map((color) => ({
   label: color,
   value: color,
-}));
+}))
 const illustrationPacks = Object.entries(
   Object.groupBy(
     Object.keys(ILLUSTRATION_LOADERS).sort((firstName, secondName) =>
-      firstName.localeCompare(secondName, "en", { numeric: true }),
+      firstName.localeCompare(secondName, 'en', { numeric: true }),
     ),
     // A partial like `lucky-unlucky-1-stickman` joins its illustration's pack.
-    (illustrationName) => illustrationName.replace(/-\d+(?:-[a-z-]+)?$/, ""),
+    (illustrationName) => illustrationName.replace(/-\d+(?:-[a-z-]+)?$/, ''),
   ),
-);
+)
 
 // `app.vue` reapplies the route's color only when it differs from the last route's.
 onBeforeRouteLeave((to) => {
-  appConfig.ui.colors.primary = resolveThemeColor(to.path);
-});
+  appConfig.ui.colors.primary = resolveThemeColor(to.path)
+})
 </script>
 
 <template>
@@ -42,15 +42,10 @@ onBeforeRouteLeave((to) => {
       </UPageHeader>
 
       <UPageBody class="space-y-16">
-        <section
-          v-for="[packName, illustrationNames] in illustrationPacks"
-          :key="packName"
-        >
+        <section v-for="[packName, illustrationNames] in illustrationPacks" :key="packName">
           <h2 class="mb-6 text-lg font-semibold text-highlighted">
             {{ packName }}
-            <span class="font-normal text-dimmed">{{
-              illustrationNames!.length
-            }}</span>
+            <span class="font-normal text-dimmed">{{ illustrationNames!.length }}</span>
           </h2>
 
           <UPageGrid class="gap-4 lg:grid-cols-4 xl:grid-cols-5">
@@ -65,10 +60,7 @@ onBeforeRouteLeave((to) => {
                 title: 'font-mono text-xs font-normal text-muted',
               }"
             >
-              <Illustration
-                :name="illustrationName"
-                class="aspect-square p-4"
-              />
+              <Illustration :name="illustrationName" class="aspect-square p-4" />
             </UPageCard>
           </UPageGrid>
         </section>

@@ -1,15 +1,13 @@
 <script setup lang="ts">
-import { productDownload } from "#shared/products";
+import { productDownload } from '#shared/products'
 
-const { productId } = useProduct();
+const { productId } = useProduct()
 
-const { data: latestVersion } = await useLatestProductVersion(productId);
+const { data: latestVersion } = await useLatestProductVersion(productId)
 
 const download = computed(() =>
-  productId.value
-    ? productDownload(productId.value, latestVersion.value?.title)
-    : undefined,
-);
+  productId.value ? productDownload(productId.value, latestVersion.value?.title) : undefined,
+)
 </script>
 
 <template>

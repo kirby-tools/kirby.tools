@@ -1,9 +1,9 @@
 <script setup lang="ts">
 defineProps<{
-  theme?: string;
-  icon?: string;
-  text?: string;
-}>();
+  theme?: string
+  icon?: string
+  text?: string
+}>()
 </script>
 
 <template>
