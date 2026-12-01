@@ -11,7 +11,7 @@ pnpm install             # prepare: fetches the Panel sources, nuxt prepare, log
 pnpm generate            # full prerender, failOnError – this is what CI deploys
 pnpm test                # runs test/**/*.test.ts only
 pnpm run test:types
-pnpm run format          # Prettier, runs separately from ESLint and before it in CI
+pnpm run format          # Oxfmt, runs separately from ESLint and before it in CI
 pnpm run lint
 pnpm kirby-panel:fetch   # after changing kirby.json or plugins.json
 ```

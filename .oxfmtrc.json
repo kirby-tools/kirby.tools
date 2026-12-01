@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": false,
+  "singleQuote": true,
+  "sortPackageJson": false,
+  "sortTailwindcss": {
+    "stylesheet": "./app/assets/css/main.css",
+    "attributes": ["ui"],
+    "functions": ["defineAppConfig"]
+  },
+  "ignorePatterns": [
+    // Oxfmt's Markdown formatter reads a component's `---` props block as a
+    // thematic break plus a list, de-indents the entries to column 0 and drops
+    // the nesting a Mock's `buttons` key relies on.
+    "content/**/*.md"
+  ]
+}
