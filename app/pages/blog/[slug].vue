@@ -8,8 +8,8 @@ const { data: post } = await useAsyncData(route.path, () =>
 )
 if (!post.value) {
   throw createError({
-    statusCode: 404,
-    statusMessage: 'Post not found',
+    status: 404,
+    statusText: 'Post not found',
     fatal: true,
   })
 }

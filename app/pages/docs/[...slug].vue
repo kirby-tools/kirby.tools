@@ -14,8 +14,8 @@ const { data: page } = await useAsyncData(withoutTrailingSlash(route.path), () =
 
 if (!page.value) {
   throw createError({
-    statusCode: 404,
-    statusMessage: 'Page not found',
+    status: 404,
+    statusText: 'Page not found',
     fatal: true,
   })
 }

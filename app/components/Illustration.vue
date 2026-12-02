@@ -6,8 +6,8 @@ const props = defineProps<{
 const loadSvgMarkup = ILLUSTRATION_LOADERS[props.name]
 if (!loadSvgMarkup) {
   throw createError({
-    statusCode: 500,
-    statusMessage: `Unknown illustration "${props.name}"`,
+    status: 500,
+    statusText: `Unknown illustration "${props.name}"`,
     fatal: true,
   })
 }
