@@ -1,4 +1,4 @@
-import { hasThemeColor, PRODUCT_THEME_COLORS, resolveProductId } from './products'
+import { hasThemeColor, PRODUCT_THEME_COLORS, resolveProductId } from './products.ts'
 
 interface ThemeColorShade {
   /** Lightness as the percentage `main.css` writes, chroma and hue bare. */

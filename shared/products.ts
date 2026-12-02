@@ -1,4 +1,4 @@
-import type { ThemeColor } from './theme'
+import type { ThemeColor } from './theme.ts'
 
 export type ProductId = keyof typeof PRODUCT_REGISTRY
 export type ProductLicense = 'commercial' | 'free'

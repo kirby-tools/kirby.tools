@@ -1,4 +1,4 @@
-import type { ProductId } from './products'
+import type { ProductId } from './products.ts'
 
 export const EXHIBITION_PRODUCT_IDS = [
   'copilot',

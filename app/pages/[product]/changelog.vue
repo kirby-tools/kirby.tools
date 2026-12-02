@@ -5,7 +5,7 @@ import { isProductId, PRODUCTS } from '#shared/products'
 definePageMeta({
   // Enforces `hasChangelog`: a product without one 404s instead of rendering empty.
   validate(route) {
-    const { product } = route.params
+    const product = 'product' in route.params ? route.params.product : undefined
     return typeof product === 'string' && isProductId(product) && !!PRODUCTS[product].hasChangelog
   },
 })

@@ -4,7 +4,7 @@ import { isProductId, PRODUCTS } from '#shared/products'
 
 definePageMeta({
   validate(route) {
-    const { product } = route.params
+    const product = 'product' in route.params ? route.params.product : undefined
     return (
       typeof product === 'string' &&
       isProductId(product) &&

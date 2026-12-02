@@ -1,14 +1,14 @@
 import { readdir } from 'node:fs/promises'
 import { join, relative } from 'node:path'
-import { alternatePath } from './shared/alternate'
+import { alternatePath } from './shared/alternate.ts'
 import {
   PRODUCT_LIST,
   PRODUCT_THEME_COLORS,
   productChangelogPath,
   productDocsPath,
   productPath,
-} from './shared/products'
-import { UNLISTED_PATHS } from './shared/unlisted'
+} from './shared/products.ts'
+import { UNLISTED_PATHS } from './shared/unlisted.ts'
 
 const SITE_URL = 'https://kirby.tools'
 const IMMUTABLE_CACHE_CONTROL = 'public, max-age=31536000, immutable'
@@ -27,6 +27,10 @@ export default defineNuxtConfig({
   ],
 
   compatibilityDate: '2026-01-01',
+
+  future: {
+    compatibilityVersion: 5,
+  },
 
   css: ['~/assets/css/main.css'],
 

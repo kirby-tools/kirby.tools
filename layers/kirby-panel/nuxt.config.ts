@@ -5,6 +5,8 @@ export default defineNuxtConfig({
     dirs: ['types'],
   },
   vue: {
+    // Kirby's Panel components are written with the Options API, which Nuxt 5 compiles out by default.
+    optionsApi: true,
     compilerOptions: {
       isCustomElement: (tag) => ['k-input-validator', 'k-validator'].includes(tag),
     },

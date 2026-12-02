@@ -1,6 +1,6 @@
-import type { ProductId } from './products'
+import type { ProductId } from './products.ts'
 import { withoutTrailingSlash } from 'ufo'
-import { isProductId, PRODUCTS } from './products'
+import { isProductId, PRODUCTS } from './products.ts'
 
 export type AlternateCollection = 'docs' | 'posts' | 'pages'
 

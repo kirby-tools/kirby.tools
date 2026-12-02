@@ -1,4 +1,4 @@
-import type { ProductId } from './products'
+import type { ProductId } from './products.ts'
 
 export const SOCIAL_CARD_FORMATS = {
   og: { width: 1200, height: 630 },
