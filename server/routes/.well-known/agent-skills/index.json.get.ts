@@ -1,3 +1,4 @@
+import { defineEventHandler } from 'nuxt/server'
 import { PRODUCT_LIST, productSkillName } from '#shared/products'
 
 /**

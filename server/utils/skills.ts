@@ -1,5 +1,7 @@
 import type { H3Event } from 'h3'
 import type { ProductId } from '#shared/products'
+import { useStorage } from 'nitropack/runtime'
+import { useRuntimeConfig } from 'nuxt/server'
 import { joinURL } from 'ufo'
 import { alternatePath } from '#shared/alternate'
 import { productChangelogPath, PRODUCTS, productSkillName } from '#shared/products'
@@ -22,7 +24,7 @@ export function skillLicenseNote(productId: ProductId) {
 
 export async function skillProvenance(event: H3Event, productId: ProductId) {
   const { name, hasChangelog, githubRepo } = PRODUCTS[productId]
-  const { domain } = useRuntimeConfig(event).llms
+  const { domain } = useRuntimeConfig().llms
 
   if (!hasChangelog) {
     return `Written against the latest ${name} release. Releases: <https://github.com/${githubRepo}/releases>`

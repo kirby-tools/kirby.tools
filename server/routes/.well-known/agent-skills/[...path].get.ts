@@ -1,3 +1,6 @@
+import { defineEventHandler, setResponseHeader } from 'h3'
+import { useStorage } from 'nitropack/runtime'
+import { createError, getRouterParam } from 'nuxt/server'
 import { PRODUCT_LIST, productSkillName } from '#shared/products'
 
 /**
@@ -10,14 +13,14 @@ export default defineEventHandler(async (event) => {
 
   const product = PRODUCT_LIST.find((product) => productSkillName(product.id) === skillName)
   if (!product || filePath.length === 0) {
-    throw createError({ statusCode: 404, statusMessage: 'Skill not found' })
+    throw createError({ status: 404, statusText: 'Skill not found' })
   }
 
   const body = await useStorage('assets:server').getItem<string>(
     ['skills', skillName, ...filePath].join(':'),
   )
   if (typeof body !== 'string') {
-    throw createError({ statusCode: 404, statusMessage: 'Skill not found' })
+    throw createError({ status: 404, statusText: 'Skill not found' })
   }
 
   setResponseHeader(event, 'Content-Type', 'text/markdown; charset=utf-8')

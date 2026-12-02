@@ -2,6 +2,7 @@ import type { H3Event } from 'h3'
 import type { AlternateCollection } from '#shared/alternate'
 import type { ProductId } from '#shared/products'
 import { queryCollection } from '@nuxt/content/server'
+import { defineEventHandler } from 'h3'
 import { pagePath, resolveAlternate } from '#shared/alternate'
 import { productVersionsPattern } from '#shared/products'
 

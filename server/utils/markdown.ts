@@ -2,7 +2,9 @@ import type { PageCollectionItemBase } from '@nuxt/content'
 import type { H3Event } from 'h3'
 import type { MinimarkElement, MinimarkNode } from 'minimark'
 import type { ProductDownload } from '#shared/products'
+import { setResponseHeader, setResponseStatus } from 'h3'
 import { stringify } from 'minimark/stringify'
+import { useRuntimeConfig } from 'nuxt/server'
 import { joinURL } from 'ufo'
 
 export interface MarkdownDocument {
@@ -43,7 +45,7 @@ export function stringifyPageBody(
 }
 
 export function sendMarkdown(event: H3Event, document: MarkdownDocument) {
-  const { domain } = useRuntimeConfig(event).llms
+  const { domain } = useRuntimeConfig().llms
   const canonicalUrl = joinURL(domain, document.path)
 
   setResponseHeader(event, 'Content-Type', 'text/markdown; charset=utf-8')
@@ -66,7 +68,7 @@ export function sendMarkdown(event: H3Event, document: MarkdownDocument) {
 }
 
 export function sendMarkdownNotFound(event: H3Event, path: string) {
-  const { domain } = useRuntimeConfig(event).llms
+  const { domain } = useRuntimeConfig().llms
 
   setResponseStatus(event, 404)
   setResponseHeader(event, 'Content-Type', 'text/markdown; charset=utf-8')

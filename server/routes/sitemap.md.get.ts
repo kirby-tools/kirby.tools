@@ -1,11 +1,13 @@
 import { queryCollection } from '@nuxt/content/server'
+import { defineEventHandler, setResponseHeader } from 'h3'
+import { useRuntimeConfig } from 'nuxt/server'
 import { joinURL } from 'ufo'
 import { alternatePath } from '#shared/alternate'
 import { PRODUCT_LIST, productChangelogPath, resolveProductId } from '#shared/products'
 import { UNLISTED_PATHS } from '#shared/unlisted'
 
 export default defineEventHandler(async (event) => {
-  const { domain } = useRuntimeConfig(event).llms
+  const { domain } = useRuntimeConfig().llms
 
   const [docs, posts, licensing] = await Promise.all([
     queryCollection(event, 'docs')

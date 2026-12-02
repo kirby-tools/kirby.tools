@@ -1,3 +1,4 @@
+import { defineNitroPlugin } from 'nitropack/runtime'
 import { alternatePath } from '#shared/alternate'
 
 export default defineNitroPlugin((nitroApp) => {
