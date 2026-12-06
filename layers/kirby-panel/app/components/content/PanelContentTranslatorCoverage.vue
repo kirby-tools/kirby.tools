@@ -27,5 +27,11 @@ function toggle(item: TranslationTreeEntry) {
 </script>
 
 <template>
-  <CoverageBody :languages="languages" :tree="stagedTree" :labels="labels" @toggle="toggle" />
+  <CoverageBody
+    :languages="languages"
+    :tree="stagedTree"
+    :labels="labels"
+    is-translation-available
+    @toggle="toggle"
+  />
 </template>
