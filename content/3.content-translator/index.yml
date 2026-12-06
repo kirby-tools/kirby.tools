@@ -4,9 +4,9 @@ navigation.icon: i-ri-translate
 hero:
   orientation: horizontal
   headline:
-    label: 'New: Translate Kirby Modules'
-    to: /docs/content-translator/advanced/cascade
-    icon: i-ri-translate-2
+    label: "New: Translate What's Missing"
+    to: /docs/content-translator/panel/translation-coverage#translate-empty-fields
+    icon: i-ri-donut-chart-line
     color: neutral
     variant: solid
   title: '<span class="text-primary">DeepL & AI Translations</span><br> for Whole Pages'
@@ -39,8 +39,8 @@ sections:
         to: /docs/content-translator/configuration/local#view-button-configuration
       - id: translation-coverage
         name: Translation Coverage
-        title: See what still needs translating
-        description: The Languages view shows a completion ring per language and a tree of the pages still missing one. Each language tag opens the page in the language that lacks content.
+        title: See what's missing, then translate it
+        description: The Languages view shows a coverage ring per language and a tree of the pages still missing a translation. Select pages in the tree to translate their empty fields.
         to: /docs/content-translator/panel/translation-coverage
         wide: true
   - title: Automate With the<br> <span class="text-primary">PHP API</span>
