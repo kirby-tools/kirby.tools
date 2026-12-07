@@ -58,9 +58,9 @@ A request names its language through the `X-Language` header or a `?language=` q
 
 ## Sitemap
 
-`/api/__sitemap__` lists the indexable pages. Filters under `headless.sitemap` narrow it: `exclude.templates`, `exclude.pages` (IDs or regex, or a callable returning them), and an `isIndexable` closure. On a multi-language site, `hreflang` maps a language code that is no ISO 639-1 code to its `lang` value: `['jp' => 'ja']`.
+`/api/__sitemap__` lists the indexable pages. Filters under `headless.sitemap` narrow it: `exclude.templates`, `exclude.pages` (IDs or regex, or a callable returning them), and an `isIndexable` closure.
 
-On a multi-language site it lists only the pages translated into the request's language, the default unless `?language=` or `X-Language` names another. A sitemap covering every language fetches once per language.
+On a multi-language site it lists only the pages translated into the request's language, the default unless `?language=` or `X-Language` names another, and `hreflang` maps a language code that is not an ISO 639-1 code to its `lang` value: `['jp' => 'ja']`. A sitemap covering every language fetches once per language.
 
 <https://kirby.tools/docs/headless/usage/json-templates.md>
 
