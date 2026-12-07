@@ -22,7 +22,7 @@ sections:
         icon: i-ri-key-2-line
         to: /docs/helpers/environment-variables
       - title: Meta tags from your fields
-        description: Description, Open Graph, Twitter Card, and JSON-LD tags from page fields, a page model, or global defaults.
+        description: Description, Open Graph, Twitter Card, JSON-LD, and hreflang tags from page fields, a page model, or global defaults.
         icon: i-ri-price-tag-3-line
         to: /docs/helpers/meta-tags
       - title: A sitemap with hreflang alternates

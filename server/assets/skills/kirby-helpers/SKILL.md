@@ -32,7 +32,7 @@ return [
 
 ## Meta Tags
 
-`$page->meta()->robots()`, `->social()`, and `->jsonld()` render the tags. The `<title>` stays in the template. A page model's `metadata()` beats `meta.defaults`, which beats the page field of that name on every page. A site field of that name is the last fallback for single values such as `description` and `thumbnail`, never for `priority` or the `opengraph`, `twitter`, `meta`, and `jsonld` arrays. Keys in `metadata()` and `meta.defaults` must be lowercase. `og:title` and `twitter:title` come from `opengraph.title` and `twitter.title`, else the page's `customTitle` field, else its title.
+`$page->meta()->robots()`, `->alternates()`, `->social()`, and `->jsonld()` render the tags. The `<title>` stays in the template. A page model's `metadata()` beats `meta.defaults`, which beats the page field of that name on every page. A site field of that name is the last fallback for single values such as `description` and `thumbnail`, never for `priority` or the `opengraph`, `twitter`, `meta`, and `jsonld` arrays. Keys in `metadata()` and `meta.defaults` must be lowercase. `og:title` and `twitter:title` come from `opengraph.title` and `twitter.title`, else the page's `customTitle` field, else its title. On a paginated listing, return `'params' => ['page' => $n]` from `metadata()` for every page after the first, so the canonical link, `og:url`, and the `hreflang` alternates name that page.
 
 `thumbnail` takes a file ID, a UUID, or a files field returned from a closure: `'thumbnail' => fn (Page $page) => $page->cover()`. A `File` or `Field` object set directly throws once `social()` runs. An `opengraph.image` of your own drops the derived width, height, and alt text.
 
@@ -44,7 +44,7 @@ Shorten a blocks, layout, or writer field to a description with `$field->toExcer
 
 `sitemap.enabled` and `robots.enabled` turn on `/sitemap.xml` and `/robots.txt`. The sitemap includes the `error` page and unlisted pages. Exclude them with `exclude.templates`, `exclude.pages`, or `options.sitemap: false` in the blueprint. `exclude.pages` entries are regular expressions matched against the whole page ID: `blog` keeps `blog/post`, `blog(/.*)?` drops both.
 
-On a multi-language site, a page gets an entry and an `hreflang` alternate only for the languages it has a content file in. `exclude.languages` takes language codes – `de`, not `de-de` – and drops their entries and alternates from the sitemap. With Kirby's pages cache on, the sitemap is cached with it. A changed option shows after the cache is emptied. A static `robots.txt` in the web root wins over the route.
+On a multi-language site, a page gets an entry and an `hreflang` alternate only for the languages it has a content file in. The `hreflang` value is the language code, so a region such as `de-at` belongs in the code only where the content targets that country. `exclude.languages` takes language codes and drops them from the sitemap, from `alternates()`, and from `og:locale:alternate`. With Kirby's pages cache on, the sitemap is cached with it. A changed option shows after the cache is emptied. A static `robots.txt` in the web root wins over the route.
 
 <https://kirby.tools/docs/helpers/sitemap.md>
 
