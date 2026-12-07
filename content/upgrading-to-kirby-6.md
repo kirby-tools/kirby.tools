@@ -100,7 +100,7 @@ The view buttons keep their names: `copilot`, `content-translator`, and `seo-aud
 
 ## Which License Covers It
 
-A **Generation 3** license includes the Kirby 6 majors – install them, there is nothing else to do. A Generation 1 or Generation 2 license stops at the earlier majors and upgrades to Generation 3 at 50% off, as [Upgrade Discount](/license-compatibility#upgrade-discount) describes. The upgrade issues a new license key, which you activate in the Panel like the old one.
+A **Generation 3** license includes the Kirby 6 majors – install them, there is nothing else to do. A Generation 1 or Generation 2 license stops at the earlier majors and upgrades to Generation 3 at a discount, as [Upgrade Discount](/license-compatibility#upgrade-discount) describes. The upgrade issues a new license key, which you activate in the Panel like the old one.
 
 Your current license stays valid for the versions it covers, so a site that stays on Kirby 4 or 5 needs no new license. Which version each generation covers is on the [license compatibility page](/license-compatibility).
 

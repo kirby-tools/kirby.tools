@@ -12,7 +12,7 @@ Every Kirby Tools license belongs to a generation, set by the date you bought it
 | Gen 2      | December 1, 2024 – July 31, 2026 | Kirby 4 & 5    |
 | Gen 3      | From August 1, 2026              | Kirby 4–6      |
 
-A newer generation covers every plugin version an older one does. Updates within the versions your license covers are free. A Gen 1 or Gen 2 license upgrades to Gen 3 at **50% off**.
+A newer generation covers every plugin version an older one does. Updates within the versions your license covers are free. A Gen 1 or Gen 2 license upgrades to Gen 3 at a [discount](#upgrade-discount).
 
 ::card{title="Manage Your Licenses" icon="i-ri-key-2-line" to="https://hub.kirby.tools" target="\_blank"}
 View your licenses, check your generation, and get upgrade discounts.
@@ -33,7 +33,7 @@ A major released within a generation is part of it: a Gen 2 license covers Copil
 
 ## Upgrade Discount
 
-Generation 1 and Generation 2 licenses upgrade to Generation 3 at **50% off** – the discount applies to any generation below the current one. Sign in at [hub.kirby.tools](https://hub.kirby.tools) with the email address from your purchase and click **50% Upgrade Discount → Upgrade Now** on your license card. The discount code is applied at checkout. Each license gets one single-use code, for its own plugin.
+A Generation 2 license upgrades to Generation 3 at **50% off** through May 24, 2027, and at **25% off** after that. A Generation 1 license upgrades at **25% off**. Sign in at [hub.kirby.tools](https://hub.kirby.tools) with the email address from your purchase and click **Upgrade Discount → Upgrade Now** on your license card. The discount code is applied at checkout and keeps the discount it was created with. Each license gets one single-use code, for its own plugin.
 
 ::callout{icon="i-ri-arrow-up-circle-line" to="/upgrading-to-kirby-6"}
 Upgrading to Kirby 6 – the PHP versions, the license, and the blueprint change for each plugin
