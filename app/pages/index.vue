@@ -103,7 +103,7 @@ defineOgImage('Default', {
         <span v-html="page.hero.description" />
       </template>
 
-      <div class="mt-6 w-full">
+      <div class="mt-6 w-full min-w-0">
         <HomeShowcase />
       </div>
     </UPageHero>
