@@ -42,12 +42,10 @@ async function capture(url: string, selector: string, path: string) {
     // Two frames: the first schedules the paint, the second runs after it.
     await new Promise((settle) => requestAnimationFrame(() => requestAnimationFrame(settle)))
   })
-  await page.addStyleTag({
-    content: '#nuxt-devtools-container { display: none; }',
-  })
   await page.locator(selector).screenshot({
     path: resolve(publicDirectory, `.${path}`),
     type: 'png',
+    style: '#nuxt-devtools-container, devframes-onboard { display: none; }',
     // Hiding the caret writes an inline style to every input, which the
     // hydration still under way then reports as a mismatch. Nothing captured
     // has focus.
