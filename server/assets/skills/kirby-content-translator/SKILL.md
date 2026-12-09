@@ -19,7 +19,7 @@ Set `strategy` explicitly. Without it the plugin uses DeepL.
 | `Closure`  | wrapped in `CallableStrategy` | signature `fn (string $text, string $target, ?string $source): string`         |
 | `Strategy` | used as-is                    | an implementation of `JohannSchopplich\ContentTranslator\Translation\Strategy` |
 
-A closure or `Strategy` instance enables the translation buttons without a `DeepL.apiKey`. `'ai'` runs through Copilot's provider configuration. Shape its output with the global `ai.systemPrompt`, or per field with `systemPrompt`. A closure that cannot translate a text returns an empty string, and the field keeps its source text.
+A closure or `Strategy` instance enables the translation buttons without a `DeepL.apiKey`. `'ai'` runs through Copilot's provider configuration. Shape its output with the global `ai.systemPrompt`, or per blueprint with `systemPrompt`. A closure that cannot translate a text returns an empty string, and the field keeps its source text.
 
 <https://kirby.tools/docs/content-translator/configuration/global.md>
 <https://kirby.tools/docs/content-translator/providers/custom-translator.md>
@@ -42,7 +42,7 @@ fields:
     type: content-translator
 ```
 
-`buttons` is an allow-list, so Kirby's defaults have to be named alongside `content-translator` or they disappear. To reach every view without editing blueprints, list the button names in Kirby's `panel.viewButtons.<view>` option. A blueprint's `buttons` wins over the option. `systemPrompt` is a field property. The view button ignores it and reads the global `ai.systemPrompt`.
+`buttons` is an allow-list, so Kirby's defaults have to be named alongside `content-translator` or they disappear. To reach every view without editing blueprints, list the button names in Kirby's `panel.viewButtons.<view>` option. A blueprint's `buttons` wins over the option. Where a blueprint's view button and field set the same property, the view button wins.
 
 Kirby's language view, where the button translates language variables, has no blueprint: only `panel.viewButtons.language` puts the button there, listed alongside Kirby's `open`, `settings`, and `delete`. The button saves directly, and Kirby rewrites the language definition file as a plain array: a file that builds its variables in PHP, such as from a YAML file, loses that code.
 
@@ -79,8 +79,8 @@ return [
 
 - The browser console names the field, the language, and the reason. A `placeholder mismatch` means the translation damaged a KirbyTag placeholder, and the field keeps its source text on every provider. <https://kirby.tools/docs/content-translator/panel/translation-results.md>
 - The hooks fire for DeepL, custom strategies, the CLI, and `Translator` calls. AI translation started in the Panel runs in the browser and never reaches them, so terminology or logging wired up in a hook skips it. <https://kirby.tools/docs/content-translator/advanced/hooks.md>
-- The coverage dashboard reads `fieldTypes`, `includeFields`, and `excludeFields` from `config.php` alone. Blueprint narrowing changes neither the rings nor what the dashboard translates. <https://kirby.tools/docs/content-translator/panel/translation-coverage.md>
-- Child pages, module pages, or file metadata stay untranslated because they are separate models: name them in the blueprint's `cascade` option – blueprint only, no `config.php` counterpart. A failing query yields an empty cascade without an error. <https://kirby.tools/docs/content-translator/advanced/cascade.md>
+- The coverage dashboard counts each page by the options of its own blueprint, together with the pages and files its `cascade` names. A ring that looks stale after a blueprint change needs `kirby clear:cache johannschopplich.content-translator`. <https://kirby.tools/docs/content-translator/panel/translation-coverage.md>
+- Child pages, module pages, or file metadata stay untranslated because they are separate models: name them in the `cascade` option of the view button or field – there is no global `cascade` option. Each is translated by the options of its own blueprint, not the host's. A failing query yields an empty cascade without an error. <https://kirby.tools/docs/content-translator/advanced/cascade.md>
 - Batch translation runs two languages in parallel. On provider rate-limit errors set `batchConcurrency` to `1`. <https://kirby.tools/docs/content-translator/configuration/global.md#batchconcurrency>
 - `Kirby found no blueprint for this content` means the blueprint lookup failed: the blueprint filename must match the template exactly, including case. <https://kirby.tools/docs/content-translator/panel/translation-results.md>
 - Translating into a Kirby language whose code DeepL cannot name fails with `Cannot resolve a DeepL target language`. Map it with `targetLanguageOverrides`. <https://kirby.tools/docs/content-translator/providers/deepl.md>
