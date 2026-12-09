@@ -50,10 +50,12 @@ The surfaces are independent. Pick what the blueprint needs rather than adding a
 
 | Surface            | Fits                                                                                           |
 | ------------------ | ---------------------------------------------------------------------------------------------- |
-| View button        | generating several fields at once from a prompt dialog                                         |
+| View button        | generating several fields at once from one prompt                                              |
 | Toolbar buttons    | rewriting a selection inside a writer or textarea field                                        |
 | Inline suggestions | ghost text while typing, on in every writer field                                              |
 | Copilot field      | one field; can lock the prompt (`editable: false`) and attach the current file (`files: auto`) |
+
+Every surface but the inline suggestions keeps the composer docked for follow-ups that revise the result; a Copilot field with `editable: false` takes none.
 
 ```yaml [site/blueprints/pages/default.yml]
 buttons:
@@ -87,7 +89,7 @@ A view button or Copilot field writing to a `blocks` or `layout` field generates
 
 `promptTemplates` and `skills` in `config.php` give every editor the same prompts: a template is a whole prompt, a skill a house rule layered onto any prompt with `@skill://<id>`.
 
-<https://kirby.tools/docs/copilot/prompt-dialog/templates.md> and <https://kirby.tools/docs/copilot/prompt-dialog/skills.md>
+<https://kirby.tools/docs/copilot/composer/templates.md> and <https://kirby.tools/docs/copilot/composer/skills.md>
 
 ## Connecting Agents
 

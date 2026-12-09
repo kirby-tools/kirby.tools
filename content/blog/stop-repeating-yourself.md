@@ -60,7 +60,7 @@ The prompt itself stays about the content – _write a tagline for the festival'
 
 If you've met "skills" elsewhere in the AI world, set that mental model aside. These aren't agent capabilities that load tools or run code. A Copilot skill is plain text – a preset concatenated into the system prompt, nothing more. That's the point: predictable, readable, and entirely yours to control.
 
-It's also a middle ground you didn't have before. A [prompt template](/docs/copilot/prompt-dialog/templates) is a complete, reusable prompt; the [system prompt](/docs/copilot/configuration/system-prompt) applies to every request whether the editor wants it or not. A skill sits between the two – a named instruction the editor opts into, one prompt at a time.
+It's also a middle ground you didn't have before. A [prompt template](/docs/copilot/composer/templates) is a complete, reusable prompt; the [system prompt](/docs/copilot/configuration/system-prompt) applies to every request whether the editor wants it or not. A skill sits between the two – a named instruction the editor opts into, one prompt at a time.
 
 ## What It Changes
 
@@ -70,4 +70,4 @@ You write it down once. Everyone reaches for the same words. The writing stops d
 
 Skills are available in Kirby Copilot. Update to the latest version, open the prompt dialog on any field, and type `@skill://` to see the ones you've defined.
 
-[Read the Skills documentation](/docs/copilot/prompt-dialog/skills)
+[Read the Skills documentation](/docs/copilot/composer/skills)

@@ -330,11 +330,23 @@ export default defineNuxtConfig({
     ),
     // Copilot
     '/docs/copilot/usage/placeholders': {
-      redirect: '/docs/copilot/prompt-dialog/placeholders',
+      redirect: '/docs/copilot/composer/placeholders',
     },
     '/docs/copilot/usage/files': {
-      redirect: '/docs/copilot/prompt-dialog/files',
+      redirect: '/docs/copilot/composer/files',
     },
+    ...Object.fromEntries(
+      ['placeholders', 'templates', 'files', 'page-references', 'skills'].flatMap((page) => {
+        const from = `/docs/copilot/prompt-dialog/${page}`
+        const to = `/docs/copilot/composer/${page}`
+
+        // Agents hold links to the Markdown alternates of these pages.
+        return [
+          [from, { redirect: to }],
+          [alternatePath(from), { redirect: alternatePath(to) }],
+        ]
+      }),
+    ),
     '/docs/copilot/usage/blocks-and-layouts': {
       redirect: '/docs/copilot/advanced/blocks-and-layouts',
     },

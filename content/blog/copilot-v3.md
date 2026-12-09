@@ -64,13 +64,13 @@ dropdown:
 ::
 :::
 
-[Explore prompt templates](/docs/copilot/prompt-dialog/templates)
+[Explore prompt templates](/docs/copilot/composer/templates)
 
 ### Prompt Preview
 
 Ever wondered what the AI actually receives when you hit send? The new prompt preview lets you expand a **Preview** section in the prompt dialog to see all placeholders resolved with your actual field values. It makes debugging custom prompts much easier.
 
-[Learn about prompt preview](/docs/copilot/prompt-dialog/placeholders#prompt-preview)
+[Learn about prompt preview](/docs/copilot/composer/placeholders#prompt-preview)
 
 ### Writer Mark Preservation
 
