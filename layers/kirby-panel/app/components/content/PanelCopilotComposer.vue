@@ -8,6 +8,8 @@ import {
   SessionBar,
 } from '#kirby-plugin/copilot'
 import { translate } from '#panel-mock/translate'
+// Where `--dialog-rounded` and `--dialog-shadow` are declared.
+import '#kirby-panel/components/Dialogs/Dialog.vue?vue&type=style&index=0&lang.css'
 // Where `--overlay-color-back-dimmed` is declared.
 import '#kirby-panel/components/Layout/Overlay.vue?vue&type=style&index=0&lang.css'
 
