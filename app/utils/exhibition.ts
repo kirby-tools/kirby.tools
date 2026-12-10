@@ -220,6 +220,35 @@ export const COPILOT_FIELDS_DROPDOWN = {
   value: ['text', 'description'],
 } as const satisfies PanelCopilotComposerDropdown
 
+export const COPILOT_ANSWERS: ExhibitionPageContent[] = [
+  EXHIBITION_PAGE,
+  {
+    ...EXHIBITION_PAGE,
+    description:
+      'Empty gyms, ferry terminals and back offices: Luise Frey photographs the quiet that follows the last person out.',
+    text: [
+      { type: 'heading', level: 'h2', text: 'The Quiet After the Last Person Leaves' },
+      {
+        type: 'text',
+        text: 'Luise Frey arrives when everyone else has gone. Her photographs show a school gym on the first morning of the holidays, a ferry terminal at four in the morning, and the back office of a shop that closed last spring.',
+      },
+      {
+        type: 'quote',
+        text: 'I wait until the dust has settled inside the frame.',
+        citation: 'Luise Frey',
+      },
+      {
+        type: 'text',
+        text: 'Over six winters in northern Germany and on the Faroe Islands, she made the twenty-eight prints shown here with a large-format camera and nothing but available light.',
+      },
+      {
+        type: 'text',
+        text: 'Rooms of Silence is her first solo exhibition in Leipzig. Frey talks about the work on 14 November at 7 pm, and admission is free.',
+      },
+    ],
+  },
+]
+
 export const COPILOT_SUGGESTION_PREFIX = 'Luise Frey photographs rooms'
 
 export const COPILOT_SUGGESTION_TYPED_TEXT = ' after everyone has left them:'

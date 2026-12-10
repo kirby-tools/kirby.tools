@@ -24,19 +24,15 @@ const props = defineProps<{
    * binds a named slot to the outermost open component.
    */
   dropdown?: PanelCopilotComposerDropdown
-  /**
-   * The session the composer has open, as its session bar shows it: the prompt
-   * of the run in progress, else of the result on screen, and that result's
-   * place among the `count` results, `-1` for what the sink held before the
-   * session.
-   */
-  session?: { prompt: string; index: number; count: number; isRunning?: boolean }
+  session?: PanelCopilotComposerSession
   /** Only for a composer the reader opens: one shown on load would take the page's focus. */
   autofocus?: boolean
 }>()
 
 const emit = defineEmits<{
   cancel: []
+  step: [offset: -1 | 1]
+  retry: []
   stop: []
   submit: [value: { selectedFieldNames: string[] }]
 }>()
@@ -211,10 +207,12 @@ function submit() {
       <SessionBar
         v-if="session && (session.count > 0 || session.isRunning)"
         :labels="SESSION_BAR_LABELS"
-        :prompt="session.prompt"
+        :prompt="session.isRetry ? SESSION_BAR_LABELS.retry : session.prompt"
         :index="session.index"
         :count="session.count"
         :is-running="session.isRunning"
+        @step="emit('step', $event)"
+        @retry="emit('retry')"
         @stop="emit('stop')"
         @done="emit('cancel')"
       />

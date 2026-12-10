@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { ExhibitionPageContent } from '~/utils/exhibition'
+
 const isInert = inject(panelMockInertKey, false)
 // Copilot appends to the `text` blocks, which a Crop would hide below saved
 // ones.
@@ -23,64 +25,80 @@ const {
   { click: 'Description' },
   { click: 'Generate' },
 ])
-const {
-  isGenerating,
-  generate,
-  abort: abortGeneration,
-  stopAndRestore,
-} = useSceneGeneration(page, openNotification)
+
+// The fields the session writes to, what they held before it, and the page
+// as the session last left it.
+let fieldNames: (keyof ExhibitionPageContent)[] = []
+let startContent = page.content.value
+let renderedContent = startContent
 
 const {
   session,
-  submittedPrompt,
-  start: startSession,
-  returnPrompt,
-  end: endSession,
-} = useCopilotSession(isGenerating)
-
-const userPrompt = computed(() => {
-  if (submittedPrompt.value !== undefined) return ''
-  return isPending.value ? COPILOT_PROMPT.slice(0, typedLength.value) : COPILOT_PROMPT
+  userPrompt,
+  isRunning,
+  openComposer,
+  closeComposer,
+  cancel,
+  submit,
+  retry,
+  step,
+  stop,
+} = useCopilotComposer({
+  prompt: () => (isPending.value ? COPILOT_PROMPT.slice(0, typedLength.value) : COPILOT_PROMPT),
+  answers: COPILOT_ANSWERS,
+  render,
+  open: restart,
+  close: closeDialog,
+  notify: openNotification,
 })
+
 const preview = computed(() => userPrompt.value.replace('{title}', page.content.value.title))
 
 // In Kirby, a language switch loads another view, which ends the session.
 watch(page.languageCode, closeComposer)
 
+// The plugin drops a field the editor changes from the session and ends the
+// session with its last field. The Scene ends it with the first.
+watch(page.content, (content) => {
+  if (session.value && fieldNames.some((name) => content[name] !== renderedContent[name])) {
+    closeComposer()
+  }
+})
+
 const viewButton = computed<PanelViewButton>(() => ({
   plugin: 'copilot',
-  isGenerating: isGenerating.value,
+  isGenerating: isRunning.value,
   click: openComposer,
-  abort: stopRun,
+  abort: stop,
 }))
 
-function openComposer() {
-  abortGeneration()
-  endSession()
-  restart()
+function start(value: { selectedFieldNames: string[] }) {
+  startContent = renderedContent = page.content.value
+  fieldNames = value.selectedFieldNames as (keyof ExhibitionPageContent)[]
+  submit()
 }
 
-// A session that ends leaves the fields as its run got them.
-function closeComposer() {
-  abortGeneration()
-  endSession()
-  closeDialog()
-}
+// One structured answer streams its fields in the order of the page's blueprint.
+function render(answer: ExhibitionPageContent | undefined, tokenCount: number) {
+  const { take, hasTokensLeft } = createTokenBudget(tokenCount)
 
-// In the plugin, Escape stops a run before it closes the composer.
-function cancel() {
-  if (isGenerating.value) stopRun()
-  else closeComposer()
-}
+  const changes: Partial<ExhibitionPageContent> = {}
+  if (fieldNames.includes('text'))
+    changes.text = [
+      ...startContent.text,
+      ...(answer?.text ?? []).flatMap((block) => {
+        const text = take(block.text)
+        return text ? [{ ...block, text }] : []
+      }),
+    ]
+  if (fieldNames.includes('description'))
+    changes.description = (answer && take(answer.description)) || startContent.description
+  if (fieldNames.includes('dates'))
+    changes.dates = (answer && take(answer.dates)) || startContent.dates
+  page.update(changes)
+  renderedContent = page.content.value
 
-function submit(value: { selectedFieldNames: string[] }) {
-  startSession(COPILOT_PROMPT)
-  generate(value.selectedFieldNames)
-}
-
-function stopRun() {
-  stopAndRestore()
-  returnPrompt()
+  return hasTokensLeft()
 }
 
 // Types from where a paused run stopped.
@@ -116,8 +134,10 @@ async function typePrompt(signal: AbortSignal) {
         :dropdown="openCount > 0 ? undefined : COPILOT_FIELDS_DROPDOWN"
         :session="session"
         @cancel="closeComposer"
-        @stop="stopRun"
-        @submit="submit"
+        @step="step"
+        @retry="retry"
+        @stop="stop"
+        @submit="start"
       />
     </template>
   </ExhibitionScene>

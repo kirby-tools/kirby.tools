@@ -55,6 +55,17 @@ export type PanelCopilotComposerDropdown =
       under: 'fields'
       value?: string[]
     }
+
+export interface PanelCopilotComposerSession {
+  /** Prompt of the run in progress, else of the result on screen. */
+  prompt: string
+  /** Whether that run or result came from **Try again**, which the bar names in place of a prompt. */
+  isRetry?: boolean
+  /** Result on screen among the `count` results, `-1` for what the sink held before the session. */
+  index: number
+  count: number
+  isRunning?: boolean
+}
 // #endregion
 
 // #region Deploy Trigger

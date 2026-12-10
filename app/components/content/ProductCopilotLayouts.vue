@@ -13,82 +13,83 @@ const FIELDS_DROPDOWN = {
 // narrow one pushes the field down by wrapping its header.
 const STAGE_CLASS = '[&_.panel-mock-stage]:min-h-112 max-sm:[&_.panel-mock-stage]:min-h-136'
 
-const GENERATED_LAYOUTS: PanelLayout[] = [
-  { columns: [{ width: '1/1', blocks: EXHIBITION_PAGE.text.slice(0, 2) }] },
-  {
-    columns: [
-      { width: '1/2', blocks: EXHIBITION_PAGE.text.slice(2, 3) },
-      { width: '1/2', blocks: EXHIBITION_PAGE.text.slice(3) },
-    ],
-  },
+const BLOCKS = EXHIBITION_PAGE.text
+
+const ANSWERS: PanelLayout[][] = [
+  [
+    { columns: [{ width: '1/1', blocks: BLOCKS.slice(0, 2) }] },
+    {
+      columns: [
+        { width: '1/2', blocks: BLOCKS.slice(2, 3) },
+        { width: '1/2', blocks: BLOCKS.slice(3) },
+      ],
+    },
+  ],
+  [
+    {
+      columns: [
+        { width: '1/2', blocks: BLOCKS.slice(0, 2) },
+        { width: '1/2', blocks: BLOCKS.slice(2, 3) },
+      ],
+    },
+    { columns: [{ width: '1/1', blocks: BLOCKS.slice(3) }] },
+  ],
 ]
 
 const isComposerOpen = ref(true)
 const hasReaderOpenedComposer = ref(false)
-const layouts = shallowRef<PanelLayout[]>([])
+const savedLayouts = shallowRef<PanelLayout[]>([])
+const layouts = shallowRef(savedLayouts.value)
 const { notification, open: openNotification, close: closeNotification } = usePanelNotification()
-const {
-  isStreaming: isGenerating,
-  start: generate,
-  stop: abortGeneration,
-} = useTokenStream(streamLayouts)
+
 const {
   session,
-  submittedPrompt,
-  start: startSession,
-  returnPrompt,
-  end: endSession,
-} = useCopilotSession(isGenerating)
+  userPrompt,
+  isRunning,
+  openComposer,
+  closeComposer,
+  cancel,
+  submit,
+  retry,
+  step,
+  stop,
+} = useCopilotComposer({
+  prompt: PROMPT,
+  answers: ANSWERS,
+  render,
+  open() {
+    closeNotification()
+    layouts.value = savedLayouts.value = []
+    isComposerOpen.value = true
+    hasReaderOpenedComposer.value = true
+  },
+  close() {
+    isComposerOpen.value = false
+  },
+  notify: openNotification,
+})
 
 const viewButtons = computed<PanelViewButton[]>(() => [
   {
     plugin: 'copilot',
-    isGenerating: isGenerating.value,
+    isGenerating: isRunning.value,
     click: openComposer,
-    abort: stopRun,
+    abort: stop,
   },
   ...kirbyViewButtons(),
 ])
 
-function openComposer() {
-  closeNotification()
-  abortGeneration()
-  endSession()
-  layouts.value = []
-  isComposerOpen.value = true
-  hasReaderOpenedComposer.value = true
-}
+// Shows a row, a column, or a block once its first token has streamed. The
+// saved rows themselves go back for **Original**, so the header shows no diff.
+function render(answer: PanelLayout[] | undefined, tokenCount: number) {
+  if (!answer) {
+    layouts.value = savedLayouts.value
+    return true
+  }
 
-// A session that ends leaves the field as its run got it.
-function closeComposer() {
-  abortGeneration()
-  endSession()
-  isComposerOpen.value = false
-}
-
-// In the plugin, Escape stops a run before it closes the composer.
-function cancel() {
-  if (isGenerating.value) stopRun()
-  else closeComposer()
-}
-
-function submit() {
-  startSession(PROMPT)
-  generate()
-}
-
-// A stopped run puts back what the field held before it.
-function stopRun() {
-  abortGeneration()
-  layouts.value = []
-  returnPrompt()
-}
-
-// Shows a row, a column, or a block once its first token has streamed.
-function streamLayouts(tokenCount: number) {
   const { take, hasTokensLeft } = createTokenBudget(tokenCount)
 
-  layouts.value = GENERATED_LAYOUTS.flatMap((layout) => {
+  layouts.value = answer.flatMap((layout) => {
     const columns = layout.columns.flatMap((column) => {
       const blocks = column.blocks.flatMap((block) => {
         const text = take(block.text)
@@ -99,9 +100,18 @@ function streamLayouts(tokenCount: number) {
     return columns.length ? [{ columns }] : []
   })
 
-  const isComplete = hasTokensLeft()
-  if (isComplete) openNotification({ text: 'Content generated' })
-  return isComplete
+  return hasTokensLeft()
+}
+
+// In Kirby, saving or discarding the changes ends the session.
+function save() {
+  savedLayouts.value = layouts.value
+  closeComposer()
+}
+
+function discard() {
+  layouts.value = savedLayouts.value
+  closeComposer()
 }
 </script>
 
@@ -110,7 +120,9 @@ function streamLayouts(tokenCount: number) {
     <PanelViewHeader
       :title="EXHIBITION_PAGE.title"
       :buttons="viewButtons"
-      :has-diff="layouts.length > 0"
+      :has-diff="layouts !== savedLayouts"
+      @discard="discard"
+      @save="save"
     />
 
     <PanelFieldset>
@@ -129,13 +141,15 @@ function streamLayouts(tokenCount: number) {
            composer open on load shows them picked. -->
       <PanelCopilotComposer
         :fields="FIELDS"
-        :user-prompt="submittedPrompt === undefined ? PROMPT : ''"
+        :user-prompt="userPrompt"
         :preview="PROMPT.replace('{title}', EXHIBITION_PAGE.title)"
         :dropdown="hasReaderOpenedComposer ? undefined : FIELDS_DROPDOWN"
         :autofocus="hasReaderOpenedComposer"
         :session="session"
         @cancel="closeComposer"
-        @stop="stopRun"
+        @step="step"
+        @retry="retry"
+        @stop="stop"
         @submit="submit"
       />
     </template>
