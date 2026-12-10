@@ -9,9 +9,10 @@ defineProps<{
 <template>
   <!-- Kirby's `k-dropdown` is a `<dialog>` its script mounts and positions with
        inline `top` and `left`. A Mock runs no script, so the class goes on a
-       plain element that hangs from its trigger in flow. -->
+       plain element that hangs from its trigger in flow, on Kirby's dropdown
+       layer for want of the top layer. -->
   <div
-    class="panel-dropdown k-dropdown"
+    class="panel-dropdown k-dropdown z-(--z-dropdown)"
     :class="alignY !== 'top' && 'top-full'"
     :data-align-y="alignY"
   >

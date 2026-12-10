@@ -55,12 +55,3 @@ const permissions = computed(() =>
     :default-permissions="defaultPermissions"
   />
 </template>
-
-<style>
-/* Kirby centers the dialog through `.k-panel.k-panel-outside`, whose full-height
-   `k-panel` no Mock carries. */
-.panel-mock .k-copilot-consent-view {
-  display: grid;
-  place-items: center;
-}
-</style>

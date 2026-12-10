@@ -43,10 +43,12 @@ function cancelFromKeyboard(event: KeyboardEvent) {
     class="panel-mock"
     :class="isFramed ? 'h-full' : 'my-6 rounded-(--ui-radius) border border-default'"
   >
-    <!-- As tall as a Window's tab strip, in its tabs' size. -->
+    <!-- As tall as a Window's tab strip, in its tabs' size. Kirby redeclares
+         `--font-sans` on `.panel-mock`, so the chrome reads Tailwind's
+         `--default-font-family`, resolved at the document root. -->
     <figcaption
       v-if="!isFramed"
-      class="panel-mock-chrome flex h-11 items-center gap-1.5 border-b border-default bg-default px-3 font-(family-name:--panel-mock-chrome-font) text-sm font-medium text-highlighted"
+      class="panel-mock-chrome flex h-11 items-center gap-1.5 border-b border-default bg-default px-3 font-(family-name:--default-font-family) text-sm font-medium text-highlighted"
     >
       <k-icon type="kirby" class="size-4" />
       <span>Kirby Panel</span>
@@ -100,7 +102,6 @@ function cancelFromKeyboard(event: KeyboardEvent) {
 /* The class Kirby's stylesheet is scoped to: everything it puts on `:root`,
    `html` and `body` lands here instead. */
 .panel-mock {
-  display: block;
   /* Kirby's sheet stacks a Panel against the viewport – `.k-header` alone sits
      at `z-index: 300`, which outranks the docs navigation. */
   isolation: isolate;
@@ -153,6 +154,22 @@ function cancelFromKeyboard(event: KeyboardEvent) {
   pointer-events: auto;
 }
 
+/* `field-sizing` stands in for Kirby's `$library.autosize` where the browser
+   has it. Autosize measures an empty textarea at its default two rows, which
+   `field-sizing` ignores, so the minimum is two lines plus
+   `--input-padding-multiline` above and below. */
+.panel-mock .k-textarea-input-native {
+  field-sizing: content;
+  min-height: calc(2lh + 0.95rem);
+  overflow: hidden;
+}
+
+@media (pointer: coarse) {
+  .panel-mock .k-textarea-input-native {
+    min-height: calc(2lh + 0.75rem);
+  }
+}
+
 /* Kirby's view buttons, `k-table` and the Mock's own view-header rule query a
    container. In the Panel that is the view; here it is a box inside a page, so
    the stage establishes one. */
@@ -165,12 +182,5 @@ function cancelFromKeyboard(event: KeyboardEvent) {
   --panel-stage-inset: var(--spacing-4);
   padding: var(--panel-stage-inset);
   background: var(--panel-color-back);
-}
-
-/* Kirby's sheet redeclares `--font-sans` on `.panel-mock`, so the chrome
-   inside it would read the Panel's system stack; the docs font is declared
-   again for it. */
-:root {
-  --panel-mock-chrome-font: var(--font-sans);
 }
 </style>

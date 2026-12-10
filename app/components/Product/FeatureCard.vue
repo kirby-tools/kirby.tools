@@ -40,6 +40,8 @@ provide(panelMockInertKey, true)
 </template>
 
 <style>
+/* A card shows its Mock edge to edge, with the chrome but without the frame
+   `PanelMock` draws around a Mock in prose. */
 .product-feature-card .panel-mock {
   display: flex;
   flex-direction: column;

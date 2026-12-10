@@ -123,10 +123,11 @@ export const components = {
   'k-navigate': Navigate,
   'k-options-dropdown': OptionsDropdown,
   'k-pagination': Pagination,
-  // Kirby's `k-panel` is the whole Panel app; a Mock's stage stands in for it.
+  // Kirby's `k-panel` is the whole Panel app; a Mock's stage stands in for it,
+  // and the view centers its content as `.k-panel.k-panel-outside` does.
   'k-panel-outside': {
     setup(_props: unknown, { slots }: SetupContext) {
-      return () => h('div', { class: 'k-panel-outside' }, slots.default?.())
+      return () => h('div', { class: 'k-panel-outside grid place-items-center' }, slots.default?.())
     },
   },
   'k-picklist-dropdown': PicklistDropdown,

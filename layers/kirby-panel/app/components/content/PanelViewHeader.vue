@@ -53,7 +53,11 @@ function pageStatusButton(status: PanelPageStatus) {
 </script>
 
 <template>
-  <k-header class="panel-view-header">
+  <!-- Kirby keeps title and buttons on one line from a 70rem viewport up, but
+       the Mock is a box a few hundred pixels wide inside such a viewport, so it
+       wraps on its stage's width. Kirby also reserves a gap below the header
+       for the view, which a Mock that stages the header alone drops. -->
+  <k-header class="panel-view-header flex-wrap last:mb-0 @min-[40rem]/panel-stage:flex-nowrap">
     {{ title }}
 
     <template #buttons>
@@ -67,29 +71,8 @@ function pageStatusButton(status: PanelPageStatus) {
 </template>
 
 <style>
-/* Kirby pads the header itself and reserves a gap below it for the view. A Mock that
-   stages the header alone shows no view, so the gap goes and Kirby's own padding
-   stands in for the stage's. */
-.panel-mock .panel-view-header:last-child {
-  margin-bottom: 0;
-}
-
+/* Kirby pads the header itself, and that padding stands in for the stage's. */
 .panel-mock .panel-mock-stage:has(> .panel-view-header, > .panel-mock-view > .panel-view-header) {
   padding-top: 0;
-}
-
-/* Kirby keeps title and buttons on one line from a 70rem viewport up, but the
-   Mock is a box a few hundred pixels wide inside such a viewport. It wraps on
-   its own width instead. */
-@media screen and (min-width: 70rem) {
-  .panel-mock .panel-view-header {
-    flex-wrap: wrap;
-  }
-}
-
-@container panel-stage (min-width: 40rem) {
-  .panel-mock .panel-view-header {
-    flex-wrap: nowrap;
-  }
 }
 </style>

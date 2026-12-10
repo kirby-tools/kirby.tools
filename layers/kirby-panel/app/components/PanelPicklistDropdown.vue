@@ -11,9 +11,10 @@ const emit = defineEmits<{ escape: []; input: [value: string[]] }>()
 </script>
 
 <template>
-  <!-- Kirby's dropdown is a `<dialog>`, which the browser closes on Escape. -->
+  <!-- Kirby's dropdown is a `<dialog>`, which the browser closes on Escape and
+       raises to the top layer. -->
   <div
-    class="panel-dropdown k-dropdown k-picklist-dropdown"
+    class="panel-dropdown k-dropdown k-picklist-dropdown z-(--z-dropdown)"
     :class="alignY !== 'top' && 'top-full'"
     :data-align-y="alignY"
     @keydown.esc="emit('escape')"

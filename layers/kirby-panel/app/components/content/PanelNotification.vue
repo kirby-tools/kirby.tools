@@ -19,12 +19,6 @@ withDefaults(
     :text="text"
     :theme="theme"
     variant="filled"
-    class="k-panel-notification"
+    class="k-panel-notification absolute"
   />
 </template>
-
-<style>
-.panel-mock .k-panel-notification {
-  position: absolute;
-}
-</style>

@@ -15,7 +15,7 @@ Kirby's whole sheet sits in the `kirby` cascade layer, below `utilities` (`app/a
 
 ## Borrowed Kirby Classes
 
-Kirby ships styling that no component exposes to a Mock: `.k-textarea-input-native` lives in the style block of `Forms/Input/TextareaInput.vue`. Every component in `runtime/components.ts` carries its styles into the bundle; a component outside it lends its styles through an explicit `<Component>.vue?vue&type=style&index=0&lang.css` import. Put the class on the element and add utilities for the declarations that differ, the way `PanelInput.vue` does with `k-textarea-input-native field-sizing-content` on its own textarea.
+Kirby ships styling that no component exposes to a Mock: `.k-textarea-input-native` lives in the style block of `Forms/Input/TextareaInput.vue`. Every component in `runtime/components.ts` carries its styles into the bundle; a component outside it lends its styles through an explicit `<Component>.vue?vue&type=style&index=0&lang.css` import. Put the class on the element and add utilities for the declarations that differ, the way `PanelNotification.vue` does with `k-panel-notification absolute` on its button.
 
 ## Tailwind
 

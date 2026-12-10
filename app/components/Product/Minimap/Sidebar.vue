@@ -1,5 +1,5 @@
 <template>
-  <PanelMock class="product-minimap-sidebar min-h-96">
+  <PanelMock class="product-minimap-sidebar flex min-h-96 flex-col">
     <PanelFieldset>
       <PanelBlocksField name="text" label="Text" :value="EXHIBITION_PAGE.text" />
 
@@ -22,11 +22,9 @@
 </template>
 
 <style>
-.product-minimap-sidebar.panel-mock {
-  display: flex;
-  flex-direction: column;
-}
-
+/* Here the sidebar sets the Mock's height and crops the fields to it: it takes
+   the place in flow that `PanelMinimapSidebar` gives the stage, and the stage
+   fills the Panel beside it. */
 .product-minimap-sidebar.panel-mock .k-panel {
   display: flex;
   flex: 1;

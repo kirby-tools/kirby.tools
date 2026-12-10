@@ -84,9 +84,13 @@ function input(event: Event) {
       <template #toolbar>
         <k-toolbar v-if="toolbarButtons" :buttons="toolbarButtons" class="k-writer-toolbar" />
       </template>
+      <!-- The selection is painted, since a native one ends once the dialog
+           takes focus. -->
       <p v-for="(paragraph, index) in paragraphs" :key="index">
         <template v-for="(segment, segmentIndex) in paragraph" :key="segmentIndex"
-          ><span v-if="segment.selected" class="panel-selection">{{ segment.text }}</span
+          ><span v-if="segment.selected" class="bg-[Highlight] text-[HighlightText]">{{
+            segment.text
+          }}</span
           ><template v-else>{{ segment.text }}</template></template
         ><template v-if="index === paragraphs.length - 1"
           ><span v-if="hasCaret" class="-me-px border-e" /><span
@@ -103,14 +107,10 @@ function input(event: Event) {
     <div v-else-if="type === 'textarea'" class="k-textarea-input">
       <div class="k-textarea-input-wrapper">
         <k-toolbar v-if="toolbarButtons" :buttons="toolbarButtons" class="k-textarea-toolbar" />
-        <!-- What Kirby's autosize sets inline on mount. It measures an empty
-             textarea at its default two rows, which `field-sizing` ignores,
-             so the minimum is two lines plus `--input-padding-multiline`
-             above and below. -->
         <textarea
           :id="field?.id"
           ref="textarea"
-          class="k-textarea-input-native field-sizing-content min-h-[calc(2lh+0.95rem)] overflow-hidden pointer-coarse:min-h-[calc(2lh+0.75rem)]"
+          class="k-textarea-input-native"
           :placeholder="placeholder"
           :value="value"
           @input="input"
@@ -128,11 +128,3 @@ function input(event: Event) {
     />
   </k-input>
 </template>
-
-<style>
-/* Painted, since a native selection ends once the dialog takes focus. */
-.panel-mock .panel-selection {
-  background: Highlight;
-  color: HighlightText;
-}
-</style>

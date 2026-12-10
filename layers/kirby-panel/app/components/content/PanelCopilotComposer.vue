@@ -230,9 +230,10 @@ function submit() {
   >
     <!-- The plugin's composer is a `<dialog>` fixed to the viewport, modal for
          a first prompt. A Mock's Panel reaches no further than the stage, so
-         the box stays in flow. -->
+         the box stays in flow, free of the viewport's height, and takes the
+         layout the plugin gives an `[open]` dialog. -->
     <div
-      class="k-copilot-composer relative inset-auto w-full"
+      class="k-copilot-composer relative inset-auto flex max-h-none w-full flex-col"
       :data-modal="!session"
       :data-revising="isRevising"
       :data-caret="hasCaret"
@@ -413,11 +414,6 @@ function submit() {
 .panel-mock .k-copilot-composer .k-scrollable[data-axis] {
   overflow: visible;
   mask-image: none;
-}
-
-/* Kirby opens a dropdown in the top layer, which is above the close button. */
-.panel-mock .k-copilot-composer .panel-dropdown {
-  z-index: var(--z-dropdown);
 }
 
 /* Kirby 6 places the field picker at the start of its opener, the first of the
