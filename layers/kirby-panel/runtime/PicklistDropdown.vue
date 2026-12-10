@@ -36,6 +36,13 @@ useEventListener(
   { capture: true },
 )
 
+// Kirby's `<dialog>` hands the focus back to the opener as it closes.
+function closeFromKeyboard() {
+  const opener = dropdown.value?.$el.previousElementSibling as HTMLElement | null
+  isOpen.value = false
+  opener?.focus()
+}
+
 defineExpose({
   open: () => (isOpen.value = true),
   close: () => (isOpen.value = false),
@@ -50,6 +57,7 @@ defineExpose({
     :options="options"
     :value="value"
     :align-y="alignY"
+    @escape="closeFromKeyboard"
     @input="emit('input', $event)"
   />
 </template>

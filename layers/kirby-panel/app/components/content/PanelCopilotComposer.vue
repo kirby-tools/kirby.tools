@@ -346,12 +346,13 @@ function submit() {
   background-image: linear-gradient(var(--overlay-color-back-dimmed) 0 0);
 }
 
-/* The room a docked composer keeps for its dropdowns is the view's to click. */
-.panel-mock .panel-mock-portal[data-modal='false'] > .panel-copilot-composer {
+/* The room the composer keeps for its dropdowns belongs to what is behind it:
+   the view when docked, the backdrop under a first prompt. */
+.panel-mock .panel-mock-stage > .panel-mock-portal > .panel-copilot-composer {
   pointer-events: none;
 }
 
-.panel-mock .panel-mock-portal[data-modal='false'] > .panel-copilot-composer > * {
+.panel-mock .panel-mock-stage > .panel-mock-portal > .panel-copilot-composer > * {
   pointer-events: auto;
 }
 

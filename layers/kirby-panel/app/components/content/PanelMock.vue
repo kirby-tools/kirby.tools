@@ -25,6 +25,16 @@ const emit = defineEmits<{ cancel: [] }>()
 
 const isInert = inject(panelMockInertKey, false)
 const isFramed = inject(panelMockFramedKey, false)
+
+// Kirby's dropdown is a modal `<dialog>`: Escape and a press outside of it
+// close the dropdown and reach nothing behind it.
+function cancelFromBackdrop(event: MouseEvent) {
+  if (!(event.currentTarget as HTMLElement).querySelector('.k-picklist-dropdown')) emit('cancel')
+}
+
+function cancelFromKeyboard(event: KeyboardEvent) {
+  if (!(event.target as HTMLElement).closest('.k-dropdown')) emit('cancel')
+}
 </script>
 
 <template>
@@ -59,8 +69,8 @@ const isFramed = inject(panelMockFramedKey, false)
           <div
             class="panel-mock-portal"
             :data-modal="isDialogModal"
-            @mousedown.self="emit('cancel')"
-            @keydown.esc="emit('cancel')"
+            @mousedown.self="cancelFromBackdrop"
+            @keydown.esc="cancelFromKeyboard"
           >
             <slot name="dialog" />
           </div>
