@@ -9,6 +9,8 @@ import '#kirby-panel/styles/reset.css'
 import '#kirby-panel/components/View/Panel.vue?vue&type=style&index=0&lang.css'
 // The `--item-*` tokens `k-choice-input` and `k-empty` read.
 import '#kirby-panel/components/Collection/Item.vue?vue&type=style&index=0&lang.css'
+// The `--overlay-color-*` tokens the portal dims the page with.
+import '#kirby-panel/components/Layout/Overlay.vue?vue&type=style&index=0&lang.css'
 import '#kirby-panel/styles/utilities.css'
 import { extensions } from '#panel-mock/extensions'
 
@@ -137,6 +139,12 @@ function cancelFromKeyboard(event: KeyboardEvent) {
 
 .panel-mock .panel-mock-portal > * {
   margin: auto;
+}
+
+/* Kirby dims the page in its overlay's portal. An overlay with a lighter dim
+   redeclares the token, as Kirby's drawer does. */
+.panel-mock .panel-mock-portal[data-modal='true'] {
+  background: var(--overlay-color-back);
 }
 
 .panel-mock .panel-mock-portal[data-modal='false'] {

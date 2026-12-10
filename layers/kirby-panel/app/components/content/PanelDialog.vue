@@ -6,7 +6,6 @@ import { translate } from '#panel-mock/translate'
 // content beside the page rather than in the Mock.
 import '#kirby-panel/components/Dialogs/Dialog.vue?vue&type=style&index=0&lang.css'
 import '#kirby-panel/components/Dialogs/Elements/Fields.vue?vue&type=style&index=0&lang.css'
-import '#kirby-panel/components/Layout/Overlay.vue?vue&type=style&index=0&lang.css'
 
 type DialogButton = boolean | string | { text?: string; icon?: string; theme?: string }
 
@@ -90,16 +89,9 @@ function submit() {
 </template>
 
 <style>
-/* The dim Kirby paints in the portal it opens. Declared here rather than on
-   either box, because `Overlay.vue`'s stylesheet, imported here, is what brings
-   `--overlay-color-back`. */
-.panel-mock .panel-mock-portal,
-.panel-mock .panel-mock-stage:has(> .panel-dialog) {
-  background: var(--overlay-color-back);
-}
-
 /* The stage stands in for the portal where the dialog is all there is. */
 .panel-mock .panel-mock-stage:has(> .panel-dialog) {
+  background: var(--overlay-color-back);
   display: flex;
   /* Cards crop the stage taller than the dialog, which `stretch` would fill. */
   align-items: start;

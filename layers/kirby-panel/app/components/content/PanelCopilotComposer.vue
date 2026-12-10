@@ -10,8 +10,6 @@ import {
 import { translate } from '#panel-mock/translate'
 // Where `--dialog-rounded` and `--dialog-shadow` are declared.
 import '#kirby-panel/components/Dialogs/Dialog.vue?vue&type=style&index=0&lang.css'
-// Where `--overlay-color-back-dimmed` is declared.
-import '#kirby-panel/components/Layout/Overlay.vue?vue&type=style&index=0&lang.css'
 
 const props = defineProps<{
   userPrompt?: string
@@ -359,16 +357,14 @@ function submit() {
 }
 
 /* The plugin dims the page only under a first prompt, and lighter than Kirby
-   dims it under a dialog; a session hands the page back. */
-.panel-mock .panel-mock-portal:has(> .panel-copilot-composer) {
-  background-color: transparent;
+   dims it under a dialog: as much as under a drawer. */
+.panel-mock :is(.panel-mock-stage, .panel-mock-portal):has(> .panel-copilot-composer) {
+  --overlay-color-back: var(--overlay-color-back-dimmed);
 }
 
 .panel-mock
-  :is(.panel-mock-stage, .panel-mock-portal):has(
-    > .panel-copilot-composer > .k-copilot-composer[data-modal='true']
-  ) {
-  background-image: linear-gradient(var(--overlay-color-back-dimmed) 0 0);
+  .panel-mock-stage:has(> .panel-copilot-composer > .k-copilot-composer[data-modal='true']) {
+  background-image: linear-gradient(var(--overlay-color-back) 0 0);
 }
 
 /* The room the composer keeps for its dropdowns belongs to what is behind it:
