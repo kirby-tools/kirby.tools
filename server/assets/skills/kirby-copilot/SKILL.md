@@ -55,7 +55,7 @@ The surfaces are independent. Pick what the blueprint needs rather than adding a
 | Inline suggestions | ghost text while typing, on in every writer field                                              |
 | Copilot field      | one field; can lock the prompt (`editable: false`) and attach the current file (`files: auto`) |
 
-Every surface but the inline suggestions keeps the composer docked for follow-ups that revise the result; a Copilot field with `editable: false` takes none.
+Every surface but the inline suggestions takes follow-ups that revise a result; a Copilot field with `editable: false` takes none.
 
 ```yaml [site/blueprints/pages/default.yml]
 buttons:
