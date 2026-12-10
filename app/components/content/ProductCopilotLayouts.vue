@@ -32,13 +32,20 @@ const {
   start: generate,
   stop: abortGeneration,
 } = useTokenStream(streamLayouts)
+const {
+  session,
+  submittedPrompt,
+  start: startSession,
+  returnPrompt,
+  end: endSession,
+} = useCopilotSession(isGenerating)
 
 const viewButtons = computed<PanelViewButton[]>(() => [
   {
     plugin: 'copilot',
     isGenerating: isGenerating.value,
     click: openComposer,
-    abort: abortGeneration,
+    abort: stopRun,
   },
   ...kirbyViewButtons(),
 ])
@@ -46,14 +53,35 @@ const viewButtons = computed<PanelViewButton[]>(() => [
 function openComposer() {
   closeNotification()
   abortGeneration()
+  endSession()
   layouts.value = []
   isComposerOpen.value = true
   hasReaderOpenedComposer.value = true
 }
 
-function submit() {
+// A session that ends leaves the field as its run got it.
+function closeComposer() {
+  abortGeneration()
+  endSession()
   isComposerOpen.value = false
+}
+
+// In the plugin, Escape stops a run before it closes the composer.
+function cancel() {
+  if (isGenerating.value) stopRun()
+  else closeComposer()
+}
+
+function submit() {
+  startSession(PROMPT)
   generate()
+}
+
+// A stopped run puts back what the field held before it.
+function stopRun() {
+  abortGeneration()
+  layouts.value = []
+  returnPrompt()
 }
 
 // Shows a row, a column, or a block once its first token has streamed.
@@ -78,7 +106,7 @@ function streamLayouts(tokenCount: number) {
 </script>
 
 <template>
-  <PanelMock :class="STAGE_CLASS" @cancel="isComposerOpen = false">
+  <PanelMock :class="STAGE_CLASS" :is-dialog-modal="!session" @cancel="cancel">
     <PanelViewHeader
       :title="EXHIBITION_PAGE.title"
       :buttons="viewButtons"
@@ -101,11 +129,13 @@ function streamLayouts(tokenCount: number) {
            composer open on load shows them picked. -->
       <PanelCopilotComposer
         :fields="FIELDS"
-        :user-prompt="PROMPT"
+        :user-prompt="submittedPrompt === undefined ? PROMPT : ''"
         :preview="PROMPT.replace('{title}', EXHIBITION_PAGE.title)"
         :dropdown="hasReaderOpenedComposer ? undefined : FIELDS_DROPDOWN"
         :autofocus="hasReaderOpenedComposer"
-        @cancel="isComposerOpen = false"
+        :session="session"
+        @cancel="closeComposer"
+        @stop="stopRun"
         @submit="submit"
       />
     </template>

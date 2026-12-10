@@ -45,5 +45,10 @@ export function useSceneGeneration(
     return isComplete
   }
 
-  return { isGenerating, generate, abort }
+  function stopAndRestore() {
+    abort()
+    page.update(startContent)
+  }
+
+  return { isGenerating, generate, abort, stopAndRestore }
 }

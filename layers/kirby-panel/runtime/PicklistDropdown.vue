@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import type { ComponentPublicInstance } from 'vue'
 import type { PanelPicklistOption } from '../app/types/kirby'
-import { inject, ref } from 'vue'
+import { useEventListener } from '@vueuse/core'
+import { inject, ref, useTemplateRef } from 'vue'
 import PanelPicklistDropdown from '../app/components/PanelPicklistDropdown.vue'
 import {
   panelPicklistDropdownAlignYKey,
@@ -15,8 +17,24 @@ defineProps<{ options?: PanelPicklistOption[]; value?: string[] }>()
 
 const emit = defineEmits<{ input: [value: string[]] }>()
 
+const dropdown = useTemplateRef<ComponentPublicInstance>('dropdown')
 const isOpen = ref(inject(panelPicklistDropdownOpenKey, false))
 const alignY = inject(panelPicklistDropdownAlignYKey, 'bottom')
+
+// Kirby closes a dropdown on a click outside of it. One on the opener, the
+// element before the dropdown, toggles it instead. A click outside the Mock's
+// Panel leaves alone a dropdown the Mock holds open for the page.
+useEventListener(
+  () => (dropdown.value?.$el as HTMLElement | undefined)?.closest('.k-panel'),
+  'click',
+  (event) => {
+    const element: HTMLElement = dropdown.value!.$el
+    const target = event.target as Node
+    if (element.contains(target) || element.previousElementSibling?.contains(target)) return
+    isOpen.value = false
+  },
+  { capture: true },
+)
 
 defineExpose({
   open: () => (isOpen.value = true),
@@ -28,6 +46,7 @@ defineExpose({
 <template>
   <PanelPicklistDropdown
     v-if="isOpen"
+    ref="dropdown"
     :options="options"
     :value="value"
     :align-y="alignY"

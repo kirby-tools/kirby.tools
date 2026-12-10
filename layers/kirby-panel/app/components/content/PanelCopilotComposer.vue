@@ -37,6 +37,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   cancel: []
+  stop: []
   submit: [value: { selectedFieldNames: string[] }]
 }>()
 
@@ -178,6 +179,8 @@ onMounted(() => {
 })
 
 function submit() {
+  if (!props.userPrompt?.trim()) return
+
   if (props.fields?.length && selectedFieldNames.value.length === 0) {
     openNotification({
       icon: 'info',
@@ -212,6 +215,7 @@ function submit() {
         :index="session.index"
         :count="session.count"
         :is-running="session.isRunning"
+        @stop="emit('stop')"
         @done="emit('cancel')"
       />
       <k-button
@@ -313,6 +317,15 @@ function submit() {
     > .panel-copilot-composer > .k-copilot-composer[data-modal='true']
   ) {
   background-image: linear-gradient(var(--overlay-color-back-dimmed) 0 0);
+}
+
+/* The room a docked composer keeps for its dropdowns is the view's to click. */
+.panel-mock .panel-mock-portal[data-modal='false'] > .panel-copilot-composer {
+  pointer-events: none;
+}
+
+.panel-mock .panel-mock-portal[data-modal='false'] > .panel-copilot-composer > * {
+  pointer-events: auto;
 }
 
 /* The plugin drops its tool buttons below Kirby's `sm` viewport, for which a

@@ -1,11 +1,16 @@
 <script setup lang="ts">
-const props = defineProps<{
-  page: ExhibitionPage
-  viewButton?: PanelViewButton
-  notification?: PanelNotificationProps
-  crop?: 'hero'
-  cursor?: MockCursor
-}>()
+const props = withDefaults(
+  defineProps<{
+    page: ExhibitionPage
+    viewButton?: PanelViewButton
+    notification?: PanelNotificationProps
+    crop?: 'hero'
+    cursor?: MockCursor
+    isDialogModal?: boolean
+  }>(),
+  // Vue casts an absent Boolean prop to `false`, which would undo the Mock's default.
+  { isDialogModal: true },
+)
 
 const emit = defineEmits<{
   cancel: []
@@ -37,6 +42,7 @@ const viewButtons = computed<PanelViewButton[]>(() => {
       crop === 'hero' && '[&_.panel-mock-stage]:h-120',
       (crop || isFramed) && '[&_.panel-mock-stage]:overflow-clip',
     ]"
+    :is-dialog-modal="isDialogModal"
     @cancel="emit('cancel')"
   >
     <PanelViewHeader

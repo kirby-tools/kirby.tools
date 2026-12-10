@@ -16,8 +16,9 @@ withDefaults(
   defineProps<{
     theme?: 'light' | 'dark' | 'system'
     label?: string
+    isDialogModal?: boolean
   }>(),
-  { theme: 'system' },
+  { theme: 'system', isDialogModal: true },
 )
 
 const emit = defineEmits<{ cancel: [] }>()
@@ -48,7 +49,7 @@ const isFramed = inject(panelMockFramedKey, false)
              platform inerts the view behind it. Nothing here is in the top
              layer. -->
         <template v-if="$slots.dialog">
-          <div class="panel-mock-view" inert>
+          <div class="panel-mock-view" :inert="isDialogModal">
             <slot />
           </div>
 
@@ -57,6 +58,7 @@ const isFramed = inject(panelMockFramedKey, false)
                answers Escape once the reader is in it. -->
           <div
             class="panel-mock-portal"
+            :data-modal="isDialogModal"
             @mousedown.self="emit('cancel')"
             @keydown.esc="emit('cancel')"
           >
@@ -125,6 +127,14 @@ const isFramed = inject(panelMockFramedKey, false)
 
 .panel-mock .panel-mock-portal > * {
   margin: auto;
+}
+
+.panel-mock .panel-mock-portal[data-modal='false'] {
+  pointer-events: none;
+}
+
+.panel-mock .panel-mock-portal[data-modal='false'] > * {
+  pointer-events: auto;
 }
 
 /* Kirby's view buttons, `k-table` and the Mock's own view-header rule query a
