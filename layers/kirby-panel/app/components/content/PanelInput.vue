@@ -90,7 +90,7 @@ function input(event: Event) {
           ><span v-if="segment.selected" class="panel-selection">{{ segment.text }}</span
           ><template v-else>{{ segment.text }}</template></template
         ><template v-if="index === paragraphs.length - 1"
-          ><span v-if="hasCaret" class="-mr-px border-r" /><span
+          ><span v-if="hasCaret" class="-me-px border-e" /><span
             v-if="suggestion !== undefined"
             :class="suggestion ? 'k-copilot-suggestion-text' : 'k-copilot-suggestion-indicator'"
             contenteditable="false"
