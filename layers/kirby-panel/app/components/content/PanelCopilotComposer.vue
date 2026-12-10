@@ -270,10 +270,13 @@ function submit() {
           class="pointer-events-none absolute inset-x-0 bottom-(--spacing-2) flex items-center gap-(--spacing-1) px-(--spacing-2)"
         >
           <k-button icon="attachment" class="invisible" />
+          <!-- Kirby's script keeps a dropdown inside the viewport. On a narrow
+               stage the row takes the opener's place as the box the dropdown
+               hangs from, which keeps it inside the composer. -->
           <span
             v-for="tool in toolsThroughOpener"
             :key="tool.under"
-            class="relative flex"
+            class="flex @min-[40rem]/panel-stage:relative"
             :class="tool.under !== dropdown?.under && '@max-[40rem]/panel-stage:hidden'"
           >
             <k-button :icon="tool.icon" dropdown class="invisible" />
@@ -281,7 +284,7 @@ function submit() {
               v-if="tool.under === dropdown?.under"
               v-bind="dropdownProps"
               align-y="top"
-              class="pointer-events-auto max-h-[var(--panel-dropdown-cap)] max-w-[30rem] min-w-[8rem] overflow-y-auto"
+              class="pointer-events-auto max-h-[var(--panel-dropdown-cap)] max-w-[30rem] min-w-[8rem] overflow-y-auto @max-[40rem]/panel-stage:left-(--spacing-2) @max-[40rem]/panel-stage:max-w-[calc(100%-2*var(--spacing-2))]"
             />
           </span>
         </div>
