@@ -303,7 +303,7 @@ function submit() {
 
         <div
           v-if="toolsThroughOpener.length"
-          class="pointer-events-none absolute inset-x-0 bottom-(--spacing-2) flex items-center gap-(--spacing-1) px-(--spacing-2)"
+          class="absolute inset-x-0 bottom-(--spacing-2) flex items-center gap-(--spacing-1) px-(--spacing-2)"
         >
           <k-button icon="attachment" class="invisible" />
           <!-- Kirby's script keeps a dropdown inside the viewport. On a narrow
@@ -320,7 +320,7 @@ function submit() {
               v-if="tool.under === dropdown?.under"
               v-bind="dropdownProps"
               align-y="top"
-              class="pointer-events-auto max-h-[var(--panel-dropdown-cap)] max-w-[30rem] min-w-[8rem] overflow-y-auto @max-[40rem]/panel-stage:left-(--spacing-2) @max-[40rem]/panel-stage:max-w-[calc(100%-2*var(--spacing-2))]"
+              class="max-h-[var(--panel-dropdown-cap)] max-w-[30rem] min-w-[8rem] overflow-y-auto @max-[40rem]/panel-stage:left-(--spacing-2) @max-[40rem]/panel-stage:max-w-[calc(100%-2*var(--spacing-2))]"
             />
           </span>
         </div>

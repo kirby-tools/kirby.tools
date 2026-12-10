@@ -4,7 +4,6 @@ import '#kirby-panel/components/Dropdowns/PicklistDropdown.vue?vue&type=style&in
 defineProps<{
   options?: PanelPicklistOption[]
   value?: string[]
-  alignX?: 'start' | 'end'
   alignY?: 'top' | 'bottom'
 }>()
 
@@ -16,7 +15,6 @@ const emit = defineEmits<{ escape: []; input: [value: string[]] }>()
   <div
     class="panel-dropdown k-dropdown k-picklist-dropdown"
     :class="alignY !== 'top' && 'top-full'"
-    :data-align-x="alignX"
     :data-align-y="alignY"
     @keydown.esc="emit('escape')"
   >
