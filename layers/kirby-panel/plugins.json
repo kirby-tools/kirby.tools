@@ -1,7 +1,7 @@
 {
   "content-translator": {
     "repository": "https://github.com/kirby-tools/kirby-content-translator.git",
-    "ref": "e23d2040ffa6d4e539c041859f7614df6226875e"
+    "ref": "8efbb0e3f3a98250a3cd4a9282e6203450642cff"
   },
   "copilot": {
     "repository": "https://github.com/kirby-tools/kirby-copilot.git",
