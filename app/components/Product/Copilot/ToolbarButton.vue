@@ -28,7 +28,11 @@ const SELECTION = PARAGRAPHS[0]
     </PanelField>
 
     <template #dialog>
-      <PanelCopilotComposer user-prompt="Make this shorter." :selection="SELECTION" />
+      <PanelCopilotComposer
+        user-prompt="Make this shorter."
+        :selection="SELECTION"
+        sink-field-name="text"
+      />
     </template>
   </PanelMock>
 </template>

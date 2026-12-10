@@ -25,6 +25,8 @@ const props = defineProps<{
    */
   dropdown?: PanelCopilotComposerDropdown
   session?: PanelCopilotComposerSession
+  /** The field a composer without `fields` writes to. */
+  sinkFieldName?: string
   /** Only for a composer the reader opens: one shown on load would take the page's focus. */
   autofocus?: boolean
 }>()
@@ -56,6 +58,7 @@ provide(panelPicklistDropdownOpenKey, props.dropdown?.under === 'fields')
 // room below an opener, so Kirby opens every dropdown of it upward.
 provide(panelPicklistDropdownAlignYKey, 'top')
 
+const root = useTemplateRef<HTMLElement>('root')
 const editor = useTemplateRef<HTMLElement>('editor')
 const selectedFieldNames = ref(
   props.dropdown?.under === 'fields' ? [...(props.dropdown.value ?? [])] : [],
@@ -174,6 +177,28 @@ onMounted(() => {
   if (props.autofocus) editor.value?.focus({ preventScroll: true })
 })
 
+// The plugin outlines the fields a prompt writes to, and pulses the outline
+// while a run fills them.
+watchPostEffect((onCleanup) => {
+  const stage = root.value?.closest('.panel-mock-stage')
+  const names = props.fields
+    ? selectedFieldNames.value
+    : props.sinkFieldName
+      ? [props.sinkFieldName]
+      : []
+  const elements = names.flatMap(
+    (name) => stage?.querySelector<HTMLElement>(`.k-field-name-${name}`) ?? [],
+  )
+
+  for (const element of elements) {
+    element.dataset.copilotSink = props.session?.isRunning ? 'generating' : ''
+  }
+
+  onCleanup(() => {
+    for (const element of elements) delete element.dataset.copilotSink
+  })
+})
+
 function submit() {
   if (!props.userPrompt?.trim()) return
 
@@ -192,6 +217,7 @@ function submit() {
 
 <template>
   <div
+    ref="root"
     class="panel-copilot-composer flex w-full max-w-[44rem] flex-col justify-end"
     :style="dropdownRoom"
   >
