@@ -42,6 +42,15 @@ sections:
         description: Select text in a writer or textarea field, press the Copilot button, and say what should change. The result replaces the selection or follows it.
         to: /docs/copilot/usage/toolbar-buttons
         wide: true
+  - title: Not Quite Right?<br> <span class="text-primary">Say What to Change</span>
+    id: follow-ups
+    slot: mock
+    description: The composer stays docked beside the result. Ask for a change, try again for another take, or step back through the results to what the fields held before.
+    links:
+      - label: Revise With Follow-Ups
+        to: /docs/copilot/composer/follow-ups
+        trailingIcon: i-ri-arrow-right-line
+        variant: subtle
   - title: You Choose What<br> <span class="text-primary">the Agent May Do</span>
     id: agents-consent
     slot: mock

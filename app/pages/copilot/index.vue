@@ -10,6 +10,10 @@ const page = await useProductPage()
       </div>
     </template>
 
+    <template #mock-follow-ups>
+      <ProductCopilotScene crop="hero" class="shadow-2xl shadow-black/10 dark:shadow-black/60" />
+    </template>
+
     <template #mock-agents-consent>
       <!-- claude.ai asks for every permission, so the two beyond the defaults
            read as requested. -->
