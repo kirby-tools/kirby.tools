@@ -17,3 +17,8 @@ export const panelMockFramedKey: InjectionKey<boolean> = Symbol('kirby-panel.moc
 export const panelPicklistDropdownOpenKey: InjectionKey<boolean> = Symbol(
   'kirby-panel.picklist-dropdown-open',
 )
+
+/** A host's claim about the side of its opener a picklist dropdown inside it hangs on, which Kirby measures the viewport for. */
+export const panelPicklistDropdownAlignYKey: InjectionKey<'top' | 'bottom'> = Symbol(
+  'kirby-panel.picklist-dropdown-align-y',
+)

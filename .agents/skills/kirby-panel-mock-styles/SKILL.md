@@ -5,7 +5,7 @@ description: Building or styling a stand-in for a Kirby Panel component (`Panel*
 
 # Panel Mock Styling
 
-A stand-in for a Kirby component is `Panel<Name>`, and its hook class `.panel-<name>`. Its props take the names the Kirby component declares – the current ones, where Kirby has since renamed them. A prop that exists only so a Mock can hold a state neither Kirby nor the plugin names is spelled in prose and says why it exists, the way `PanelCopilotPromptDialog` does with `dropdown`.
+A stand-in for a Kirby component is `Panel<Name>`, and its hook class `.panel-<name>`. Its props take the names the Kirby component declares – the current ones, where Kirby has since renamed them. A prop that exists only so a Mock can hold a state neither Kirby nor the plugin names is spelled in prose and says why it exists, the way `PanelCopilotComposer` does with `dropdown`.
 
 A plugin's component comes from the plugin: a binding named after what the Panel registers – `PanelSerpPreviewField` for `k-serp-preview-field` – imports it from `#kirby-plugin/<ProductId>`. The binding passes the page through `providePanelPage` and the props the plugin's PHP sends by default, and spreads the plugin's `translations` export into `runtime/translate.ts`. Its hook class is the plugin's own, `.k-serp-preview-field`; the binding adds none.
 

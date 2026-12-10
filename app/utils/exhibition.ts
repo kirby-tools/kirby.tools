@@ -218,7 +218,7 @@ export const COPILOT_FIELDS: PanelFieldProps[] = [
 export const COPILOT_FIELDS_DROPDOWN = {
   under: 'fields',
   value: ['text', 'description'],
-} as const satisfies PanelCopilotPromptDropdown
+} as const satisfies PanelCopilotComposerDropdown
 
 export const COPILOT_SUGGESTION_PREFIX = 'Luise Frey photographs rooms'
 

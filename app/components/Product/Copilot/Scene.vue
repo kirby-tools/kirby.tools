@@ -40,11 +40,11 @@ watch(page.languageCode, abortGeneration)
 const viewButton = computed<PanelViewButton>(() => ({
   plugin: 'copilot',
   isGenerating: isGenerating.value,
-  click: openPromptDialog,
+  click: openComposer,
   abort: abortGeneration,
 }))
 
-function openPromptDialog() {
+function openComposer() {
   abortGeneration()
   restart()
 }
@@ -74,14 +74,15 @@ async function typePrompt(signal: AbortSignal) {
     @close-notification="closeNotification"
   >
     <template v-if="isDialogOpen" #dialog>
-      <!-- The plugin clears the picked fields on every open, so only the dialog
-           open on load shows them picked. -->
-      <PanelCopilotPromptDialog
+      <!-- The plugin clears the picked fields on every open, so only the
+           composer open on load shows them picked. -->
+      <PanelCopilotComposer
         :autofocus="hasReaderOpenedDialog"
         :fields="COPILOT_FIELDS"
         :user-prompt="userPrompt"
         :preview="preview"
         :dropdown="openCount > 0 ? undefined : COPILOT_FIELDS_DROPDOWN"
+        @cancel="closeDialog"
         @submit="submit"
       />
     </template>

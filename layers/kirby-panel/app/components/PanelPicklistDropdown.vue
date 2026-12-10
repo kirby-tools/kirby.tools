@@ -5,13 +5,19 @@ defineProps<{
   options?: PanelPicklistOption[]
   value?: string[]
   alignX?: 'start' | 'end'
+  alignY?: 'top' | 'bottom'
 }>()
 
 const emit = defineEmits<{ input: [value: string[]] }>()
 </script>
 
 <template>
-  <div class="panel-dropdown k-dropdown k-picklist-dropdown top-full" :data-align-x="alignX">
+  <div
+    class="panel-dropdown k-dropdown k-picklist-dropdown"
+    :class="alignY !== 'top' && 'top-full'"
+    :data-align-x="alignX"
+    :data-align-y="alignY"
+  >
     <k-picklist-input :options="options" :value="value" @input="emit('input', $event)" />
   </div>
 </template>

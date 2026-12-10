@@ -18,7 +18,7 @@ const SELECTION = PARAGRAPHS[0]
 </script>
 
 <template>
-  <PanelMock dialog-align="end">
+  <PanelMock>
     <PanelField label="Text" name="text" type="writer">
       <PanelInput
         :value="PARAGRAPHS.join('\n\n')"
@@ -28,7 +28,7 @@ const SELECTION = PARAGRAPHS[0]
     </PanelField>
 
     <template #dialog>
-      <PanelCopilotPromptDialog user-prompt="Make this shorter." :selection="SELECTION" />
+      <PanelCopilotComposer user-prompt="Make this shorter." :selection="SELECTION" />
     </template>
   </PanelMock>
 </template>

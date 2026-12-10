@@ -1,6 +1,6 @@
 <template>
   <PanelMock>
-    <PanelCopilotPromptDialog
+    <PanelCopilotComposer
       :file-previews="[
         {
           name: 'press-release.pdf',

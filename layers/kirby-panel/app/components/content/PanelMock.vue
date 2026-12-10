@@ -16,7 +16,6 @@ withDefaults(
   defineProps<{
     theme?: 'light' | 'dark' | 'system'
     label?: string
-    dialogAlign?: 'end'
   }>(),
   { theme: 'system' },
 )
@@ -58,7 +57,6 @@ const isFramed = inject(panelMockFramedKey, false)
                answers Escape once the reader is in it. -->
           <div
             class="panel-mock-portal"
-            :data-align="dialogAlign"
             @mousedown.self="emit('cancel')"
             @keydown.esc="emit('cancel')"
           >
@@ -127,10 +125,6 @@ const isFramed = inject(panelMockFramedKey, false)
 
 .panel-mock .panel-mock-portal > * {
   margin: auto;
-}
-
-.panel-mock .panel-mock-portal[data-align='end'] > * {
-  margin-bottom: 0;
 }
 
 /* Kirby's view buttons, `k-table` and the Mock's own view-header rule query a

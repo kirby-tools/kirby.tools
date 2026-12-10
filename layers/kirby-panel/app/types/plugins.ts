@@ -42,10 +42,10 @@ export interface PanelCopilotButtonProps {
 }
 
 /**
- * Under `fields` the dropdown is a picklist of the dialog's `fields`, which
+ * Under `fields` the dropdown is a picklist of the composer's `fields`, which
  * carries a selection rather than actions.
  */
-export type PanelCopilotPromptDropdown =
+export type PanelCopilotComposerDropdown =
   | {
       under: 'placeholders' | 'templates' | 'history' | 'skills'
       options?: PanelDropdownOption[]

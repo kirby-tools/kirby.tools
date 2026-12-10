@@ -5,7 +5,7 @@ const SKILLS_PROMPT = `Write the teaser for "${EXHIBITION_PAGE.title}" @skill://
 
 <template>
   <PanelMock>
-    <PanelCopilotPromptDialog
+    <PanelCopilotComposer
       :user-prompt="SKILLS_PROMPT"
       :dropdown="{
         under: 'skills',

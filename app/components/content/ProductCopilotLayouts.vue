@@ -6,11 +6,12 @@ const FIELDS: PanelFieldProps[] = [{ name: 'layout', label: 'Layout' }]
 const FIELDS_DROPDOWN = {
   under: 'fields',
   value: ['layout'],
-} as const satisfies PanelCopilotPromptDropdown
+} as const satisfies PanelCopilotComposerDropdown
 
-// An empty layout field leaves the view shorter than the prompt dialog with its
-// dropdown open, which a Panel view never is.
-const STAGE_CLASS = '[&_.panel-mock-stage]:min-h-80'
+// A Panel view fills the viewport, so the composer docked at its bottom leaves
+// an empty layout field in sight. The view alone is too short for that, and a
+// narrow one pushes the field down by wrapping its header.
+const STAGE_CLASS = '[&_.panel-mock-stage]:min-h-112 max-sm:[&_.panel-mock-stage]:min-h-136'
 
 const GENERATED_LAYOUTS: PanelLayout[] = [
   { columns: [{ width: '1/1', blocks: EXHIBITION_PAGE.text.slice(0, 2) }] },
@@ -22,8 +23,8 @@ const GENERATED_LAYOUTS: PanelLayout[] = [
   },
 ]
 
-const isDialogOpen = ref(true)
-const hasReaderOpenedDialog = ref(false)
+const isComposerOpen = ref(true)
+const hasReaderOpenedComposer = ref(false)
 const layouts = shallowRef<PanelLayout[]>([])
 const { notification, open: openNotification, close: closeNotification } = usePanelNotification()
 const {
@@ -36,22 +37,22 @@ const viewButtons = computed<PanelViewButton[]>(() => [
   {
     plugin: 'copilot',
     isGenerating: isGenerating.value,
-    click: openDialog,
+    click: openComposer,
     abort: abortGeneration,
   },
   ...kirbyViewButtons(),
 ])
 
-function openDialog() {
+function openComposer() {
   closeNotification()
   abortGeneration()
   layouts.value = []
-  isDialogOpen.value = true
-  hasReaderOpenedDialog.value = true
+  isComposerOpen.value = true
+  hasReaderOpenedComposer.value = true
 }
 
 function submit() {
-  isDialogOpen.value = false
+  isComposerOpen.value = false
   generate()
 }
 
@@ -77,7 +78,7 @@ function streamLayouts(tokenCount: number) {
 </script>
 
 <template>
-  <PanelMock :class="STAGE_CLASS" @cancel="isDialogOpen = false">
+  <PanelMock :class="STAGE_CLASS" @cancel="isComposerOpen = false">
     <PanelViewHeader
       :title="EXHIBITION_PAGE.title"
       :buttons="viewButtons"
@@ -95,15 +96,16 @@ function streamLayouts(tokenCount: number) {
 
     <PanelNotification v-if="notification" v-bind="notification" @click="closeNotification" />
 
-    <template v-if="isDialogOpen" #dialog>
-      <!-- The plugin clears the picked fields on every open, so only the dialog
-           open on load shows them picked. -->
-      <PanelCopilotPromptDialog
+    <template v-if="isComposerOpen" #dialog>
+      <!-- The plugin clears the picked fields on every open, so only the
+           composer open on load shows them picked. -->
+      <PanelCopilotComposer
         :fields="FIELDS"
         :user-prompt="PROMPT"
         :preview="PROMPT.replace('{title}', EXHIBITION_PAGE.title)"
-        :dropdown="hasReaderOpenedDialog ? undefined : FIELDS_DROPDOWN"
-        :autofocus="hasReaderOpenedDialog"
+        :dropdown="hasReaderOpenedComposer ? undefined : FIELDS_DROPDOWN"
+        :autofocus="hasReaderOpenedComposer"
+        @cancel="isComposerOpen = false"
         @submit="submit"
       />
     </template>

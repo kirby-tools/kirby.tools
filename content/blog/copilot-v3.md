@@ -42,7 +42,7 @@ You can also create your own templates, stored in your browser's local storage. 
 All templates are available in English, German, French, and Dutch.
 
 :::panel-mock
-::panel-copilot-prompt-dialog
+::panel-copilot-composer
 ---
 selection: We are six people in a former print shop in Leipzig.
 userPrompt: |-

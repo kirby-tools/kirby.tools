@@ -2,6 +2,7 @@
 defineProps<{
   options?: PanelDropdownOption[]
   alignX?: 'start' | 'end'
+  alignY?: 'top' | 'bottom'
   selected?: number
 }>()
 </script>
@@ -10,7 +11,12 @@ defineProps<{
   <!-- Kirby's `k-dropdown` is a `<dialog>` its script mounts and positions with
        inline `top` and `left`. A Mock runs no script, so the class goes on a
        plain element and the style block below places it. -->
-  <div class="panel-dropdown k-dropdown top-full" :data-align-x="alignX">
+  <div
+    class="panel-dropdown k-dropdown"
+    :class="alignY !== 'top' && 'top-full'"
+    :data-align-x="alignX"
+    :data-align-y="alignY"
+  >
     <slot>
       <template v-for="(item, index) in options" :key="index">
         <hr v-if="item === '-'" />
