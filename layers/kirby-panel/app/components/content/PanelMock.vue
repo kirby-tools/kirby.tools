@@ -16,11 +16,10 @@ import { extensions } from '#panel-mock/extensions'
 
 withDefaults(
   defineProps<{
-    theme?: 'light' | 'dark' | 'system'
     label?: string
     isDialogModal?: boolean
   }>(),
-  { theme: 'system', isDialogModal: true },
+  { isDialogModal: true },
 )
 
 const emit = defineEmits<{ cancel: [] }>()
@@ -55,7 +54,7 @@ function cancelFromKeyboard(event: KeyboardEvent) {
       <slot name="chrome" />
     </figcaption>
 
-    <div class="k-panel" :class="isFramed && 'h-full'" :data-theme="theme" :inert="isInert">
+    <div class="k-panel" :class="isFramed && 'h-full'" data-theme="system" :inert="isInert">
       <div class="panel-mock-stage" :class="isFramed && 'h-full'">
         <!-- Kirby's overlay is a `<dialog>` opened with `showModal()`, so the
              platform inerts the view behind it. Nothing here is in the top
@@ -110,8 +109,7 @@ function cancelFromKeyboard(event: KeyboardEvent) {
 
 /* Kirby only ever declares `color-scheme: dark`, because a Panel sits in a
    document that is otherwise light. Here the page around it may be either. */
-.panel-mock:has(.k-panel[data-theme='light']),
-:root:not(.dark) .panel-mock:has(.k-panel[data-theme='system']) {
+:root:not(.dark) .panel-mock {
   color-scheme: light;
 }
 

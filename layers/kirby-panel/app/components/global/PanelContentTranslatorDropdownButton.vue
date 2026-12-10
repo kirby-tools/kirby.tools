@@ -25,7 +25,7 @@ const resolution = useTranslatorActions(props)
          measuring its opener, so a Mock that shows it open renders the items
          below the button. The button is inert meanwhile, since a click would
          open the plugin's own dropdown as a modal over them. -->
-    <PanelDropdown v-if="open" align-x="start">
+    <PanelDropdown v-if="open">
       <ActionDropdownItems :actions="resolution.groups" @run="run?.($event)" />
     </PanelDropdown>
   </div>

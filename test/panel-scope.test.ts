@@ -39,10 +39,10 @@ describe('scopeStylesheet', () => {
     expect(css).toContain('--spacing-1')
   })
 
-  it("gives the dark rule a `system` twin that follows the site's color mode", () => {
+  it('rewrites `.k-panel[data-theme="dark"]` to `.k-panel[data-theme="system"]` under `.dark`', () => {
     const css = scope('styles/config.css')
 
-    expect(css).toContain(`${SCOPE}:has(.k-panel[data-theme="dark"])`)
+    expect(css).not.toContain('[data-theme="dark"]')
     expect(css).toContain(`.dark ${SCOPE}:has(.k-panel[data-theme="system"])`)
   })
 

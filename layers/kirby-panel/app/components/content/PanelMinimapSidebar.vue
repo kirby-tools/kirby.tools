@@ -3,7 +3,7 @@ import type { MinimapField } from '#kirby-plugin/minimap'
 import { SidebarBody } from '#kirby-plugin/minimap'
 import { translate } from '#panel-mock/translate'
 // The minimap borrows the `--menu-*` tokens from Kirby's own menu, which no
-// other Mock renders and whose stylesheet is therefore not in the bundle.
+// Mock renders.
 import '#kirby-panel/components/View/Menu.vue?vue&type=style&index=0&lang.css'
 
 defineProps<{

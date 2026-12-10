@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { translate } from '#panel-mock/translate'
-import '#kirby-panel/components/Forms/Input/TextareaInput.vue?vue&type=style&index=0&lang.css'
 import '#kirby-panel/components/Forms/Toolbar/TextareaToolbar.vue?vue&type=style&index=0&lang.css'
 import '#kirby-panel/components/Forms/Writer/Toolbar.vue?vue&type=style&index=0&lang.css'
 

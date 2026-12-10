@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import '#kirby-panel/components/Forms/Field/StructureField.vue?vue&type=style&index=0&lang.css'
-
 defineProps<{
   name?: string
   label?: string

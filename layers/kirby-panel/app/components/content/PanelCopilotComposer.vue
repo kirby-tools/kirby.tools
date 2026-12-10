@@ -337,6 +337,13 @@ function submit() {
 </template>
 
 <style>
+/* Kirby's cap on `.k-picklist-input-body`, where the half row leaves the tenth
+   item visibly cut so the list reads as scrollable. The plugin caps its own
+   dropdowns so. */
+.panel-mock .panel-copilot-composer {
+  --panel-dropdown-cap: calc(var(--button-height) * 9.5 + 2px * 9 + var(--dropdown-padding));
+}
+
 /* The stage stands in for the page where the composer is all there is. */
 .panel-mock .panel-mock-stage:has(> .panel-copilot-composer) {
   display: flex;
@@ -403,7 +410,7 @@ function submit() {
 
 /* The plugin scrolls a prompt taller than the window and fades its edges, which
    would clip the dropdowns a Mock hangs into the prompt. */
-.panel-mock .panel-copilot-composer .k-copilot-composer .k-scrollable[data-axis] {
+.panel-mock .k-copilot-composer .k-scrollable[data-axis] {
   overflow: visible;
   mask-image: none;
 }

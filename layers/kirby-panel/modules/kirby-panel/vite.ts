@@ -106,12 +106,14 @@ export function scopeStylesheet(css: string, file: string, layer = CSS_LAYER) {
       })
     }
 
-    rule.selectors = rule.selectors.flatMap((selector) => {
+    rule.selectors = rule.selectors.map((selector) => {
       const scoped = scopeSelector(selector)
 
+      // A Mock's Panel is always `system`, so Kirby's dark rules follow the
+      // site's color mode.
       return scoped.includes(PANEL_DARK)
-        ? [scoped, `.dark ${scoped.replace(PANEL_DARK, PANEL_SYSTEM)}`]
-        : [scoped]
+        ? `.dark ${scoped.replace(PANEL_DARK, PANEL_SYSTEM)}`
+        : scoped
     })
   })
 

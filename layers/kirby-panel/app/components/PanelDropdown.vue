@@ -1,7 +1,6 @@
 <script setup lang="ts">
 defineProps<{
   options?: PanelDropdownOption[]
-  alignX?: 'start' | 'end'
   alignY?: 'top' | 'bottom'
   selected?: number
 }>()
@@ -10,11 +9,10 @@ defineProps<{
 <template>
   <!-- Kirby's `k-dropdown` is a `<dialog>` its script mounts and positions with
        inline `top` and `left`. A Mock runs no script, so the class goes on a
-       plain element and the style block below places it. -->
+       plain element that hangs from its trigger in flow. -->
   <div
     class="panel-dropdown k-dropdown"
     :class="alignY !== 'top' && 'top-full'"
-    :data-align-x="alignX"
     :data-align-y="alignY"
   >
     <slot>
@@ -38,18 +36,3 @@ defineProps<{
     </slot>
   </div>
 </template>
-
-<style>
-/* Kirby's cap on `.k-picklist-input-body`, where the half row leaves the tenth
-   item visibly cut so the list reads as scrollable. */
-.panel-mock {
-  --panel-dropdown-cap: calc(var(--button-height) * 9.5 + 2px * 9 + var(--dropdown-padding));
-}
-
-/* Kirby's script measures `left` and leaves the `end` alignment itself to a
-   `-100%` translation. The Mock has no script, so `left` comes off the trigger
-   the dropdown follows in flow. */
-.panel-dropdown[data-align-x='end'] {
-  left: 100%;
-}
-</style>
