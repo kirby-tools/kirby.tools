@@ -394,6 +394,13 @@ function submit() {
   }
 }
 
+/* The plugin scrolls a prompt taller than the window and fades its edges, which
+   would clip the dropdowns a Mock hangs into the prompt. */
+.panel-mock .panel-copilot-composer .k-copilot-composer .k-scrollable[data-axis] {
+  overflow: visible;
+  mask-image: none;
+}
+
 /* Kirby opens a dropdown in the top layer, which is above the close button. */
 .panel-mock .k-copilot-composer .panel-dropdown {
   z-index: var(--z-dropdown);
