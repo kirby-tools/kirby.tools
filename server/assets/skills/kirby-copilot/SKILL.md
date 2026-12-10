@@ -117,9 +117,8 @@ The hosting has to pass the `/.well-known/` discovery paths and the `Authorizati
 
 - It swaps an option value it cannot use for the default.
 - It drops a `promptTemplates` or `skills` entry it cannot read.
-- It turns an unknown `provider` into Google.
 
-With `debug` on, the exception names the option. The PHP `Client` always fails on an unknown provider: `Unknown provider "<name>"`.
+With `debug` on, the exception names the option. An unknown `provider` fails either way, in the Panel and from PHP: `Unknown provider "<name>"`.
 
 **Blocks come back malformed** – generate fewer blocks per prompt and set `logLevel: 'debug'` to see the prompts that were sent in the browser console. Through a gateway, confirm it translates `json_schema` at all.
 
