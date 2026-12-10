@@ -28,7 +28,7 @@ export function useMockCursor(productId: ProductIdWithThemeColor, hasReaderActed
     if (value) fadeOut()
   })
 
-  /** Moves the cursor onto the button or label that reads `text` on the Stage within `container` and clicks it, resolving with whether it got there before the reader acted or `signal` aborted. */
+  /** Moves the cursor onto the button or label that reads `text`, or the icon button titled so, on the Stage within `container` and clicks it, resolving with whether it got there before the reader acted or `signal` aborted. */
   async function click(
     container: HTMLElement | null | undefined,
     text: string,
@@ -80,7 +80,8 @@ export function useMockCursor(productId: ProductIdWithThemeColor, hasReaderActed
 /** Finds the Stage's button or label that reads `text` and that the reader could click: a dialog inerts the view behind it. */
 function findStageTarget(stage: HTMLElement, text: string) {
   return [...stage.querySelectorAll<HTMLElement>('button, label')].find(
-    (element) => !element.closest('[inert]') && element.textContent?.trim() === text,
+    (element) =>
+      !element.closest('[inert]') && (element.textContent?.trim() || element.title) === text,
   )
 }
 

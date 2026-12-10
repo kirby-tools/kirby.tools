@@ -5,12 +5,13 @@ interface CopilotResult<Answer> {
 }
 
 /**
- * Runs a Mock's composer session: a prompt or **Try again** streams a scripted
- * answer into the host's sink, and one that completes leaves a result the
- * session bar steps through.
+ * Runs a Mock's composer session: a prompt, a follow-up or **Try again**
+ * streams a scripted answer into the host's sink, and one that completes leaves
+ * a result the session bar steps through.
  */
 export function useCopilotComposer<Answer>({
   prompt,
+  followUp,
   answers,
   render,
   open,
@@ -19,7 +20,9 @@ export function useCopilotComposer<Answer>({
 }: {
   /** The prompt in the composer's editor, which the reader can't write in. */
   prompt: MaybeRefOrGetter<string>
-  /** What Copilot answers: the first to a prompt, the one after the result on screen to **Try again**. */
+  /** The follow-up in the editor while the only result is on screen. */
+  followUp?: MaybeRefOrGetter<string>
+  /** What Copilot answers: the first to a prompt, the one after the result on screen to a follow-up or **Try again**. */
   answers: Answer[]
   /**
    * Draws an answer in the sink up to the given token count and reports
@@ -67,10 +70,14 @@ export function useCopilotComposer<Answer>({
   })
 
   // The plugin's editor gives its prompt to the run and gets it back from one
-  // that left no result. A follow-up would need an editor to write it in.
-  const userPrompt = computed(() =>
-    isRunning.value || results.value.length > 0 ? '' : toValue(prompt),
-  )
+  // that left no result.
+  const userPrompt = computed(() => {
+    if (isRunning.value) return ''
+    // The reader can't write in the editor, so a lone result comes with a
+    // follow-up to send.
+    if (index.value >= 0) return results.value.length === 1 ? (toValue(followUp) ?? '') : ''
+    return results.value.length > 0 ? '' : toValue(prompt)
+  })
 
   function run(result: Omit<CopilotResult<Answer>, 'answer'>) {
     if (isRunning.value) return
@@ -85,7 +92,7 @@ export function useCopilotComposer<Answer>({
 
   function submit() {
     hasSession.value = true
-    run({ prompt: toValue(prompt), isRetry: false })
+    run({ prompt: userPrompt.value, isRetry: false })
   }
 
   // The original on screen leaves a retry no task to try again.

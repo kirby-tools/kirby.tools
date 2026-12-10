@@ -6,6 +6,8 @@ const isInert = inject(panelMockInertKey, false)
 // ones.
 const page = useExhibitionPage(isInert ? {} : { text: [], description: '' })
 const typedLength = ref(0)
+const typedFollowUpLength = ref(0)
+const isTyping = ref(false)
 const {
   cursor,
   isPending,
@@ -24,6 +26,11 @@ const {
   { click: 'Text' },
   { click: 'Description' },
   { click: 'Generate' },
+  { run: waitForResult },
+  { run: typeFollowUp },
+  { click: 'Revise' },
+  { run: waitForResult },
+  { click: 'Previous result' },
 ])
 
 // The fields the session writes to, what they held before it, and the page
@@ -45,6 +52,8 @@ const {
   stop,
 } = useCopilotComposer({
   prompt: () => (isPending.value ? COPILOT_PROMPT.slice(0, typedLength.value) : COPILOT_PROMPT),
+  followUp: () =>
+    isPending.value ? COPILOT_FOLLOW_UP.slice(0, typedFollowUpLength.value) : COPILOT_FOLLOW_UP,
   answers: COPILOT_ANSWERS,
   render,
   open: restart,
@@ -72,10 +81,14 @@ const viewButton = computed<PanelViewButton>(() => ({
   abort: stop,
 }))
 
+// A follow-up revises the result on screen, which still builds on the page as
+// the first prompt found it. The editor hands its follow-up to the run.
 function start(value: { selectedFieldNames: string[] }) {
-  startContent = renderedContent = page.content.value
+  const isFollowUp = (session.value?.index ?? -1) >= 0
+  if (!isFollowUp) startContent = renderedContent = page.content.value
   fieldNames = value.selectedFieldNames as (keyof ExhibitionPageContent)[]
   submit()
+  if (isFollowUp) typedFollowUpLength.value = 0
 }
 
 // One structured answer streams its fields in the order of the page's blueprint.
@@ -101,12 +114,38 @@ function render(answer: ExhibitionPageContent | undefined, tokenCount: number) {
   return hasTokensLeft()
 }
 
+function typePrompt(signal: AbortSignal) {
+  return type(COPILOT_PROMPT, typedLength, signal)
+}
+
+function typeFollowUp(signal: AbortSignal) {
+  return type(COPILOT_FOLLOW_UP, typedFollowUpLength, signal)
+}
+
 // Types from where a paused run stopped.
-async function typePrompt(signal: AbortSignal) {
-  while (typedLength.value < COPILOT_PROMPT.length) {
-    await sleep(keystrokeDuration(typedLength.value), signal)
-    typedLength.value++
+async function type(text: string, length: Ref<number>, signal: AbortSignal) {
+  isTyping.value = true
+  try {
+    while (length.value < text.length) {
+      await sleep(keystrokeDuration(length.value), signal)
+      length.value++
+    }
+  } finally {
+    isTyping.value = false
   }
+}
+
+function waitForResult(signal: AbortSignal) {
+  if (!isRunning.value || signal.aborted) return Promise.resolve()
+  return new Promise<void>((resolve) => {
+    const stopWatching = whenever(() => !isRunning.value, finish)
+    signal.addEventListener('abort', finish, { once: true })
+    function finish() {
+      stopWatching()
+      signal.removeEventListener('abort', finish)
+      resolve()
+    }
+  })
 }
 </script>
 
@@ -128,7 +167,7 @@ async function typePrompt(signal: AbortSignal) {
            composer open on load shows them picked. -->
       <PanelCopilotComposer
         :autofocus="hasReaderOpenedDialog"
-        :has-caret="isPending && typedLength < COPILOT_PROMPT.length"
+        :has-caret="isPending && isTyping"
         :fields="COPILOT_FIELDS"
         :user-prompt="userPrompt"
         :preview="preview"

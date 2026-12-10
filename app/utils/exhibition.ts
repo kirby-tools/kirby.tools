@@ -220,18 +220,15 @@ export const COPILOT_FIELDS_DROPDOWN = {
   value: ['text', 'description'],
 } as const satisfies PanelCopilotComposerDropdown
 
+export const COPILOT_FOLLOW_UP = 'Shorter, and open with the quote.'
+
 export const COPILOT_ANSWERS: ExhibitionPageContent[] = [
   EXHIBITION_PAGE,
+  // The answer to the follow-up.
   {
     ...EXHIBITION_PAGE,
-    description:
-      'Empty gyms, ferry terminals and back offices: Luise Frey photographs the quiet that follows the last person out.',
+    description: 'Rooms just after the people have gone, in twenty-eight photographs.',
     text: [
-      { type: 'heading', level: 'h2', text: 'The Quiet After the Last Person Leaves' },
-      {
-        type: 'text',
-        text: 'Luise Frey arrives when everyone else has gone. Her photographs show a school gym on the first morning of the holidays, a ferry terminal at four in the morning, and the back office of a shop that closed last spring.',
-      },
       {
         type: 'quote',
         text: 'I wait until the dust has settled inside the frame.',
@@ -239,7 +236,7 @@ export const COPILOT_ANSWERS: ExhibitionPageContent[] = [
       },
       {
         type: 'text',
-        text: 'Over six winters in northern Germany and on the Faroe Islands, she made the twenty-eight prints shown here with a large-format camera and nothing but available light.',
+        text: 'A school gym on the first morning of the holidays, a ferry terminal at four in the morning: Luise Frey photographs rooms after everyone has left them.',
       },
       {
         type: 'text',
