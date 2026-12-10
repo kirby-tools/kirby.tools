@@ -51,7 +51,7 @@ const TOOLS = [
 ] as const
 
 // The bare trigger comes last, so a complete reference wins the alternation.
-const TOKEN = /(\{[\w.]+\})|(@page:\/\/\S+)|(@skill:\/\/[\w-]+)|(@skill:\/\/)/g
+const TOKEN = /(\{\w+\})|(@page:\/\/[\w\-/]+)|(@skill:\/\/[\w-]+)|(@skill:\/\/)/g
 
 provide(panelPicklistDropdownOpenKey, props.dropdown?.under === 'fields')
 // The plugin docks the composer at the bottom of the Panel, which leaves no
@@ -106,6 +106,11 @@ const placeholder = computed(() => {
 
 // The plugin previews a prompt only once it holds a placeholder to resolve.
 const hasPlaceholders = computed(() => tokens.value.some((token) => token.type === 'placeholder'))
+
+const placeholderFields = computed(() => [
+  { name: 'title', label: translate('title') },
+  ...(props.fields ?? []),
+])
 
 // The plugin shows the history button once a prompt is stored.
 const recentPrompts = computed(() =>
@@ -264,13 +269,20 @@ function submit() {
         :fields="fields"
         :selection="session ? undefined : selection"
         :insert-options="INSERT_OPTIONS"
+        :placeholder-fields="placeholderFields"
         :recent-prompts="recentPrompts"
         :inert="dropdownProps !== undefined"
         @submit="submit"
       >
         <!-- Stands in for the plugin's prompt editor, which needs ProseMirror and a live view. -->
         <div class="k-copilot-prompt-editor">
-          <div ref="editor" tabindex="-1" class="ProseMirror">
+          <div
+            ref="editor"
+            tabindex="-1"
+            class="ProseMirror"
+            @keydown.meta.enter="submit"
+            @keydown.ctrl.enter="submit"
+          >
             <span v-if="!userPrompt" class="text-[color:var(--color-text-dimmed)]">{{
               placeholder
             }}</span>
