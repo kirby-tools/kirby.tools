@@ -13,7 +13,8 @@ const ANSWERS = [
 const description = ref(ANSWERS[1]!)
 let originalDescription = ''
 const isComposerOpen = ref(true)
-const hasReaderOpenedComposer = ref(false)
+// The composer's key, so each open by the reader remounts and focuses it.
+const openCount = ref(0)
 const { notification, open: openNotification, close: closeNotification } = usePanelNotification()
 
 const { session, userPrompt, openComposer, closeComposer, cancel, submit, retry, step, stop } =
@@ -30,7 +31,7 @@ const { session, userPrompt, openComposer, closeComposer, cancel, submit, retry,
       closeNotification()
       originalDescription = description.value
       isComposerOpen.value = true
-      hasReaderOpenedComposer.value = true
+      openCount.value++
     },
     close() {
       isComposerOpen.value = false
@@ -68,8 +69,9 @@ function render(answer: string | undefined, tokenCount: number) {
 
     <template v-if="isComposerOpen" #dialog>
       <PanelCopilotComposer
+        :key="openCount"
         sink-field-name="description"
-        :autofocus="hasReaderOpenedComposer"
+        :autofocus="openCount > 0"
         :user-prompt="userPrompt"
         :preview="PREVIEW"
         :session="session"

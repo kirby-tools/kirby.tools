@@ -37,7 +37,8 @@ const ANSWERS: PanelLayout[][] = [
 ]
 
 const isComposerOpen = ref(true)
-const hasReaderOpenedComposer = ref(false)
+// The composer's key, so each open by the reader remounts and focuses it.
+const openCount = ref(0)
 const savedLayouts = shallowRef<PanelLayout[]>([])
 const layouts = shallowRef(savedLayouts.value)
 const { notification, open: openNotification, close: closeNotification } = usePanelNotification()
@@ -61,7 +62,7 @@ const {
     closeNotification()
     layouts.value = savedLayouts.value = []
     isComposerOpen.value = true
-    hasReaderOpenedComposer.value = true
+    openCount.value++
   },
   close() {
     isComposerOpen.value = false
@@ -140,11 +141,12 @@ function discard() {
       <!-- The plugin clears the picked fields on every open, so only the
            composer open on load shows them picked. -->
       <PanelCopilotComposer
+        :key="openCount"
         :fields="FIELDS"
         :user-prompt="userPrompt"
         :preview="PROMPT.replace('{title}', EXHIBITION_PAGE.title)"
-        :dropdown="hasReaderOpenedComposer ? undefined : FIELDS_DROPDOWN"
-        :autofocus="hasReaderOpenedComposer"
+        :dropdown="openCount > 0 ? undefined : FIELDS_DROPDOWN"
+        :autofocus="openCount > 0"
         :session="session"
         @cancel="closeComposer"
         @step="step"
