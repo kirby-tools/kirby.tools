@@ -31,6 +31,8 @@ const props = defineProps<{
   sinkFieldName?: string
   /** Only for a composer the reader opens: one shown on load would take the page's focus. */
   autofocus?: boolean
+  /** A drawn caret with the plugin's focus outline, for a Mock that types the prompt without taking the focus. */
+  hasCaret?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -235,6 +237,7 @@ function submit() {
       class="k-copilot-composer relative inset-auto w-full"
       :data-modal="!session"
       :data-revising="isRevising"
+      :data-caret="hasCaret"
       :data-open-tool="toolsThroughOpener.length ? dropdown?.under : undefined"
     >
       <SessionBar
@@ -285,9 +288,6 @@ function submit() {
             @keydown.meta.enter="submit"
             @keydown.ctrl.enter="submit"
           >
-            <span v-if="!userPrompt" class="text-[color:var(--color-text-dimmed)]">{{
-              placeholder
-            }}</span>
             <template v-for="(token, index) in tokens" :key="index">
               <span v-if="token.type === 'skill-trigger'" class="relative"
                 >{{ token.text
@@ -300,6 +300,11 @@ function submit() {
                 token.text
               }}</span>
             </template>
+            <span v-if="hasCaret" class="-me-px border-e" /><span
+              v-if="!userPrompt"
+              class="text-[color:var(--color-text-dimmed)]"
+              >{{ placeholder }}</span
+            >
           </div>
         </div>
 
@@ -345,6 +350,12 @@ function submit() {
 /* The plugin fixes the composer to the bottom of the Panel. */
 .panel-mock .panel-mock-portal > .panel-copilot-composer {
   margin-bottom: 0;
+}
+
+/* The plugin outlines the composer while its editor holds the focus. A Mock types
+   the prompt without taking it, so its caret stands in for the focus. */
+.panel-mock .k-copilot-composer[data-caret='true'] {
+  --copilot-composer-outline: var(--input-outline-focus);
 }
 
 /* The plugin dims the page only under a first prompt, and lighter than Kirby

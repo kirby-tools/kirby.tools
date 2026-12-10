@@ -128,6 +128,7 @@ async function typePrompt(signal: AbortSignal) {
            composer open on load shows them picked. -->
       <PanelCopilotComposer
         :autofocus="hasReaderOpenedDialog"
+        :has-caret="isPending && typedLength < COPILOT_PROMPT.length"
         :fields="COPILOT_FIELDS"
         :user-prompt="userPrompt"
         :preview="preview"
