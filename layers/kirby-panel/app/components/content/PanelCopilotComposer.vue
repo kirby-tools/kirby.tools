@@ -250,7 +250,7 @@ function submit() {
         @done="emit('cancel')"
       />
       <k-button
-        v-else
+        v-else-if="session"
         class="k-copilot-composer-close"
         icon="cancel-small"
         size="xs"
