@@ -211,8 +211,8 @@ importers:
         specifier: ^1.2.100
         version: 1.2.102
       '@kirby-tools/licensing':
-        specifier: ^1.1.0
-        version: 1.1.0(kirbyuse@2.0.0(prosemirror-commands@1.7.2)(prosemirror-inputrules@1.7.0)(prosemirror-model@1.25.13)(prosemirror-schema-list@1.6.1)(prosemirror-state@1.4.4)(prosemirror-view@1.44.0)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))
+        specifier: ^2.0.0
+        version: 2.0.0(kirbyuse@2.0.0(prosemirror-commands@1.7.2)(prosemirror-inputrules@1.7.0)(prosemirror-model@1.25.13)(prosemirror-schema-list@1.6.1)(prosemirror-state@1.4.4)(prosemirror-view@1.44.0)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))
       '@nuxt/content':
         specifier: ^3.17.0
         version: 3.17.0(@nuxt/schema@4.7.1)(@oxc-project/types@0.160.0)(confbox@0.3.2)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.1)(magic-string@1.4.5)(magicast@0.5.5)(mlly@1.8.2)(oxc-parser@0.155.0)(rolldown@1.3.4)(rollup@4.69.1)(supports-color@10.2.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
@@ -1336,10 +1336,10 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@kirby-tools/licensing@1.1.0':
-    resolution: {integrity: sha512-lFEJVQ/h5qK4WOPPr4cU8y4AKwAkHJnhN07Vzq+jbmQfIj4ikeR41ZKPL2/+OyJIaF+ug1elHUkmC10x/++r+A==}
+  '@kirby-tools/licensing@2.0.0':
+    resolution: {integrity: sha512-hD6DT+v6qqF+dPZEvPYobDTYi7KfVE8uZXnJ+h7kSUtEk+M+T3TgS1VPFBQGCBOVA9t5gMHklZPtWb2MPO2BHw==}
     peerDependencies:
-      kirbyuse: ^2.0.0-beta.5
+      kirbyuse: ^2.0.0
       vue: ^3
 
   '@mapbox/node-pre-gyp@2.0.3':
@@ -8039,7 +8039,7 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@kirby-tools/licensing@1.1.0(kirbyuse@2.0.0(prosemirror-commands@1.7.2)(prosemirror-inputrules@1.7.0)(prosemirror-model@1.25.13)(prosemirror-schema-list@1.6.1)(prosemirror-state@1.4.4)(prosemirror-view@1.44.0)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))':
+  '@kirby-tools/licensing@2.0.0(kirbyuse@2.0.0(prosemirror-commands@1.7.2)(prosemirror-inputrules@1.7.0)(prosemirror-model@1.25.13)(prosemirror-schema-list@1.6.1)(prosemirror-state@1.4.4)(prosemirror-view@1.44.0)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))':
     dependencies:
       kirbyuse: 2.0.0(prosemirror-commands@1.7.2)(prosemirror-inputrules@1.7.0)(prosemirror-model@1.25.13)(prosemirror-schema-list@1.6.1)(prosemirror-state@1.4.4)(prosemirror-view@1.44.0)(vue@3.5.46(typescript@6.0.3))
       vue: 3.5.46(typescript@6.0.3)

@@ -28,7 +28,7 @@
     "@iconify-json/ri": "^1.2.10",
     "@iconify-json/simple-icons": "^1.2.104",
     "@iconify-json/vscode-icons": "^1.2.100",
-    "@kirby-tools/licensing": "^1.1.0",
+    "@kirby-tools/licensing": "^2.0.0",
     "@nuxt/content": "^3.17.0",
     "@nuxt/image": "^2.2.1",
     "@nuxt/kit": "^4.7.1",

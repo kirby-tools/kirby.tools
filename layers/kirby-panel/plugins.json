@@ -1,11 +1,11 @@
 {
   "content-translator": {
     "repository": "https://github.com/kirby-tools/kirby-content-translator.git",
-    "ref": "d5dc8103acde707abea3fb4776812a1a6ac78ccf"
+    "ref": "e23d2040ffa6d4e539c041859f7614df6226875e"
   },
   "copilot": {
     "repository": "https://github.com/kirby-tools/kirby-copilot.git",
-    "ref": "6bfbf6055cff997893fd74c3ce5f5af4fd018a43"
+    "ref": "8d8dbddcf1b5fb7d38e52b779e354388a7024988"
   },
   "deploy-trigger": {
     "repository": "https://github.com/johannschopplich/kirby-deploy-trigger.git",
@@ -13,7 +13,7 @@
   },
   "live-preview": {
     "repository": "https://github.com/kirby-tools/kirby-live-preview.git",
-    "ref": "132781ad4880a54c3a9db2d30768d64bcaf78d99"
+    "ref": "0c895c2f530b4238af1095f6fdf93a3622a5200a"
   },
   "minimap": {
     "repository": "https://github.com/johannschopplich/kirby-minimap.git",
@@ -21,7 +21,7 @@
   },
   "seo-audit": {
     "repository": "https://github.com/kirby-tools/kirby-seo-audit.git",
-    "ref": "72e0bb12f4fbe0a08f4820d2849568360aece42e"
+    "ref": "66f0607e1301e655ed54d002139b825b615e38ab"
   },
   "serp-preview": {
     "repository": "https://github.com/johannschopplich/kirby-serp-preview.git",
