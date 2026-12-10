@@ -13,6 +13,7 @@ export function useCopilotComposer<Answer>({
   prompt,
   followUp,
   answers,
+  initialResults = [],
   render,
   open,
   close,
@@ -24,6 +25,8 @@ export function useCopilotComposer<Answer>({
   followUp?: MaybeRefOrGetter<string>
   /** What Copilot answers: the first to a prompt, the one after the result on screen to a follow-up or **Try again**. */
   answers: Answer[]
+  /** The results the session opens with, the last one on screen and already in the sink. */
+  initialResults?: Omit<CopilotResult<Answer>, 'isRetry'>[]
   /**
    * Draws an answer in the sink up to the given token count and reports
    * whether it is complete. Without an answer, it puts back what the sink held
@@ -34,10 +37,12 @@ export function useCopilotComposer<Answer>({
   close: () => void
   notify: (notification: PanelNotificationProps) => void
 }) {
-  const hasSession = ref(false)
-  const results = shallowRef<CopilotResult<Answer>[]>([])
+  const hasSession = ref(initialResults.length > 0)
+  const results = shallowRef<CopilotResult<Answer>[]>(
+    initialResults.map((result) => ({ ...result, isRetry: false })),
+  )
   /** Result on screen, `-1` for what the sink held before the session. */
-  const index = ref(-1)
+  const index = ref(results.value.length - 1)
   const pendingResult = shallowRef<CopilotResult<Answer>>()
   const isRunning = computed(() => pendingResult.value !== undefined)
 
@@ -124,7 +129,12 @@ export function useCopilotComposer<Answer>({
     hasSession.value = false
   }
 
+  // The plugin refuses to end a session while it runs.
   function openComposer() {
+    if (isRunning.value) {
+      notify({ text: 'Generation already in progress', icon: 'info', theme: 'info' })
+      return
+    }
     endSession()
     open()
   }
