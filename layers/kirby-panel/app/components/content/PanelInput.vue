@@ -136,36 +136,4 @@ function input(event: Event) {
   background: Highlight;
   color: HighlightText;
 }
-
-.panel-mock .k-copilot-suggestion-indicator {
-  display: inline-block;
-  width: 0.75em;
-  height: 0.75em;
-  margin-left: 0.5em;
-  margin-right: 0.25em;
-  border-radius: 50%;
-  background-color: light-dark(var(--color-gray-400), var(--color-gray-700));
-  vertical-align: -0.025em;
-  animation: copilot-pulse 1.5s ease-in-out infinite;
-  pointer-events: none;
-  user-select: none;
-}
-
-@keyframes copilot-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-    background-color: light-dark(var(--color-gray-400), var(--color-gray-700));
-  }
-  50% {
-    transform: scale(1.2);
-    background-color: light-dark(var(--color-gray-600), var(--color-gray-500));
-  }
-}
-
-.panel-mock .k-copilot-suggestion-text {
-  color: light-dark(var(--color-gray-600), var(--color-gray-500));
-  pointer-events: none;
-  user-select: none;
-}
 </style>

@@ -23,7 +23,7 @@ defineProps<{
         <k-dropdown-item
           v-else
           v-bind="item"
-          :class="index === selected && 'panel-dropdown-item-selected'"
+          :class="index === selected && '[--button-color-back:var(--dropdown-color-hr)]'"
         >
           <span class="inline-flex w-full items-center gap-[var(--spacing-3)]">
             <span class="truncate leading-[1.5]">{{ item.text }}</span>
@@ -51,9 +51,5 @@ defineProps<{
    the dropdown follows in flow. */
 .panel-dropdown[data-align-x='end'] {
   left: 100%;
-}
-
-.panel-dropdown-item-selected {
-  --button-color-back: var(--dropdown-color-hr);
 }
 </style>

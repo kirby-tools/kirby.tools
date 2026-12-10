@@ -37,7 +37,7 @@ A rule earns a block when it
 
 - reaches an element the Mock does not render – `.panel-mock .k-field-type-preview [data-theme="passive"]:empty`
 - needs a selector no element can carry – `:has()`, an attribute selector, `@container`, a media query
-- sets a custom property – `--dialog-padding`, `--button-color-back`
+- sets a custom property – `--dialog-padding`, `--copilot-composer-outline` – unless it mirrors a plugin's utility, which stays a utility
 
 Scope it under `.panel-mock`: Kirby's own selectors are rewritten to that prefix, and the rule should reach nothing outside a Mock. Keep the component's hook class (`.panel-dialog`) on the element so sibling components can target it.
 
