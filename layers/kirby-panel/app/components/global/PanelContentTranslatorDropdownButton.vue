@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { PanelContentTranslatorDropdownButtonProps } from '../../types/plugins'
-import { ActionDropdownItems, ViewButtonBody } from '#kirby-plugin/content-translator'
+import { ViewButtonBody } from '#kirby-plugin/content-translator'
 import { translate } from '#panel-mock/translate'
 
 const props = withDefaults(defineProps<PanelContentTranslatorDropdownButtonProps>(), {
@@ -8,26 +8,21 @@ const props = withDefaults(defineProps<PanelContentTranslatorDropdownButtonProps
   batch: true,
 })
 
+provide(panelDropdownOpenKey, props.open)
+
 const resolution = useTranslatorActions(props)
 </script>
 
 <template>
+  <!-- The dropdown hangs from this box while the Mock holds it open. -->
   <div class="panel-content-translator-dropdown-button relative">
     <ViewButtonBody
       :actions="resolution.groups"
       :label="label || translate('johannschopplich.content-translator.viewButton.label')"
       :theme="theme"
       :is-translating="isTranslating"
-      :inert="open"
       @run="run?.($event)"
     />
-    <!-- Kirby's dropdown keeps its open state internal and places itself by
-         measuring its opener, so a Mock that shows it open renders the items
-         below the button. The button is inert meanwhile, since a click would
-         open the plugin's own dropdown as a modal over them. -->
-    <PanelDropdown v-if="open">
-      <ActionDropdownItems :actions="resolution.groups" @run="run?.($event)" />
-    </PanelDropdown>
   </div>
 </template>
 
@@ -35,7 +30,7 @@ const resolution = useTranslatorActions(props)
 /* A Mock that stages the header alone has no view for the dropdown to cover, so
    the stage stands in for it. Enough for the dropdowns the docs show open; a
    taller one would clip visibly. */
-.panel-mock .panel-mock-stage:has(.panel-content-translator-dropdown-button > .panel-dropdown) {
+.panel-mock .panel-mock-stage:has(.panel-content-translator-dropdown-button .panel-dropdown) {
   padding-bottom: var(--spacing-12);
 }
 </style>

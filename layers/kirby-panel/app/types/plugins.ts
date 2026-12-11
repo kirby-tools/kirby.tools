@@ -25,7 +25,7 @@ export interface PanelContentTranslatorDropdownButtonProps extends PanelContentT
   label?: string
   theme?: string
   isTranslating?: boolean
-  /** The dropdown held open, for a Mock the reader doesn't click. */
+  /** The dropdown open on load, until the reader clicks. */
   open?: boolean
   run?: (action: TranslatorAction) => void
 }
