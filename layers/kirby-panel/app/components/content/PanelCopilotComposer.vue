@@ -5,6 +5,7 @@ import {
   createComposerLabels,
   createInsertOptions,
   createSessionBarLabels,
+  findPromptTokens,
   SessionBar,
 } from '#kirby-plugin/copilot'
 import { translate } from '#panel-mock/translate'
@@ -52,8 +53,10 @@ const TOOLS = [
   { under: 'history', icon: 'clock' },
 ] as const
 
-// The bare trigger comes last, so a complete reference wins the alternation.
-const TOKEN = /(\{\w+\})|(@page:\/\/[\w\-/]+)|(@skill:\/\/[\w-]+)|(@skill:\/\/)/g
+const KNOWN_SKILLS = { has: () => true }
+// A skill reference without its id yet, at the caret, where the plugin opens
+// its suggestions.
+const SKILL_TRIGGER = '@skill://'
 
 provide(panelPicklistDropdownOpenKey, props.dropdown?.under === 'fields')
 // The plugin docks the composer at the bottom of the Panel, which leaves no
@@ -73,29 +76,28 @@ const isRevising = computed(
   () => props.session !== undefined && (props.session.index >= 0 || !!props.session.isRunning),
 )
 
+// The Mock types no further than the prompt's end, so that is where a trigger sits.
 const tokens = computed(() => {
-  const parts: { text: string; type?: string }[] = []
+  const prompt = props.userPrompt ?? ''
+  const parts: { text: string; className?: string; isTrigger?: boolean }[] = []
   let index = 0
 
-  for (const match of (props.userPrompt ?? '').matchAll(TOKEN)) {
-    if (match.index > index) {
-      parts.push({ text: props.userPrompt!.slice(index, match.index) })
-    }
-    parts.push({
-      text: match[0],
-      type: match[1]
-        ? 'placeholder'
-        : match[2]
-          ? 'page-ref'
-          : match[3]
-            ? 'skill-ref'
-            : 'skill-trigger',
-    })
-    index = match.index + match[0].length
+  for (const { from, to, className } of findPromptTokens(prompt, KNOWN_SKILLS)) {
+    parts.push({ text: prompt.slice(index, from) }, { text: prompt.slice(from, to), className })
+    index = to
   }
 
-  parts.push({ text: (props.userPrompt ?? '').slice(index) })
-  return parts
+  const rest = prompt.slice(index)
+  if (rest.endsWith(SKILL_TRIGGER)) {
+    parts.push(
+      { text: rest.slice(0, -SKILL_TRIGGER.length) },
+      { text: SKILL_TRIGGER, isTrigger: true },
+    )
+  } else {
+    parts.push({ text: rest })
+  }
+
+  return parts.filter((part) => part.text)
 })
 
 const placeholder = computed(() => {
@@ -107,7 +109,9 @@ const placeholder = computed(() => {
 })
 
 // The plugin previews a prompt only once it holds a placeholder to resolve.
-const hasPlaceholders = computed(() => tokens.value.some((token) => token.type === 'placeholder'))
+const hasPlaceholders = computed(() =>
+  tokens.value.some((token) => token.className === 'k-copilot-token-placeholder'),
+)
 
 const placeholderFields = computed(() => [
   { name: 'title', label: translate('title') },
@@ -288,16 +292,14 @@ function submit() {
             @keydown.ctrl.enter="submit"
           >
             <template v-for="(token, index) in tokens" :key="index">
-              <span v-if="token.type === 'skill-trigger'" class="relative"
+              <span v-if="token.isTrigger" class="relative"
                 >{{ token.text
                 }}<PanelDropdown
                   v-if="dropdown?.under === 'skills'"
                   v-bind="dropdownProps"
                   align-y="top"
                   class="-mt-(--spacing-1) max-h-[16rem] max-w-[24rem] min-w-[14rem] overflow-y-auto" /></span
-              ><span v-else :class="token.type && `k-copilot-token-${token.type}`">{{
-                token.text
-              }}</span>
+              ><span v-else :class="token.className">{{ token.text }}</span>
             </template>
             <span v-if="hasCaret" class="-me-px border-e" /><span
               v-if="!userPrompt"
