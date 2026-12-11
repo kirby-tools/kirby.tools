@@ -13,7 +13,7 @@
   },
   "live-preview": {
     "repository": "https://github.com/kirby-tools/kirby-live-preview.git",
-    "ref": "0c895c2f530b4238af1095f6fdf93a3622a5200a"
+    "ref": "b7702b0528a43223d5577527fd6af1f30c46d03e"
   },
   "minimap": {
     "repository": "https://github.com/johannschopplich/kirby-minimap.git",
