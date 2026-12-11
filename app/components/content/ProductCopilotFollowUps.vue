@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { extensions } from '#panel-mock/extensions'
+
 const PROMPT = 'Write a one-sentence description for "{title}".'
 const PREVIEW = PROMPT.replace('{title}', EXHIBITION_PAGE.title)
 
@@ -40,10 +42,10 @@ const { session, userPrompt, openComposer, closeComposer, cancel, submit, retry,
   })
 
 const TOOLBAR_BUTTONS = [
-  { icon: 'bold', title: 'Bold' },
-  { icon: 'italic', title: 'Italic' },
+  'bold',
+  'italic',
   '|',
-  { icon: 'sparkling', title: 'Copilot', click: openComposer },
+  { ...extensions.textareaButtons.copilot, click: openComposer },
 ]
 
 // The plugin ends the session once the editor edits the field.

@@ -5,7 +5,6 @@ import type {
 import type { MinimapField } from '#kirby-plugin/minimap'
 import type { Rating, Report } from '#kirby-plugin/seo-audit'
 import { slug } from '#kirby-panel/helpers/string'
-import { translate } from '#panel-mock/translate'
 
 // #region Exhibition
 export interface ExhibitionPageContent {
@@ -156,12 +155,7 @@ export const EXHIBITION_SITE = {
 export const EXHIBITION_URL = new URL(EXHIBITION_SITE.url)
 
 // A shorter toolbar than Kirby's default, which overflows the sidebar column.
-export const EXHIBITION_DESCRIPTION_BUTTONS = [
-  { icon: 'title', label: translate('toolbar.button.headings') },
-  { icon: 'bold', label: translate('toolbar.button.bold') },
-  { icon: 'italic', label: translate('toolbar.button.italic') },
-  { icon: 'url', label: translate('toolbar.button.link') },
-]
+export const EXHIBITION_DESCRIPTION_BUTTONS = ['headlines', 'bold', 'italic', 'link']
 
 export function kirbyViewButtons(
   languageCode?: ExhibitionLanguageCode,

@@ -1,3 +1,4 @@
+import type { TextareaButton, TextareaToolbarContext } from 'kirby-types'
 import type { ComponentPublicInstance, SetupContext } from 'vue'
 import { h } from 'vue'
 import Empty from '#kirby-panel/components/Collection/Empty.vue'
@@ -30,6 +31,7 @@ import ToggleInput from '#kirby-panel/components/Forms/Input/ToggleInput.vue'
 import TogglesInput from '#kirby-panel/components/Forms/Input/TogglesInput.vue'
 import TextFieldPreview from '#kirby-panel/components/Forms/Previews/TextFieldPreview.vue'
 import ToggleFieldPreview from '#kirby-panel/components/Forms/Previews/ToggleFieldPreview.vue'
+import TextareaToolbar from '#kirby-panel/components/Forms/Toolbar/TextareaToolbar.vue'
 import Toolbar from '#kirby-panel/components/Forms/Toolbar/Toolbar.vue'
 import Bar from '#kirby-panel/components/Layout/Bar.vue'
 import Box from '#kirby-panel/components/Layout/Box.vue'
@@ -64,6 +66,10 @@ import Dropdown from './Dropdown.vue'
 import PicklistDropdown from './PicklistDropdown.vue'
 import { translate } from './translate'
 import { withPlaceholder } from './withPlaceholder'
+
+type TextareaToolbarInstance = Omit<TextareaToolbarContext, 'buttons'> & {
+  buttons: boolean | (string | TextareaButton)[]
+}
 
 /**
  * The Panel components a Mock may use, under Kirby's own names. Registering all
@@ -152,10 +158,13 @@ export const components = {
   'k-text-field': TextField,
   'k-text-field-preview': TextFieldPreview,
   // Kirby's `mounted` and `value` watcher run `$library.autosize`, which no
-  // Mock carries: they size from script where `field-sizing` is missing, and
-  // autofocus and preselect go.
+  // Mock carries: they size from script where `field-sizing` is missing, on
+  // every input as autosize does, and autofocus and preselect go. Kirby hands
+  // the input its field's endpoints, which a Mock's file button opens nothing
+  // with.
   'k-textarea-input': {
     ...TextareaInput,
+    props: { endpoints: { type: Object, default: () => ({}) } },
     mounted(this: ComponentPublicInstance) {
       sizeTextareaToContent(this.$refs.input as HTMLTextAreaElement)
     },
@@ -165,10 +174,35 @@ export const components = {
         sizeTextareaToContent(this.$refs.input as HTMLTextAreaElement)
       },
     },
+    methods: {
+      ...TextareaInput.methods,
+      onInput(this: ComponentPublicInstance, event: Event) {
+        sizeTextareaToContent(event.target as HTMLTextAreaElement)
+        TextareaInput.methods.onInput.call(this, event)
+      },
+    },
   },
-  // Kirby resolves the toolbar even where `buttons: false` hides it, and no
-  // Mock shows one.
-  'k-textarea-toolbar': { render: () => null },
+  // Kirby reads the plugins' buttons off `window.panel`, which the site never
+  // sets. An object in `buttons` is taken as the button itself, for a Mock that
+  // stages its click.
+  'k-textarea-toolbar': {
+    ...TextareaToolbar,
+    computed: {
+      ...TextareaToolbar.computed,
+      layout(this: TextareaToolbarInstance) {
+        if (this.buttons === false) return []
+
+        const available = { ...this.commands, ...this.$panel.plugins.textareaButtons }
+        const buttons = Array.isArray(this.buttons) ? this.buttons : this.default
+
+        return buttons.flatMap((button) => {
+          if (typeof button === 'object' || button === '|') return [button]
+          const command = available[button]
+          return command ? [{ ...command, click: () => command.click?.call(this) }] : []
+        })
+      },
+    },
+  },
   'k-text-input': TextInput,
   'k-toggle-field-preview': ToggleFieldPreview,
   'k-toggle-input': ToggleInput,

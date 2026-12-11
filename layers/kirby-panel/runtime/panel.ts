@@ -19,6 +19,9 @@ const PANEL = {
   notification: { error() {} },
   t: translate,
   view: { title: '' },
+  // What Kirby's textarea reads on its Link and Email buttons and on a drag.
+  config: { kirbytext: true },
+  drag: { type: null, data: null },
   content: { version: () => ({}) },
 }
 

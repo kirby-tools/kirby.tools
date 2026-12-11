@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { translate } from '#panel-mock/translate'
-import '#kirby-panel/components/Forms/Toolbar/TextareaToolbar.vue?vue&type=style&index=0&lang.css'
 import '#kirby-panel/components/Forms/Writer/Toolbar.vue?vue&type=style&index=0&lang.css'
 
 const props = defineProps<{
@@ -18,25 +16,14 @@ const props = defineProps<{
    */
   hasCaret?: boolean
   placeholder?: string
+  /**
+   * A textarea's `buttons` as its blueprint names them, an object for a button
+   * whose click the Mock stages. The writer's toolbar is drawn from objects.
+   */
   buttons?: boolean | (Record<string, unknown> | string)[]
 }>()
 
 const emit = defineEmits<{ input: [value: string] }>()
-
-const TEXTAREA_BUTTONS: (Record<string, unknown> | string)[] = [
-  { icon: 'title', label: translate('toolbar.button.headings') },
-  '|',
-  { icon: 'bold', label: translate('toolbar.button.bold') },
-  { icon: 'italic', label: translate('toolbar.button.italic') },
-  { icon: 'code', label: translate('toolbar.button.code') },
-  '|',
-  { icon: 'url', label: translate('toolbar.button.link') },
-  { icon: 'email', label: translate('toolbar.button.email') },
-  { icon: 'attachment', label: translate('toolbar.button.file') },
-  '|',
-  { icon: 'list-bullet', label: translate('toolbar.button.ul') },
-  { icon: 'list-numbers', label: translate('toolbar.button.ol') },
-]
 
 const field = inject(panelFieldKey, undefined)
 const type = computed(() => props.type ?? field?.type.value ?? 'textarea')
@@ -64,25 +51,14 @@ const paragraphs = computed(() =>
   }),
 )
 
-const toolbarButtons = computed(() =>
-  props.buttons === true ? TEXTAREA_BUTTONS : props.buttons || undefined,
-)
-
-const textarea = useTemplateRef<HTMLTextAreaElement>('textarea')
-
-onMounted(() => sizeTextareaToContent(textarea.value))
-
-function input(event: Event) {
-  sizeTextareaToContent(textarea.value)
-  emit('input', (event.target as HTMLTextAreaElement).value)
-}
+const writerButtons = computed(() => (Array.isArray(props.buttons) ? props.buttons : undefined))
 </script>
 
 <template>
   <k-input :type="type" :class="[hasCaret && '[outline:var(--input-outline-focus)]']">
     <PanelWriter v-if="type === 'writer'" :value="value" :placeholder="placeholder">
       <template #toolbar>
-        <k-toolbar v-if="toolbarButtons" :buttons="toolbarButtons" class="k-writer-toolbar" />
+        <k-toolbar v-if="writerButtons" :buttons="writerButtons" class="k-writer-toolbar" />
       </template>
       <!-- The selection is painted, since a native one ends once the dialog
            takes focus. -->
@@ -104,19 +80,14 @@ function input(event: Event) {
       <p v-if="!paragraphs.length"><br /></p>
     </PanelWriter>
 
-    <div v-else-if="type === 'textarea'" class="k-textarea-input">
-      <div class="k-textarea-input-wrapper">
-        <k-toolbar v-if="toolbarButtons" :buttons="toolbarButtons" class="k-textarea-toolbar" />
-        <textarea
-          :id="field?.id"
-          ref="textarea"
-          class="k-textarea-input-native"
-          :placeholder="placeholder"
-          :value="value"
-          @input="input"
-        />
-      </div>
-    </div>
+    <k-textarea-input
+      v-else-if="type === 'textarea'"
+      :id="field?.id"
+      :value="value"
+      :placeholder="placeholder"
+      :buttons="buttons ?? false"
+      @input="emit('input', $event)"
+    />
 
     <component
       :is="`k-${type}-input`"
