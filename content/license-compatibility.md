@@ -12,7 +12,7 @@ Every Kirby Tools license belongs to a generation, set by the date you bought it
 | Gen 2      | December 1, 2024 – July 31, 2026 | Kirby 4 & 5    |
 | Gen 3      | From August 1, 2026              | Kirby 4–6      |
 
-A newer generation covers every plugin version an older one does. Updates within the versions your license covers are free. A Gen 1 or Gen 2 license upgrades to Gen 3 at a [discount](#upgrade-discount).
+A newer generation covers every plugin version an older one does. Updates within the versions your license covers are free. A Generation 1 or Generation 2 license upgrades to Generation 3 at a [discount](#upgrade-discount).
 
 ::card{title="Manage Your Licenses" icon="i-ri-key-2-line" to="https://hub.kirby.tools" target="\_blank"}
 View your licenses, check your generation, and get upgrade discounts.
@@ -29,7 +29,7 @@ Every commercial Kirby Tools plugin has one major for Kirby 6, and it runs on Ki
 | Kirby Content Translator | v2, v3          | v3              | v4              |
 | Kirby Live Preview       | v1, v2          | v2              | v3              |
 
-A major released within a generation is part of it: a Gen 2 license covers Copilot v3, SEO Audit v3, and Content Translator v3.
+A major released within a generation is part of it: a Generation 2 license covers Copilot v3, SEO Audit v3, and Content Translator v3.
 
 ## Upgrade Discount
 
@@ -62,4 +62,4 @@ A license key activates a plugin version only if the version matches its generat
 | Kirby SEO Audit          | `^1`             | `^1 \|\| ^2 \|\| ^3` | `^1 \|\| ^2 \|\| ^3 \|\| ^4` |
 | Kirby Live Preview       | `^1`             | `^1 \|\| ^2`         | `^1 \|\| ^2 \|\| ^3`         |
 
-Gen 3 adds each plugin's Kirby 6 major to the versions Gen 2 covers.
+Generation 3 adds each plugin's Kirby 6 major to the versions Generation 2 covers.

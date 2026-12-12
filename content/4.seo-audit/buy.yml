@@ -31,7 +31,7 @@ faq:
     - label: What if the SEO report is incorrect?
       content: The assessments come without a guarantee of accuracy. Most of them come from the [Yoast SEO engine](/docs/seo-audit/guide/assessments), and a wrong verdict there is not something the license covers. I add my own assessments over time to fill the gaps. Test the plugin in the [playground](https://try.kirbyseo.com) before you buy.
     - label: Which Kirby versions are supported?
-      content: Kirby SEO Audit v4 runs on Kirby 6. Which version runs on Kirby 4 and 5 is on the [license compatibility page](/license-compatibility). Your Gen 3 license covers all of them.
+      content: Kirby SEO Audit v4 runs on Kirby 6. Which version runs on Kirby 4 and 5 is on the [license compatibility page](/license-compatibility). Your Generation 3 license covers all of them.
     - label: Can I upgrade an older license?
       content: Yes – it upgrades to Generation 3 at a discount, which you get in the [Hub](https://hub.kirby.tools). The amount and the steps are under [Upgrade Discount](/license-compatibility#upgrade-discount).
     - label: What does “Unlimited minor & patch updates” include?

@@ -28,7 +28,7 @@ faq:
     - label: How does the licensing work?
       content: The license allows you to use the plugin on unlimited projects as long as you are the code owner. If you develop websites for clients and retain the code, one license covers all your projects. If your client gets the exclusive rights to the code, the client needs their own license – just like with Kirby itself. The full terms are in the [license agreement](/license).
     - label: Which Kirby versions are supported?
-      content: Kirby Live Preview v3 runs on Kirby 6. Which version runs on Kirby 4 and 5 is on the [license compatibility page](/license-compatibility). Your Gen 3 license covers all of them.
+      content: Kirby Live Preview v3 runs on Kirby 6. Which version runs on Kirby 4 and 5 is on the [license compatibility page](/license-compatibility). Your Generation 3 license covers all of them.
     - label: Can I upgrade an older license?
       content: Yes – it upgrades to Generation 3 at a discount, which you get in the [Hub](https://hub.kirby.tools). The amount and the steps are under [Upgrade Discount](/license-compatibility#upgrade-discount).
     - label: What does “Unlimited minor & patch updates” include?
