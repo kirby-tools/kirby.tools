@@ -32,7 +32,7 @@ faq:
     - label: Can I upgrade an older license?
       content: Yes – it upgrades to Generation 3 at a discount, which you get in the [Hub](https://hub.kirby.tools). The amount and the steps are under [Upgrade Discount](/license-compatibility#upgrade-discount).
     - label: What does “Unlimited minor & patch updates” include?
-      content: Every minor and patch release of the major version you bought, at no extra cost. Which major versions your license covers is on the [license compatibility page](/license-compatibility).
+      content: Every minor and patch release of the major versions your license covers, at no extra cost. The [license compatibility page](/license-compatibility) lists them.
     - label: How do I receive updates for the plugin?
       content: If you have installed the plugin via Composer, run `composer update`. Otherwise, download the latest version of the plugin as a ZIP file from the [releases page](https://github.com/kirby-tools/kirby-live-preview/releases) on GitHub.
     - label: Do you offer technical support?
