@@ -55,7 +55,7 @@ Content Translator translates straight from Translation Coverage in the **Langua
 
 ## Generation 3 Includes It
 
-A Generation 3 license includes the Kirby 6 majors. A Generation 1 or 2 license stops at the earlier majors and upgrades to Generation 3 at a discount in the [Hub](https://hub.kirby.tools).
+A Generation 3 license includes the Kirby 6 majors. A Generation 1 or 2 license stops at the earlier majors and upgrades to Generation 3 at a [discount](/license-compatibility#upgrade-discount) in the [Hub](https://hub.kirby.tools).
 
 The upgrade guide has the Composer command, the move for every plugin, and what each one removes.
 
