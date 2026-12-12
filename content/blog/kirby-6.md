@@ -32,7 +32,9 @@ One trap: at the top of a blueprint, `fields:` next to `sections:` renders none 
 
 ## What Editors Notice
 
-Most of each port is invisible: the same assessments, the same translations, the same providers. The change editors notice most is the Copilot field. It shows its prompt right away, with attached files as tags and its buttons in a bar below:
+The assessments and the providers for translation and generation are the ones you know. Copilot and Content Translator changed the most for editors.
+
+The Copilot field shows its prompt right away, with attached files as tags and its buttons in a bar below:
 
 :::panel-mock
 ::panel-copilot-field
@@ -45,7 +47,11 @@ filePreviews:
 ::
 :::
 
-:kbd{value="meta"} :kbd{value="enter"} starts a generation. Copilot no longer ships built-in prompt templates; for prompts every editor shares, set `promptTemplates` in the config.
+:kbd{value="meta"} :kbd{value="enter"} starts a generation, and a composer opens at the bottom of the Panel. It stays docked beside the result, so a [follow-up](/docs/copilot/composer/follow-ups) – "shorter", "more formal" – revises it instead of starting over. Each follow-up is another generation.
+
+Copilot no longer ships built-in prompt templates; for prompts every editor shares, set `promptTemplates` in the config.
+
+Content Translator translates straight from Translation Coverage in the **Languages** view. Click **Select pages to translate**, check the pages, and [**Translate empty fields**](/docs/content-translator/panel/translation-coverage#translate-empty-fields) fills what is empty in the languages they are missing. Fields that hold content stay as they are.
 
 ## Generation 3 Includes It
 
