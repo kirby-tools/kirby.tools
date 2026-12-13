@@ -1,5 +1,5 @@
 title: Buy
-description: One-time purchase for €99 – unlimited owned sites and free minor and patch updates. Translate Kirby content with DeepL or AI.
+description: One-time purchase for €99 – unlimited owned sites and free minor and patch updates. Translate Kirby content with DeepL, or with AI through Kirby Copilot.
 navigation.icon: i-ri-shopping-bag-3-line
 hero:
   title: Buy Once, Use Forever
@@ -27,6 +27,8 @@ faq:
   items:
     - label: How does the licensing work?
       content: The license allows you to use the plugin on unlimited projects as long as you are the code owner. If you develop websites for clients and retain the code, one license covers all your projects. If your client gets the exclusive rights to the code, the client needs their own license – just like with Kirby itself. The full terms are in the [license agreement](/license).
+    - label: Do I need Kirby Copilot for AI translation?
+      content: Yes. AI translation with ChatGPT, Claude, Gemini, or Mistral runs through [Kirby Copilot](/copilot), a separate plugin with [its own license](/copilot/buy). Translating with DeepL or with [your own translation service](/docs/content-translator/providers/custom-translator) needs only Content Translator. Both plugins run locally without a license, so you can try AI translation before you buy either – the setup is on the [AI Translation](/docs/content-translator/providers/ai-translation) page.
     - label: Which Kirby versions are supported?
       content: Kirby Content Translator v4 runs on Kirby 6. Which version runs on Kirby 4 and 5 is on the [license compatibility page](/license-compatibility). Your Generation 3 license covers all of them.
     - label: Can I upgrade an older license?
