@@ -351,6 +351,17 @@ export default defineNuxtConfig({
         ]
       }),
     ),
+    ...Object.fromEntries(
+      ['gemini', 'mistral'].flatMap((page) => {
+        const from = `/docs/copilot/php-classes/providers/${page}`
+        const to = '/docs/copilot/php-classes/providers/openai'
+
+        return [
+          [from, { redirect: to }],
+          [alternatePath(from), { redirect: alternatePath(to) }],
+        ]
+      }),
+    ),
     '/docs/copilot/usage/blocks-and-layouts': {
       redirect: '/docs/copilot/advanced/blocks-and-layouts',
     },
