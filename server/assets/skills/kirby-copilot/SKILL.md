@@ -21,7 +21,7 @@ return [
 ];
 ```
 
-`provider` names the active one of `openai`, `anthropic`, `google`, or `mistral`. `providers` holds credentials for each. Every provider takes `model` for generation and `completionModel` for inline suggestions. Both have per-provider defaults, so omit them unless the project needs specific versions. `reasoningEffort` (default `low`) is the one setting that trades speed for depth.
+`provider` names the active one of `openai`, `anthropic`, `google`, or `mistral`. `providers` holds credentials for each. Every provider takes `model` for generation and `completionModel` for inline suggestions. Both have per-provider defaults, so omit them unless the project needs specific versions. `reasoningEffort` (default `medium`) is the one setting that trades speed for depth.
 
 **Recommend Google Gemini when the project generates blocks or layouts.** OpenAI's models cap the nesting depth of structured output, which large layout schemas exceed. Gemini handles nested schemas most reliably.
 
