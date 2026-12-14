@@ -24,13 +24,13 @@ const isWide = computed(() => props.format === 'og')
 
 <template>
   <div
-    class="social-card relative isolate flex flex-col overflow-hidden bg-stone-950 font-sans"
+    class="social-card relative isolate flex flex-col overflow-hidden font-sans"
     :style="{ width: `${size.width}px`, height: `${size.height}px` }"
   >
+    <div class="social-card-wash absolute inset-x-0 top-0 -z-10 h-3/4" />
     <div
-      class="absolute inset-x-0 top-0 -z-10 h-3/4 bg-linear-to-b from-primary-700/80 to-transparent"
+      class="absolute inset-x-0 top-0 -z-10 h-px bg-linear-to-r from-transparent via-primary-300 to-transparent"
     />
-    <div class="absolute inset-x-0 top-0 -z-10 h-[3px] bg-primary-500" />
 
     <div
       class="flex min-h-0 flex-1"
@@ -45,13 +45,13 @@ const isWide = computed(() => props.format === 'og')
         :class="isWide ? 'order-1 flex-1 gap-[18px]' : 'order-2 gap-[40px]'"
       >
         <h1
-          class="leading-none font-semibold tracking-[-0.02em] text-primary-200 [text-box:trim-both_cap_alphabetic]"
+          class="leading-none font-semibold tracking-[-0.02em] text-primary-100 [text-box:trim-both_cap_alphabetic]"
           :class="isWide ? 'text-[52px]' : 'text-[100px]'"
         >
           {{ product.name }}
         </h1>
         <p
-          class="leading-tight font-medium text-pretty text-primary-200/70 [text-box:trim-both_cap_alphabetic]"
+          class="leading-tight font-medium text-pretty text-primary-200 [text-box:trim-both_cap_alphabetic]"
           :class="isWide ? 'max-w-[960px] text-3xl' : 'text-5xl'"
         >
           <template v-if="isWide">{{ product.tagline.join(' ') }}</template>
@@ -90,6 +90,32 @@ const isWide = computed(() => props.format === 'og')
 </template>
 
 <style>
+/* The ground keeps the product's hue, so the wash fades into a dark tint of it rather than a neutral black. */
+.social-card {
+  --social-card-wash: oklch(from var(--ui-color-primary-700) l calc(c * 0.7) h);
+  background: oklch(from var(--ui-color-primary-950) calc(l * 0.62) calc(c * 0.45) h);
+}
+
+/* Eased stops, since a linear ramp's kink where it ends reads as an edge. Stops from Andreas Larsen's "Easing Linear Gradients" on CSS-Tricks. */
+.social-card-wash {
+  background-image: linear-gradient(
+    to bottom,
+    oklch(from var(--social-card-wash) l c h / 0.8) 0%,
+    oklch(from var(--social-card-wash) l c h / 0.59) 19%,
+    oklch(from var(--social-card-wash) l c h / 0.433) 34%,
+    oklch(from var(--social-card-wash) l c h / 0.306) 47%,
+    oklch(from var(--social-card-wash) l c h / 0.222) 56.5%,
+    oklch(from var(--social-card-wash) l c h / 0.155) 65%,
+    oklch(from var(--social-card-wash) l c h / 0.101) 73%,
+    oklch(from var(--social-card-wash) l c h / 0.06) 80.2%,
+    oklch(from var(--social-card-wash) l c h / 0.034) 86.1%,
+    oklch(from var(--social-card-wash) l c h / 0.017) 91%,
+    oklch(from var(--social-card-wash) l c h / 0.006) 95.2%,
+    oklch(from var(--social-card-wash) l c h / 0.002) 98.2%,
+    transparent 100%
+  );
+}
+
 /* Rendered larger without reflowing, so the columns keep their layout. */
 .social-card .panel-mock:has(.k-serp-preview-field) {
   --social-card-zoom: 1.52;
