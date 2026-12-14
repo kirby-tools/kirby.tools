@@ -90,13 +90,13 @@ const isWide = computed(() => props.format === 'og')
 </template>
 
 <style>
-/* The ground keeps the product's hue, so the wash fades into a dark tint of it rather than a neutral black. */
 .social-card {
   --social-card-wash-color: oklch(from var(--ui-color-primary-700) l calc(c * 0.7) h);
   /* Less chroma than the title, so the logo stays the one saturated mark. */
   --social-card-tagline-color: oklch(
     from var(--ui-color-primary-200) calc(l * 0.94) calc(c * 0.45) h
   );
+  /* The ground keeps the product's hue, so the wash fades into a shade of it rather than a neutral black. */
   background: oklch(from var(--ui-color-primary-950) calc(l * 0.62) calc(c * 0.45) h);
 }
 
@@ -136,8 +136,7 @@ const isWide = computed(() => props.format === 'og')
   scroll-initial-target: nearest;
 }
 
-/* Kirby pins the header while the view scrolls; a card does not scroll, and a
-   pinned header would cover a quarter of the frame. */
+/* Kirby pins the header, which would cover a quarter of the scrolled stage. */
 .social-card .panel-mock:has(.k-serp-preview-field) .k-header {
   position: static;
 }
