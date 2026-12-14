@@ -51,7 +51,7 @@ const isWide = computed(() => props.format === 'og')
           {{ product.name }}
         </h1>
         <p
-          class="leading-tight font-medium text-pretty text-primary-200 [text-box:trim-both_cap_alphabetic]"
+          class="leading-tight font-medium text-pretty text-(--social-card-tagline) [text-box:trim-both_cap_alphabetic]"
           :class="isWide ? 'max-w-[960px] text-3xl' : 'text-5xl'"
         >
           <template v-if="isWide">{{ product.tagline.join(' ') }}</template>
@@ -93,6 +93,8 @@ const isWide = computed(() => props.format === 'og')
 /* The ground keeps the product's hue, so the wash fades into a dark tint of it rather than a neutral black. */
 .social-card {
   --social-card-wash: oklch(from var(--ui-color-primary-700) l calc(c * 0.7) h);
+  /* Less chroma than the title, so the logo stays the one saturated mark. */
+  --social-card-tagline: oklch(from var(--ui-color-primary-200) calc(l * 0.94) calc(c * 0.45) h);
   background: oklch(from var(--ui-color-primary-950) calc(l * 0.62) calc(c * 0.45) h);
 }
 
