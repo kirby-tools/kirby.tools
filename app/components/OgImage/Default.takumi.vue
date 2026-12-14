@@ -19,6 +19,8 @@ const props = withDefaults(
   },
 )
 
+const BEAM_CLIP_PATH = 'polygon(500px 0, 700px 0, 1120px 600px, 80px 600px)'
+
 // nuxt-og-image lists the declared props from the script bindings, so a local
 // named like a prop hides that prop from the renderer.
 const product = computed(() =>
@@ -30,7 +32,17 @@ const color = computed(() => THEME_COLORS[product.value?.color ?? DEFAULT_THEME_
 
 <template>
   <div class="relative flex h-full w-full overflow-hidden bg-stone-950">
-    <!-- The home page's Spotlight: a glow above the edge, a beam widening downward, a dot grid lit where the beam falls. -->
+    <!-- The home page's Spotlight, a glow above the edge and a beam widening downward, over a dot grid. -->
+    <div
+      class="absolute inset-0 opacity-20"
+      :style="{
+        backgroundImage: `radial-gradient(circle, ${color.tints[300]} 1.1px, transparent 1.5px)`,
+        backgroundSize: '14px 14px',
+        maskImage: 'radial-gradient(ellipse 70% 90% at 50% 0%, black 10%, transparent 75%)',
+      }"
+    />
+    <!-- The ground again under the beam, so the light falls on a clean surface rather than on the dots. -->
+    <div class="absolute inset-0 bg-stone-950" :style="{ clipPath: BEAM_CLIP_PATH }" />
     <div
       class="absolute -top-[520px] left-[150px] size-[900px] opacity-[0.38]"
       :style="{ background: `radial-gradient(circle, ${color.hex} 0%, transparent 65%)` }"
@@ -39,15 +51,7 @@ const color = computed(() => THEME_COLORS[product.value?.color ?? DEFAULT_THEME_
       class="absolute inset-0 opacity-[0.26]"
       :style="{
         background: `linear-gradient(to bottom, ${color.hex} 0%, transparent 78%)`,
-        clipPath: 'polygon(500px 0, 700px 0, 1120px 600px, 80px 600px)',
-      }"
-    />
-    <div
-      class="absolute inset-0 opacity-20"
-      :style="{
-        backgroundImage: `radial-gradient(circle, ${color.tints[300]} 1.1px, transparent 1.5px)`,
-        backgroundSize: '14px 14px',
-        maskImage: 'radial-gradient(ellipse 70% 90% at 50% 0%, black 10%, transparent 75%)',
+        clipPath: BEAM_CLIP_PATH,
       }"
     />
     <div
