@@ -71,7 +71,10 @@ const isWide = computed(() => props.format === 'og')
       :class="isWide ? 'mx-[75px] h-[400px] border-4' : 'mx-[100px] h-[640px] border-6'"
     >
       <!-- Chrome clips each layer on its own and leaves a light seam in the corners; a no-op mask clips the subtree in one pass. -->
-      <div class="relative h-full overflow-hidden rounded-t-[8px] mask-[linear-gradient(#000_0_0)]">
+      <div
+        class="relative h-full overflow-hidden mask-[linear-gradient(#000_0_0)]"
+        :class="isWide ? 'rounded-t-[8px]' : 'rounded-t-[6px]'"
+      >
         <div class="h-full" :style="{ zoom: isWide ? 1 : 1.4 }">
           <component
             :is="EXHIBITION_SCENES[productId]"
