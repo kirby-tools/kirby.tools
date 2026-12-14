@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "kirby-tools",
+  "compatibility_date": "2026-11-23",
+  "routes": [
+    {
+      "pattern": "kirby.tools",
+      "custom_domain": true,
+    },
+  ],
+  "assets": {
+    "directory": "./.output/public",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+}
