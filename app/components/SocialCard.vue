@@ -51,7 +51,7 @@ const isWide = computed(() => props.format === 'og')
           {{ product.name }}
         </h1>
         <p
-          class="leading-tight font-medium text-pretty text-(--social-card-tagline) [text-box:trim-both_cap_alphabetic]"
+          class="leading-tight font-medium text-pretty text-(--social-card-tagline-color) [text-box:trim-both_cap_alphabetic]"
           :class="isWide ? 'max-w-[960px] text-3xl' : 'text-5xl'"
         >
           <template v-if="isWide">{{ product.tagline.join(' ') }}</template>
@@ -92,9 +92,11 @@ const isWide = computed(() => props.format === 'og')
 <style>
 /* The ground keeps the product's hue, so the wash fades into a dark tint of it rather than a neutral black. */
 .social-card {
-  --social-card-wash: oklch(from var(--ui-color-primary-700) l calc(c * 0.7) h);
+  --social-card-wash-color: oklch(from var(--ui-color-primary-700) l calc(c * 0.7) h);
   /* Less chroma than the title, so the logo stays the one saturated mark. */
-  --social-card-tagline: oklch(from var(--ui-color-primary-200) calc(l * 0.94) calc(c * 0.45) h);
+  --social-card-tagline-color: oklch(
+    from var(--ui-color-primary-200) calc(l * 0.94) calc(c * 0.45) h
+  );
   background: oklch(from var(--ui-color-primary-950) calc(l * 0.62) calc(c * 0.45) h);
 }
 
@@ -102,18 +104,18 @@ const isWide = computed(() => props.format === 'og')
 .social-card-wash {
   background-image: linear-gradient(
     to bottom,
-    oklch(from var(--social-card-wash) l c h / 0.8) 0%,
-    oklch(from var(--social-card-wash) l c h / 0.59) 19%,
-    oklch(from var(--social-card-wash) l c h / 0.433) 34%,
-    oklch(from var(--social-card-wash) l c h / 0.306) 47%,
-    oklch(from var(--social-card-wash) l c h / 0.222) 56.5%,
-    oklch(from var(--social-card-wash) l c h / 0.155) 65%,
-    oklch(from var(--social-card-wash) l c h / 0.101) 73%,
-    oklch(from var(--social-card-wash) l c h / 0.06) 80.2%,
-    oklch(from var(--social-card-wash) l c h / 0.034) 86.1%,
-    oklch(from var(--social-card-wash) l c h / 0.017) 91%,
-    oklch(from var(--social-card-wash) l c h / 0.006) 95.2%,
-    oklch(from var(--social-card-wash) l c h / 0.002) 98.2%,
+    oklch(from var(--social-card-wash-color) l c h / 0.8) 0%,
+    oklch(from var(--social-card-wash-color) l c h / 0.59) 19%,
+    oklch(from var(--social-card-wash-color) l c h / 0.433) 34%,
+    oklch(from var(--social-card-wash-color) l c h / 0.306) 47%,
+    oklch(from var(--social-card-wash-color) l c h / 0.222) 56.5%,
+    oklch(from var(--social-card-wash-color) l c h / 0.155) 65%,
+    oklch(from var(--social-card-wash-color) l c h / 0.101) 73%,
+    oklch(from var(--social-card-wash-color) l c h / 0.06) 80.2%,
+    oklch(from var(--social-card-wash-color) l c h / 0.034) 86.1%,
+    oklch(from var(--social-card-wash-color) l c h / 0.017) 91%,
+    oklch(from var(--social-card-wash-color) l c h / 0.006) 95.2%,
+    oklch(from var(--social-card-wash-color) l c h / 0.002) 98.2%,
     transparent 100%
   );
 }
