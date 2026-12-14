@@ -24,47 +24,53 @@ const isWide = computed(() => props.format === 'og')
 
 <template>
   <div
-    class="social-card flex flex-col overflow-hidden bg-(--social-card-back) font-sans"
+    class="social-card relative isolate flex flex-col overflow-hidden bg-stone-950 font-sans"
     :style="{ width: `${size.width}px`, height: `${size.height}px` }"
   >
-    <!-- On 4:3 the two `1fr` rows keep the gap between logo and title equal to the one between Tagline and frame. -->
     <div
-      class="grid min-h-0 flex-1 bg-linear-to-r from-transparent via-primary-500/50 to-transparent bg-size-[100%_1px] bg-top bg-no-repeat"
+      class="absolute inset-x-0 top-0 -z-10 h-3/4 bg-linear-to-b from-primary-700/80 to-transparent"
+    />
+    <div class="absolute inset-x-0 top-0 -z-10 h-[3px] bg-primary-500" />
+
+    <div
+      class="flex min-h-0 flex-1"
       :class="
         isWide
-          ? 'grid-cols-[1fr_auto] content-end items-center gap-12 px-[75px] pb-16'
-          : 'grid-rows-[auto_1fr_auto_1fr] justify-items-start px-[100px] pt-[68px]'
+          ? 'flex-row items-center justify-between px-[75px]'
+          : 'flex-col items-start justify-between p-[100px]'
       "
     >
-      <div :class="[!isWide && 'row-start-3']">
+      <div
+        class="flex min-w-0 flex-col"
+        :class="isWide ? 'order-1 flex-1 gap-[18px]' : 'order-2 gap-[40px]'"
+      >
         <h1
-          class="leading-none font-semibold text-(--social-card-title)"
-          :class="isWide ? 'text-5xl' : 'text-8xl'"
+          class="leading-none font-semibold tracking-[-0.02em] text-primary-200 [text-box:trim-both_cap_alphabetic]"
+          :class="isWide ? 'text-[52px]' : 'text-[100px]'"
         >
           {{ product.name }}
         </h1>
         <p
-          v-if="isWide"
-          class="mt-1.5 max-w-[960px] text-3xl leading-tight font-medium text-balance text-(--social-card-tagline)"
+          class="leading-tight font-medium text-pretty text-primary-200/70 [text-box:trim-both_cap_alphabetic]"
+          :class="isWide ? 'max-w-[960px] text-3xl' : 'text-5xl'"
         >
-          {{ product.tagline.join(' ') }}
-        </p>
-        <p v-else class="mt-4 text-5xl leading-tight font-medium text-(--social-card-tagline)">
-          <span v-for="line in product.tagline" :key="line" class="block">
-            {{ line }}
-          </span>
+          <template v-if="isWide">{{ product.tagline.join(' ') }}</template>
+          <template v-for="(line, index) in product.tagline" v-else :key="line"
+            ><br v-if="index > 0" />{{ line }}</template
+          >
         </p>
       </div>
+      <!-- The negative margin aligns the hexagon's ink, not its box, with the frame. -->
       <UIcon
         name="i-tools-favicon"
-        class="text-(--social-card-title)"
-        :class="isWide ? 'size-20' : 'row-start-1 size-22'"
+        class="size-20 text-primary-400"
+        :class="isWide ? 'order-2 -mr-[6px]' : 'order-1 -ml-[6px]'"
       />
     </div>
 
     <!-- The frame keeps its height, so a Tagline that wraps takes its room from the header and lifts the title. -->
     <div
-      class="flex-none rounded-t-[12px] border-b-0 border-black/5 shadow-[0_0_100px] shadow-primary-500/30"
+      class="flex-none rounded-t-[12px] border-b-0 border-black/5 shadow-[0_0_140px] shadow-primary-500/40"
       :class="isWide ? 'mx-[75px] h-[400px] border-4' : 'mx-[100px] h-[640px] border-6'"
     >
       <!-- Chrome clips each layer on its own and leaves a light seam in the corners; a no-op mask clips the subtree in one pass. -->
@@ -84,17 +90,6 @@ const isWide = computed(() => props.format === 'og')
 </template>
 
 <style>
-/* On a full-bleed ground the site's ramps read louder than on a page, so the
-   card takes them at reduced chroma. */
-.social-card {
-  --social-card-chroma: 0.8;
-  --social-card-back: oklch(from var(--color-primary-950) l calc(c * var(--social-card-chroma)) h);
-  --social-card-title: oklch(from var(--color-primary-400) l calc(c * var(--social-card-chroma)) h);
-  --social-card-tagline: oklch(
-    from var(--color-primary-500) l calc(c * var(--social-card-chroma)) h
-  );
-}
-
 /* Rendered larger without reflowing, so the columns keep their layout. */
 .social-card .panel-mock:has(.k-serp-preview-field) {
   --social-card-zoom: 1.52;
