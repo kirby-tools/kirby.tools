@@ -52,12 +52,9 @@ const isWide = computed(() => props.format === 'og')
         </h1>
         <p
           class="leading-tight font-medium text-pretty text-(--social-card-tagline-color) [text-box:trim-both_cap_alphabetic]"
-          :class="isWide ? 'max-w-[960px] text-3xl' : 'text-5xl'"
+          :class="isWide ? 'max-w-[960px] text-3xl' : 'text-5xl whitespace-pre-line'"
         >
-          <template v-if="isWide">{{ product.tagline.join(' ') }}</template>
-          <template v-for="(line, index) in product.tagline" v-else :key="line"
-            ><br v-if="index > 0" />{{ line }}</template
-          >
+          {{ product.tagline.join(isWide ? ' ' : '\n') }}
         </p>
       </div>
       <!-- The negative margin aligns the hexagon's ink, not its box, with the frame. -->
