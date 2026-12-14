@@ -18,6 +18,8 @@ export default defineNuxtConfig({
     '@nuxtjs/robots',
     '@nuxtjs/sitemap',
     '@nuxt/image',
+    // Listed ahead of `nuxt-og-image`, which looks for it at setup; `@nuxt/ui` installs it only afterwards.
+    '@nuxt/fonts',
     '@nuxt/ui',
     '@nuxt/content',
     '@vueuse/nuxt',
