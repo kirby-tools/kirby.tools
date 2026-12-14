@@ -4,9 +4,14 @@ import { colordx } from '@colordx/core'
 import { describe, expect, it } from 'vitest'
 import { resolveThemeColor, THEME_COLORS } from '../shared/theme'
 
-const RAMP_PATTERN = /--color-(?<name>[a-z-]+)-500:\s*(?<value>oklch\([^)]+\));/g
+const SHADE_PATTERN = /--color-(?<name>[a-z-]+)-(?<shade>\d+):\s*(?<value>oklch\([^)]+\));/g
 
-const ramps = readRamps()
+const shades = readShades()
+const ramps = new Map(
+  [...shades]
+    .filter(([key]) => key.endsWith('-500'))
+    .map(([key, value]) => [key.slice(0, -4), value]),
+)
 
 // eslint-disable-next-line test/prefer-lowercase-title -- The suite names the record it covers.
 describe('THEME_COLORS', () => {
@@ -21,11 +26,15 @@ describe('THEME_COLORS', () => {
   it.each(Object.entries(THEME_COLORS))(
     "carries %s's hex within a channel of its 500 shade",
     (name, color) => {
-      const shade = colordx(ramps.get(name)!).toRgb()
-      const hex = colordx(color.hex).toRgb()
+      expectHexWithinAChannel(color.hex, ramps.get(name)!)
+    },
+  )
 
-      for (const channel of ['r', 'g', 'b'] as const) {
-        expect(Math.abs(hex[channel] - shade[channel]), channel).toBeLessThanOrEqual(1)
+  it.each(Object.entries(THEME_COLORS))(
+    "carries %s's tints within a channel of their shades",
+    (name, color) => {
+      for (const [shade, hex] of Object.entries(color.tints)) {
+        expectHexWithinAChannel(hex, shades.get(`${name}-${shade}`)!)
       }
     },
   )
@@ -53,11 +62,22 @@ describe('resolveThemeColor', () => {
   })
 })
 
-/** Reads the `oklch()` value of every 500 shade in `main.css`, keyed by ramp name. */
-function readRamps(): Map<string, string> {
+function readShades(): Map<string, string> {
   const css = readFileSync(join(import.meta.dirname, '../app/assets/css/main.css'), 'utf8')
 
   return new Map(
-    [...css.matchAll(RAMP_PATTERN)].map(({ groups }) => [groups!.name!, groups!.value!]),
+    [...css.matchAll(SHADE_PATTERN)].map(({ groups }) => [
+      `${groups!.name!}-${groups!.shade!}`,
+      groups!.value!,
+    ]),
   )
+}
+
+function expectHexWithinAChannel(hex: string, shade: string) {
+  const expected = colordx(shade).toRgb()
+  const actual = colordx(hex).toRgb()
+
+  for (const channel of ['r', 'g', 'b'] as const) {
+    expect(Math.abs(actual[channel] - expected[channel]), channel).toBeLessThanOrEqual(1)
+  }
 }

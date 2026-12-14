@@ -2,7 +2,7 @@
 import type { ContentSearchLink } from '@nuxt/ui'
 import { joinURL } from 'ufo'
 import { PRODUCT_LIST, productDocsPath } from '#shared/products'
-import { resolveThemeColor } from '#shared/theme'
+import { resolveThemeColor, THEME_COLORS } from '#shared/theme'
 
 const siteConfig = useSiteConfig()
 const appConfig = useAppConfig()
@@ -46,7 +46,7 @@ useHead({
   link: [
     {
       rel: 'icon',
-      href: () => createFaviconDataUri(themeColor.value),
+      href: () => createFaviconDataUri(THEME_COLORS[themeColor.value].hex),
       sizes: 'any',
       type: 'image/svg+xml',
     },

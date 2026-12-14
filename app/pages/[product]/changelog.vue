@@ -34,8 +34,8 @@ useSeoMeta({
 
 useMarkdownAlternate()
 
-defineOgImage('Default', {
-  productId: productId.value,
+defineOgImage('Changelog', {
+  productId: productId.value!,
   title: page.value.title,
   description: page.value.description,
 })
