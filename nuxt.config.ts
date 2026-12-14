@@ -28,7 +28,7 @@ export default defineNuxtConfig({
     'nuxt-og-image',
   ],
 
-  compatibilityDate: '2026-01-01',
+  compatibilityDate: '2026-11-23',
 
   future: {
     compatibilityVersion: 5,
