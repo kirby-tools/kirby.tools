@@ -11,27 +11,28 @@ import '#kirby-panel/components/Layout/Stats.vue?vue&type=style&index=0&lang.css
 import '#kirby-panel/components/Layout/Stat.vue?vue&type=style&index=0&lang.css'
 import '#kirby-panel/components/Navigation/Tree.vue?vue&type=style&index=0&lang.css'
 
-const props = defineProps<{
+defineProps<{
   languages: TranslationLanguageCoverage[]
   tree?: TranslationTreeEntry[]
+  isTranslating?: boolean
+}>()
+
+const emit = defineEmits<{
+  toggle: [item: TranslationTreeEntry]
+  translate: [items: TranslationTreeEntry[]]
 }>()
 
 const labels = createCoverageLabels(translate)
-// The plugin loads a page's children when it opens; the Mock holds them all
-// and only flips the page open.
-const stagedTree = ref(structuredClone(toRaw(props.tree ?? [])))
-
-function toggle(item: TranslationTreeEntry) {
-  item.isOpen = !item.isOpen
-}
 </script>
 
 <template>
   <CoverageBody
     :languages="languages"
-    :tree="stagedTree"
+    :tree="tree"
     :labels="labels"
     is-translation-available
-    @toggle="toggle"
+    :is-translating="isTranslating"
+    @toggle="emit('toggle', $event)"
+    @translate="emit('translate', $event)"
   />
 </template>

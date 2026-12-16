@@ -19,6 +19,7 @@ const props = withDefaults(
     strategyName?: 'deepl' | 'ai'
     /** The models the `cascade` option translates along, e.g. "4 pages". */
     cascadeModels?: string
+    help?: string
     autofocus?: boolean
   }>(),
   {
@@ -63,11 +64,13 @@ const cascadeHelp = computed(() =>
 const fields = computed(() =>
   props.batch
     ? createBatchTranslationDialogFields({
-        help: createBatchTranslationHelp({
-          defaultLanguage: defaultLanguage.value,
-          cascadeHelp: cascadeHelp.value,
-          t: translate,
-        }),
+        help:
+          props.help ??
+          createBatchTranslationHelp({
+            defaultLanguage: defaultLanguage.value,
+            cascadeHelp: cascadeHelp.value,
+            t: translate,
+          }),
         strategyField: strategyField.value,
         translationLanguages: secondaryLanguages.value,
         t: translate,

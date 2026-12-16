@@ -335,24 +335,79 @@ const TRANSLATOR_COVERAGE_PAGES: TranslatorCoveragePage[] = [
 
 export const TRANSLATOR_COVERAGE_TREE = toTreeEntries(TRANSLATOR_COVERAGE_PAGES)
 
-// The plugin's percentage counts translated fields, which the tree doesn't show.
+// The plugin's percentage counts translated fields, which the tree doesn't
+// show, so each page a run completes raises it by an equal share of the rest.
 const TRANSLATOR_PERCENTAGES = { de: 100, es: 21, fr: 64 }
 
-export const TRANSLATOR_COVERAGE_LANGUAGES: TranslationLanguageCoverage[] = SECONDARY_LANGUAGES.map(
-  ({ code, name }) => ({
-    code,
-    name,
-    percentage: TRANSLATOR_PERCENTAGES[code],
-    incompletePageCount: countIncompletePages(TRANSLATOR_COVERAGE_PAGES, (page) =>
-      page.missingLanguages.some((language) => language.code === code),
-    ),
-  }),
-)
+const TRANSLATOR_INCOMPLETE_PAGE_COUNTS = countIncompletePagesByLanguage(TRANSLATOR_COVERAGE_TREE)
+
+export function translatorCoverageLanguages(
+  tree: TranslationTreeEntry[],
+): TranslationLanguageCoverage[] {
+  const incompletePageCounts = countIncompletePagesByLanguage(tree)
+
+  return SECONDARY_LANGUAGES.map(({ code, name }) => {
+    const incompletePageCount = incompletePageCounts[code] ?? 0
+    const missingShare = incompletePageCount / (TRANSLATOR_INCOMPLETE_PAGE_COUNTS[code] ?? 1)
+
+    return {
+      code,
+      name,
+      // Rounded down, as the plugin does, so 100% means complete.
+      percentage: Math.floor(100 - (100 - TRANSLATOR_PERCENTAGES[code]) * missingShare),
+      incompletePageCount,
+    }
+  })
+}
+
+export function translateCoverageTree(
+  tree: TranslationTreeEntry[],
+  pageIds: Set<string>,
+  languageCodes: string[],
+): TranslationTreeEntry[] {
+  return tree.flatMap((entry) => {
+    const children = translateCoverageTree(entry.children ?? [], pageIds, languageCodes)
+    const missingLanguages = pageIds.has(entry.id)
+      ? entry.missingLanguages.filter(({ code }) => !languageCodes.includes(code))
+      : entry.missingLanguages
+
+    if (missingLanguages.length === 0 && children.length === 0) return []
+
+    return [
+      {
+        ...entry,
+        missingLanguages,
+        hasChildren: children.length > 0,
+        incompleteDescendantCount: countIncompletePages(children),
+        isOpen: entry.isOpen && children.length > 0,
+        children: children.length > 0 ? children : null,
+      },
+    ]
+  })
+}
+
+function countIncompletePagesByLanguage(tree: TranslationTreeEntry[]) {
+  const counts: Record<string, number> = {}
+
+  for (const { missingLanguages } of flattenTree(tree)) {
+    for (const { code } of missingLanguages) counts[code] = (counts[code] ?? 0) + 1
+  }
+
+  return counts
+}
+
+function countIncompletePages(tree: TranslationTreeEntry[]) {
+  return flattenTree(tree).filter(({ missingLanguages }) => missingLanguages.length > 0).length
+}
+
+function flattenTree(tree: TranslationTreeEntry[]): TranslationTreeEntry[] {
+  return tree.flatMap((entry) => [entry, ...flattenTree(entry.children ?? [])])
+}
 
 function toTreeEntries(pages: TranslatorCoveragePage[], parentId?: string): TranslationTreeEntry[] {
   return pages.map((page) => {
     const id = parentId ? `${parentId}/${slug(page.label)}` : slug(page.label)
-    const children = page.children ?? []
+    const children = toTreeEntries(page.children ?? [], id)
 
     return {
       id,
@@ -360,28 +415,15 @@ function toTreeEntries(pages: TranslatorCoveragePage[], parentId?: string): Tran
       icon: page.icon,
       link: `/pages/${id.replaceAll('/', '+')}`,
       hasChildren: children.length > 0,
-      incompleteDescendantCount: countIncompletePages(
-        children,
-        (child) => child.missingLanguages.length > 0,
-      ),
+      incompleteDescendantCount: countIncompletePages(children),
       missingLanguages: page.missingLanguages,
       isOpen: page.isOpen ?? false,
       isLoading: false,
-      children: children.length > 0 ? toTreeEntries(children, id) : null,
+      children: children.length > 0 ? children : null,
     }
   })
 }
 
-function countIncompletePages(
-  pages: TranslatorCoveragePage[],
-  isIncomplete: (page: TranslatorCoveragePage) => boolean,
-): number {
-  return pages.reduce(
-    (count, page) =>
-      count + Number(isIncomplete(page)) + countIncompletePages(page.children ?? [], isIncomplete),
-    0,
-  )
-}
 // #endregion
 
 // #region SEO Audit
