@@ -60,7 +60,7 @@ const isWide = computed(() => props.format === 'og')
       <!-- The negative margin aligns the hexagon's ink, not its box, with the frame. -->
       <UIcon
         name="i-tools-favicon"
-        class="size-20 text-primary-400"
+        class="size-20 text-(--social-card-logo-color)"
         :class="isWide ? 'order-2 -mr-[6px]' : 'order-1 -ml-[6px]'"
       />
     </div>
@@ -92,10 +92,12 @@ const isWide = computed(() => props.format === 'og')
 <style>
 .social-card {
   --social-card-wash-color: oklch(from var(--ui-color-primary-700) l calc(c * 0.7) h);
-  /* Less chroma than the title, so the logo stays the one saturated mark. */
+  /* Below the title's chroma, so the tagline recedes behind it. */
   --social-card-tagline-color: oklch(
     from var(--ui-color-primary-200) calc(l * 0.94) calc(c * 0.45) h
   );
+  /* Desaturated toward the wash, so the logo sits in the field rather than standing out beside the near-neutral text. */
+  --social-card-logo-color: oklch(from var(--ui-color-primary-400) l calc(c * 0.6) h);
   /* The ground keeps the product's hue, so the wash fades into a shade of it rather than a neutral black. */
   background: oklch(from var(--ui-color-primary-950) calc(l * 0.62) calc(c * 0.45) h);
 }
