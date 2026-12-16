@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { PanelSeoAuditButtonProps } from '../../types/plugins'
+import type { PanelSeoAuditViewButtonProps } from '../../types/plugins'
 import { ViewButtonBody } from '#kirby-plugin/seo-audit'
 import { translate } from '#panel-mock/translate'
 
-defineProps<PanelSeoAuditButtonProps>()
+defineProps<PanelSeoAuditViewButtonProps>()
 </script>
 
 <template>

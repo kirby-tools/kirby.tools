@@ -10,10 +10,10 @@ const props = defineProps<{
 const emit = defineEmits<(event: 'discard' | 'save') => void>()
 
 const PLUGIN_BUTTON_COMPONENTS: Record<PanelPluginViewButton['plugin'], string> = {
-  copilot: 'PanelCopilotButton',
-  'content-translator': 'PanelContentTranslatorDropdownButton',
-  'seo-audit': 'PanelSeoAuditButton',
-  'deploy-trigger': 'PanelDeployTriggerButton',
+  copilot: 'PanelCopilotViewButton',
+  'content-translator': 'PanelContentTranslatorViewButton',
+  'seo-audit': 'PanelSeoAuditViewButton',
+  'deploy-trigger': 'PanelDeployTriggerViewButton',
 }
 
 const buttons = computed(() =>

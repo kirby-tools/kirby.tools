@@ -1,8 +1,8 @@
 import type {
-  PanelContentTranslatorDropdownButtonProps,
-  PanelCopilotButtonProps,
-  PanelDeployTriggerButtonProps,
-  PanelSeoAuditButtonProps,
+  PanelContentTranslatorViewButtonProps,
+  PanelCopilotViewButtonProps,
+  PanelDeployTriggerViewButtonProps,
+  PanelSeoAuditViewButtonProps,
 } from './plugins'
 
 export type PanelDropdownOption =
@@ -34,12 +34,12 @@ export interface PanelViewButtonProps {
 export type PanelPageStatus = 'draft' | 'unlisted' | 'listed'
 
 export type PanelPluginViewButton =
-  | ({ plugin: 'copilot' } & PanelCopilotButtonProps)
+  | ({ plugin: 'copilot' } & PanelCopilotViewButtonProps)
   | ({
       plugin: 'content-translator'
-    } & PanelContentTranslatorDropdownButtonProps)
-  | ({ plugin: 'seo-audit' } & PanelSeoAuditButtonProps)
-  | ({ plugin: 'deploy-trigger' } & PanelDeployTriggerButtonProps)
+    } & PanelContentTranslatorViewButtonProps)
+  | ({ plugin: 'seo-audit' } & PanelSeoAuditViewButtonProps)
+  | ({ plugin: 'deploy-trigger' } & PanelDeployTriggerViewButtonProps)
 
 // `plugin?: never` keeps Kirby's own button props off a plugin's entry.
 export type PanelViewButton =

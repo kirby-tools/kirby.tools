@@ -3,7 +3,7 @@ import type { Rating } from '#kirby-plugin/seo-audit'
 import type { PanelDropdownOption } from './kirby'
 
 // #region SEO Audit
-export interface PanelSeoAuditButtonProps {
+export interface PanelSeoAuditViewButtonProps {
   rating?: Rating
   isAnalyzing?: boolean
   click?: () => void
@@ -21,7 +21,7 @@ export interface PanelContentTranslatorOptions {
   batch?: boolean
 }
 
-export interface PanelContentTranslatorDropdownButtonProps extends PanelContentTranslatorOptions {
+export interface PanelContentTranslatorViewButtonProps extends PanelContentTranslatorOptions {
   label?: string
   theme?: string
   isTranslating?: boolean
@@ -32,7 +32,7 @@ export interface PanelContentTranslatorDropdownButtonProps extends PanelContentT
 // #endregion
 
 // #region Copilot
-export interface PanelCopilotButtonProps {
+export interface PanelCopilotViewButtonProps {
   label?: string
   icon?: string
   theme?: string
@@ -69,7 +69,7 @@ export interface PanelCopilotComposerSession {
 // #endregion
 
 // #region Deploy Trigger
-export interface PanelDeployTriggerButtonProps {
+export interface PanelDeployTriggerViewButtonProps {
   isDeploying?: boolean
   click?: () => void
 }

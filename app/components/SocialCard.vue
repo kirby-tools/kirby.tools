@@ -149,7 +149,7 @@ const isWide = computed(() => props.format === 'og')
 }
 
 /* Anchored right, so the header's view buttons stay in the frame. */
-.social-card .panel-mock:has(.panel-deploy-trigger-button) {
+.social-card .panel-mock:has(.panel-deploy-trigger-view-button) {
   --social-card-zoom: 1.35;
   zoom: var(--social-card-zoom);
   width: calc(100% * var(--social-card-zoom));
