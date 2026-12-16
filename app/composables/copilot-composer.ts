@@ -1,3 +1,5 @@
+import { translate } from '#panel-mock/translate'
+
 interface CopilotResult<Answer> {
   prompt: string
   answer: Answer
@@ -54,7 +56,7 @@ export function useCopilotComposer<Answer>({
       results.value = [...results.value, result]
       index.value = results.value.length - 1
       pendingResult.value = undefined
-      notify({ text: 'Content generated' })
+      notify({ text: translate('johannschopplich.copilot.notification.success') })
     }
 
     return isComplete
@@ -132,7 +134,11 @@ export function useCopilotComposer<Answer>({
   // The plugin refuses to end a session while it runs.
   function openComposer() {
     if (isRunning.value) {
-      notify({ text: 'Generation already in progress', icon: 'info', theme: 'info' })
+      notify({
+        text: translate('johannschopplich.copilot.notification.running'),
+        icon: 'info',
+        theme: 'info',
+      })
       return
     }
     endSession()

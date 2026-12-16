@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import { translate } from '#panel-mock/translate'
+</script>
+
 <template>
   <PanelMock label="Deutsch">
     <PanelField label="Text" name="text" type="textarea">
@@ -7,6 +11,8 @@
       />
     </PanelField>
 
-    <PanelNotification text="Content translated" />
+    <PanelNotification
+      :text="translate('johannschopplich.content-translator.notification.translated')"
+    />
   </PanelMock>
 </template>

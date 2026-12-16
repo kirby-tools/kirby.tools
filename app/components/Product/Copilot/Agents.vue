@@ -6,6 +6,7 @@
 // Claude's link into the Panel on its own, and the cursor saves there.
 import type { WindowTab } from '~/components/Exhibition/Window.vue'
 import type { ChatStep } from '~/composables/exhibition-chat'
+import { translate } from '#panel-mock/translate'
 
 const props = withDefaults(
   defineProps<{
@@ -94,7 +95,7 @@ function showChange() {
   openNotification({
     icon: 'info',
     theme: 'info',
-    text: 'An agent changed this content, so the view was reloaded.',
+    text: translate('johannschopplich.copilot.agents.reloaded'),
   })
 }
 
