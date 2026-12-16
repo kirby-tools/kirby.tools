@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { isProductId, PRODUCTS } from '#shared/products'
 import { DEFAULT_THEME_COLOR, THEME_COLORS } from '#shared/theme'
-import { createFaviconDataUri } from '~/utils/favicon'
+import { createLogoDataUri } from '~/utils/logo'
 
 const props = withDefaults(
   defineProps<{
@@ -69,7 +69,7 @@ const isLongTitle = computed(() => props.title.length > 60)
       class="relative flex h-full w-full flex-col items-center px-20 pt-[60px] pb-[44px] text-center"
     >
       <div class="flex flex-row items-center gap-3.5">
-        <img :src="createFaviconDataUri(color.tints[400])" width="36" height="36" />
+        <img :src="createLogoDataUri(color.tints[400])" width="36" height="36" />
         <div class="text-[28px] font-semibold" :style="{ color: color.tints[300] }">
           {{ resolvedHeadline }}
         </div>

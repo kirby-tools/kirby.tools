@@ -59,7 +59,7 @@ const isWide = computed(() => props.format === 'og')
       </div>
       <!-- The negative margin aligns the hexagon's ink, not its box, with the frame. -->
       <UIcon
-        name="i-tools-favicon"
+        name="i-tools-logo"
         class="size-20 text-(--social-card-logo-color)"
         :class="isWide ? 'order-2 -mr-[6px]' : 'order-1 -ml-[6px]'"
       />

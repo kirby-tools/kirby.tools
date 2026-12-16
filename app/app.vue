@@ -46,7 +46,7 @@ useHead({
   link: [
     {
       rel: 'icon',
-      href: () => createFaviconDataUri(THEME_COLORS[themeColor.value].hex),
+      href: () => createLogoDataUri(THEME_COLORS[themeColor.value].hex),
       sizes: 'any',
       type: 'image/svg+xml',
     },

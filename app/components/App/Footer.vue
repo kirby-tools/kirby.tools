@@ -82,7 +82,7 @@ Kirby Tools is built on [Kirby](https://getkirby.com) – with gratitude to the 
             class="relative col-span-2 bg-default px-4 py-8 sm:px-6 lg:col-span-1 lg:px-8 lg:py-12"
           >
             <BackgroundRuleCross class="top-0 left-0 max-lg:hidden" />
-            <UIcon name="i-tools-favicon" class="size-10 text-primary" />
+            <UIcon name="i-tools-logo" class="size-10 text-primary" />
             <MDC
               :value="aboutText"
               class="prose dark:prose-invert mt-6 max-w-sm text-sm text-muted [&_p]:leading-relaxed!"

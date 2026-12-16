@@ -107,7 +107,7 @@ function productTileClass(tile?: ProductTile) {
                   class="flex size-10 items-center justify-center"
                   :class="productTileClass(latestPost.productTile)"
                 >
-                  <UIcon :name="latestPost.productTile?.icon ?? 'i-tools-favicon'" class="size-5" />
+                  <UIcon :name="latestPost.productTile?.icon ?? 'i-tools-logo'" class="size-5" />
                   <span v-if="latestPost.productTile" class="sr-only">{{
                     latestPost.productTile.label
                   }}</span>
@@ -141,7 +141,7 @@ function productTileClass(tile?: ProductTile) {
                     class="flex size-7 items-center justify-center"
                     :class="productTileClass(post.productTile)"
                   >
-                    <UIcon :name="post.productTile?.icon ?? 'i-tools-favicon'" class="size-4" />
+                    <UIcon :name="post.productTile?.icon ?? 'i-tools-logo'" class="size-4" />
                     <span v-if="post.productTile" class="sr-only">{{
                       post.productTile.label
                     }}</span>

@@ -137,7 +137,7 @@ const mobileNavigation = computed<ContentNavigationItem[]>(() => {
   <UHeader>
     <template #left>
       <NuxtLink to="/" class="flex items-center gap-2">
-        <UIcon name="i-tools-favicon" class="size-6 text-primary" />
+        <UIcon name="i-tools-logo" class="size-6 text-primary" />
         <span
           class="text-lg font-bold whitespace-nowrap text-default"
           :class="product && 'max-sm:sr-only'"

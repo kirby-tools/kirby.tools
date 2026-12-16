@@ -3,7 +3,7 @@ import type { ProductId } from '#shared/products'
 import { computed } from 'vue'
 import { PRODUCTS } from '#shared/products'
 import { DEFAULT_THEME_COLOR, THEME_COLORS } from '#shared/theme'
-import { createFaviconDataUri } from '~/utils/favicon'
+import { createLogoDataUri } from '~/utils/logo'
 
 const props = defineProps<{
   title: string
@@ -43,7 +43,7 @@ const color = computed(() => THEME_COLORS[product.value.color ?? DEFAULT_THEME_C
     <!-- `relative` lifts the content above the decoration in CSS paint order. -->
     <div class="relative flex h-full w-full flex-col px-[96px] py-[76px]">
       <div class="flex flex-row items-center gap-3">
-        <img :src="createFaviconDataUri(color.tints[400])" width="30" height="30" />
+        <img :src="createLogoDataUri(color.tints[400])" width="30" height="30" />
         <div class="text-[22px] font-semibold" :style="{ color: color.tints[400] }">
           {{ product.name }}
         </div>
