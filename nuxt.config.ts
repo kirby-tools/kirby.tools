@@ -263,7 +263,7 @@ export default defineNuxtConfig({
 
   fonts: {
     families: [
-      { name: 'Inter', weights: [400, 600, 700], global: true },
+      { name: 'Inter', weights: [400, 500, 600, 700], global: true },
       { name: 'JetBrains Mono', weights: [400, 600] },
       // `global` hands the family to the OG image renderer, which reads no stylesheet.
       { name: 'Instrument Serif', weights: [400], global: true },
