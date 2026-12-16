@@ -42,32 +42,29 @@ const isWide = computed(() => props.format === 'og')
     >
       <div
         class="flex min-w-0 flex-col"
-        :class="isWide ? 'order-1 flex-1 gap-[18px]' : 'order-2 gap-[40px]'"
+        :class="isWide ? 'order-1 flex-1 gap-[24px]' : 'order-2 gap-[40px]'"
       >
         <h1
           class="leading-none font-semibold tracking-[-0.02em] text-primary-100 [text-box:trim-both_cap_alphabetic]"
-          :class="isWide ? 'text-[52px]' : 'text-[100px]'"
+          :class="isWide ? 'text-[56px]' : 'text-[100px]'"
         >
           {{ product.name }}
         </h1>
         <p
-          class="leading-tight font-medium text-pretty text-(--social-card-muted-color) [text-box:trim-both_cap_alphabetic]"
-          :class="isWide ? 'max-w-[960px] text-3xl' : 'text-5xl whitespace-pre-line'"
+          class="font-medium text-pretty whitespace-pre-line text-(--social-card-muted-color) [text-box:trim-both_cap_alphabetic]"
+          :class="isWide ? 'text-[32px] leading-[1.15]' : 'text-5xl leading-tight'"
         >
-          {{ product.tagline.join(isWide ? ' ' : '\n') }}
+          {{ product.tagline.join('\n') }}
         </p>
       </div>
       <!-- The negative margins align the hexagon's ink, not its box, with the frame. -->
       <UIcon
         v-if="isWide"
         name="i-tools-logo"
-        class="order-2 -mr-[6px] size-20 text-(--social-card-logo-color)"
+        class="order-2 -mr-[6px] size-20 shrink-0 text-(--social-card-logo-color)"
       />
       <div v-else class="order-1 flex items-center gap-5">
-        <UIcon
-          name="i-tools-logo"
-          class="-ml-[5px] size-16 text-(--social-card-logo-color)"
-        />
+        <UIcon name="i-tools-logo" class="-ml-[5px] size-16 text-(--social-card-logo-color)" />
         <span
           class="text-[44px] leading-none font-semibold text-(--social-card-muted-color) [text-box:trim-both_cap_alphabetic]"
         >
@@ -79,7 +76,7 @@ const isWide = computed(() => props.format === 'og')
     <!-- The frame keeps its height, so a Tagline that wraps takes its room from the header and lifts the title. -->
     <div
       class="flex-none rounded-t-[12px] border-b-0 border-transparent shadow-[0_0_140px] shadow-primary-500/40"
-      :class="isWide ? 'mx-[75px] h-[400px] border-4' : 'mx-[100px] h-[640px] border-6'"
+      :class="isWide ? 'mx-[75px] h-[380px] border-4' : 'mx-[100px] h-[640px] border-6'"
     >
       <!-- Chrome clips each layer on its own and leaves a light seam in the corners; a no-op mask clips the subtree in one pass. -->
       <div
