@@ -27,7 +27,8 @@ const isWide = computed(() => props.format === 'og')
     class="social-card relative isolate flex flex-col overflow-hidden font-sans"
     :style="{ width: `${size.width}px`, height: `${size.height}px` }"
   >
-    <div class="social-card-wash absolute inset-x-0 top-0 -z-10 h-3/4" />
+    <!-- Full height, so the header doesn't darken between the light at the top and the frame. -->
+    <div class="social-card-wash absolute inset-0 -z-10 opacity-60" />
     <div
       class="absolute inset-x-0 top-0 -z-10 h-px bg-linear-to-r from-transparent via-primary-300 to-transparent"
     />
@@ -107,7 +108,7 @@ const isWide = computed(() => props.format === 'og')
   /* Desaturated toward the wash, so the logo sits in the field rather than standing out beside the near-neutral text. */
   --social-card-logo-color: oklch(from var(--ui-color-primary-400) l calc(c * 0.6) h);
   /* The ground keeps the product's hue, so the wash fades into a shade of it rather than a neutral black. */
-  background: oklch(from var(--ui-color-primary-950) calc(l * 0.62) calc(c * 0.45) h);
+  background: oklch(from var(--ui-color-primary-950) calc(l * 0.85) calc(c * 0.6) h);
 }
 
 /* Eased stops, since a linear ramp's kink where it ends reads as an edge. Stops from Andreas Larsen's "Easing Linear Gradients" on CSS-Tricks. */
