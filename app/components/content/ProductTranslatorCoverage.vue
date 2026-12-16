@@ -2,25 +2,20 @@
 import type { TranslationTreeEntry } from '#kirby-plugin/content-translator'
 import { translate } from '#panel-mock/translate'
 
-// A step here is one page in one language, not a whole language as in the Scene.
-const TRANSLATION_DURATION = LANGUAGE_TRANSLATION_DURATION / 2
-
-const reducedMotion = usePreferredReducedMotion()
 const tree = ref(structuredClone(TRANSLATOR_COVERAGE_TREE))
 const { notification, open: openNotification, close: closeNotification } = usePanelNotification()
 
 // The pages of the open dialog, then of the run it starts.
 const selectedItems = shallowRef<TranslationTreeEntry[]>([])
-const selectedLanguageCodes = shallowRef<string[]>([])
 const isDialogOpen = ref(false)
-const isTranslating = ref(false)
-const completedCount = ref(0)
+let selectedLanguageCodes: string[] = []
 
-const { pause: stopTranslation, resume: startTranslation } = useIntervalFn(
-  translateNext,
-  TRANSLATION_DURATION,
-  { immediate: false },
-)
+const { isTranslating, start: startTranslation } = useBatchTranslation({
+  // A step is one page in one language.
+  stepDuration: LANGUAGE_TRANSLATION_DURATION / 2,
+  notify: openNotification,
+  complete: translateSelectedItems,
+})
 
 const languages = computed(() => translatorCoverageLanguages(tree.value))
 
@@ -32,15 +27,6 @@ const dialogLanguages = computed(() => [
     ),
   ),
 ])
-
-const translationCount = computed(() =>
-  selectedItems.value.reduce(
-    (count, item) =>
-      count +
-      item.missingLanguages.filter(({ code }) => selectedLanguageCodes.value.includes(code)).length,
-    0,
-  ),
-)
 
 // The plugin loads a page's children when it opens; the Mock holds them all.
 function toggle(item: TranslationTreeEntry) {
@@ -55,55 +41,24 @@ function openDialog(items: TranslationTreeEntry[]) {
 
 function submit(value: { languages?: string[] }) {
   isDialogOpen.value = false
-  selectedLanguageCodes.value = value.languages ?? []
-  if (translationCount.value === 0) return
-
-  isTranslating.value = true
-
-  if (reducedMotion.value === 'reduce') {
-    // A tick later, so the plugin's coverage sees the run it ends its selection on.
-    nextTick(completeTranslation)
-    return
-  }
-
-  completedCount.value = 0
-  notifyProgress()
-  startTranslation()
-}
-
-function translateNext() {
-  if (completedCount.value < translationCount.value) {
-    completedCount.value++
-    notifyProgress()
-    return
-  }
-
-  completeTranslation()
-}
-
-function notifyProgress() {
-  openNotification({
-    text: translate('johannschopplich.content-translator.notification.batchTranslating', {
-      current: completedCount.value,
-      total: translationCount.value,
-    }),
-    icon: 'loader',
-    theme: 'info',
-  })
+  selectedLanguageCodes = value.languages ?? []
+  startTranslation(
+    selectedItems.value.reduce(
+      (count, item) =>
+        count +
+        item.missingLanguages.filter(({ code }) => selectedLanguageCodes.includes(code)).length,
+      0,
+    ),
+  )
 }
 
 // The plugin reads the coverage again once the run has saved.
-function completeTranslation() {
-  stopTranslation()
-  isTranslating.value = false
+function translateSelectedItems() {
   tree.value = translateCoverageTree(
     tree.value,
     new Set(selectedItems.value.map(({ id }) => id)),
-    selectedLanguageCodes.value,
+    selectedLanguageCodes,
   )
-  openNotification({
-    text: translate('johannschopplich.content-translator.notification.batchTranslated'),
-  })
 }
 </script>
 

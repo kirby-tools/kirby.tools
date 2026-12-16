@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ExhibitionLanguageCode } from '~/utils/exhibition'
+import { translate } from '#panel-mock/translate'
 
 const page = useExhibitionPage()
 const {
@@ -20,11 +21,16 @@ const {
 ])
 const { languageCode } = page
 const reducedMotion = usePreferredReducedMotion()
+let batchLanguageCodes: ExhibitionLanguageCode[] = []
 const {
   isTranslating: isBatchTranslating,
-  translate: translateBatch,
+  start: startBatchTranslation,
   stop: stopBatchTranslation,
-} = useSceneBatchTranslation(page, openNotification)
+} = useBatchTranslation({
+  stepDuration: LANGUAGE_TRANSLATION_DURATION,
+  notify: openNotification,
+  complete: () => page.saveTranslations(batchLanguageCodes),
+})
 const { isPending: isTranslatingContent, start: startContentTranslation } = useTimeoutFn(
   completeContentTranslation,
   LANGUAGE_TRANSLATION_DURATION,
@@ -62,13 +68,20 @@ function openContentDialog() {
 
 function submit(value: { languages?: string[] }) {
   closeDialog()
-  if (isBatchDialog.value) translateBatch(value.languages as ExhibitionLanguageCode[])
+  if (isBatchDialog.value) translateBatch(value.languages ?? [])
   else translateContent()
+}
+
+function translateBatch(languageCodes: string[]) {
+  batchLanguageCodes = EXHIBITION_LANGUAGES.map(({ code }) => code).filter((code) =>
+    languageCodes.includes(code),
+  )
+  startBatchTranslation(batchLanguageCodes.length)
 }
 
 function importContent() {
   page.update(fieldsWithoutTitle(EXHIBITION_DEFAULT_LANGUAGE.code))
-  openNotification({ text: 'Content imported' })
+  openNotification({ text: translate('johannschopplich.content-translator.notification.imported') })
 }
 
 function translateContent() {
@@ -80,7 +93,7 @@ function translateContent() {
   }
 
   openNotification({
-    text: 'Translating content…',
+    text: translate('johannschopplich.content-translator.notification.translating'),
     icon: 'loader',
     theme: 'info',
   })
@@ -91,7 +104,7 @@ function completeContentTranslation() {
   // The plugin writes nothing once the editor has switched the language.
   if (languageCode.value !== targetLanguageCode) {
     openNotification({
-      text: 'You left the view or switched the language before the translation finished. Nothing was changed.',
+      text: translate('johannschopplich.content-translator.error.viewChanged'),
       icon: 'alert',
       theme: 'negative',
     })
@@ -99,7 +112,9 @@ function completeContentTranslation() {
   }
 
   page.update(fieldsWithoutTitle(targetLanguageCode))
-  openNotification({ text: 'Content translated' })
+  openNotification({
+    text: translate('johannschopplich.content-translator.notification.translated'),
+  })
 }
 
 // The plugin leaves the title alone unless its `title` option is set.
