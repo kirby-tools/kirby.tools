@@ -19,7 +19,8 @@ const props = withDefaults(
   },
 )
 
-const BEAM_CLIP_PATH = 'polygon(500px 0, 700px 0, 1120px 600px, 80px 600px)'
+// Wide enough where the headline sits for the longest Product name to stay inside the light.
+const BEAM_CLIP_PATH = 'polygon(410px 0, 790px 0, 1150px 600px, 50px 600px)'
 
 // nuxt-og-image lists the declared props from the script bindings, so a local
 // named like a prop hides that prop from the renderer.
@@ -28,6 +29,8 @@ const product = computed(() =>
 )
 const resolvedHeadline = computed(() => props.headline ?? product.value?.name ?? 'Kirby Tools')
 const color = computed(() => THEME_COLORS[product.value?.color ?? DEFAULT_THEME_COLOR])
+// Past this length the title wraps to a third line at full size and pushes the description into the footer.
+const isLongTitle = computed(() => props.title.length > 60)
 </script>
 
 <template>
@@ -61,27 +64,31 @@ const color = computed(() => THEME_COLORS[product.value?.color ?? DEFAULT_THEME_
       }"
     />
 
-    <!-- `relative` lifts the content above the decoration in CSS paint order. -->
-    <div class="relative flex h-full w-full flex-col items-center px-28 text-center">
-      <!-- The headline labels the title, so it keeps a fixed gap to it and the group centers as one. -->
-      <div class="flex-1" />
-      <div class="mb-[30px] flex flex-row items-center gap-3">
-        <img :src="createFaviconDataUri(color.tints[400])" width="30" height="30" />
-        <div class="text-[22px] font-semibold" :style="{ color: color.tints[300] }">
+    <!-- `relative` lifts the content above the decoration in CSS paint order. The type sizes hold up at the roughly 500px a feed shows the card at. -->
+    <div
+      class="relative flex h-full w-full flex-col items-center px-20 pt-[60px] pb-[44px] text-center"
+    >
+      <div class="flex flex-row items-center gap-3.5">
+        <img :src="createFaviconDataUri(color.tints[400])" width="36" height="36" />
+        <div class="text-[28px] font-semibold" :style="{ color: color.tints[300] }">
           {{ resolvedHeadline }}
         </div>
       </div>
+      <div class="flex-1" />
       <h1
-        class="m-0 font-display text-[92px] leading-none font-normal tracking-[-0.01em] text-balance"
+        class="m-0 font-display leading-none font-normal tracking-[-0.01em] text-balance"
+        :class="isLongTitle ? 'text-[76px]' : 'text-[92px]'"
         :style="{ color: color.tints[100] }"
       >
         {{ title }}
       </h1>
-      <p class="mt-6 line-clamp-2 max-w-[880px] text-[26px] leading-snug text-stone-400">
+      <p
+        class="mt-7 line-clamp-3 max-w-[1000px] text-[34px] leading-snug text-pretty text-stone-300"
+      >
         {{ description }}
       </p>
       <div class="flex-1" />
-      <div class="mb-14 text-xl font-semibold text-stone-500">kirby.tools</div>
+      <div class="text-2xl font-semibold text-stone-500">kirby.tools</div>
     </div>
   </div>
 </template>
