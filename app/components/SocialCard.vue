@@ -105,8 +105,8 @@ const isWide = computed(() => props.format === 'og')
   --social-card-muted-color: oklch(
     from var(--ui-color-primary-200) calc(l * 0.94) calc(c * 0.45) h
   );
-  /* Desaturated toward the wash, so the logo sits in the field rather than standing out beside the near-neutral text. */
-  --social-card-logo-color: oklch(from var(--ui-color-primary-400) l calc(c * 0.6) h);
+  /* Desaturated by a quarter, so the logo carries the product's hue without lighting up as a third color beside the near-neutral text. */
+  --social-card-logo-color: oklch(from var(--ui-color-primary-400) calc(l * 1.02) calc(c * 0.75) h);
   /* The ground keeps the product's hue, so the wash fades into a shade of it rather than a neutral black. */
   background: oklch(from var(--ui-color-primary-950) calc(l * 0.72) calc(c * 0.55) h);
 }
