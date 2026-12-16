@@ -35,6 +35,6 @@ That makes it part of everyday editorial work: check a language, open an incompl
 
 When everything is translated, the tree of pages disappears. The completion rings stay at 100%.
 
-Translation Coverage is available with Content Translator on Kirby 5, and it stays responsive even on sites with thousands of pages. Update to the latest version, open `/panel/languages`, and see what your site still has left to translate.
+Translation Coverage is available with Content Translator on Kirby 5 and later, and it stays responsive even on sites with thousands of pages. Update to the latest version, open `/panel/languages`, and see what your site still has left to translate.
 
 [Learn more about Translation Coverage](/docs/content-translator/panel/translation-coverage)

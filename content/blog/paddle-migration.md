@@ -1,6 +1,6 @@
 ---
 title: Moving to Paddle
-description: Kirby Tools is switching from Lemon Squeezy to Paddle for payment processing. Existing licenses are unaffected.
+description: I'm moving Kirby Tools from Lemon Squeezy to Paddle for payment processing. Existing licenses are unaffected.
 date: "2026-03-10"
 ---
 

@@ -25,9 +25,9 @@ All AI requests now route through a PHP proxy on your server. This means API key
 
 ### Inline Suggestions
 
-This is probably the most visible change. As you type in a writer field, ghost text appears after a brief pause – a suggestion for how your sentence might continue. Press **Tab** to accept, **Escape** to dismiss. You can also trigger suggestions manually with **Cmd+,** (or **Ctrl+,** on Windows/Linux).
+This is probably the most visible change. As you type in a writer field, ghost text appears after a brief pause – a suggestion for how your sentence might continue. Press :kbd{value="tab"} to accept, :kbd{value="escape"} to dismiss. You can also trigger suggestions manually with :kbd{value="meta"} :kbd{value=","} (or :kbd{value="CTRL"} :kbd{value=","} on Windows/Linux).
 
-Inline suggestions use a lightweight completion model optimized for speed, so they feel responsive even on longer documents.
+Inline suggestions use a separate, faster model than the one that generates content.
 
 :product-copilot-suggestions
 
