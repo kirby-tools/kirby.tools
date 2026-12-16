@@ -21,7 +21,7 @@
   },
   "seo-audit": {
     "repository": "https://github.com/kirby-tools/kirby-seo-audit.git",
-    "ref": "0b8378b6d667384acfad906fa948965dc122fe94"
+    "ref": "30fc43fd555866d81aa6614eda6d64e7eda981ac"
   },
   "serp-preview": {
     "repository": "https://github.com/johannschopplich/kirby-serp-preview.git",
