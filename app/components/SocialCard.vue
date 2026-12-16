@@ -85,11 +85,7 @@ const isWide = computed(() => props.format === 'og')
         :class="isWide ? 'rounded-t-[8px]' : 'rounded-t-[6px]'"
       >
         <div class="h-full" :style="{ zoom: isWide ? 1 : 1.4 }">
-          <component
-            :is="EXHIBITION_SCENES[productId]"
-            v-if="isExhibitionProductId(productId)"
-            theme="light"
-          />
+          <component :is="EXHIBITION_SCENES[productId]" v-if="isExhibitionProductId(productId)" />
           <SocialCardCode v-else v-bind="SOCIAL_CARD_CODE[productId]" />
         </div>
         <div class="absolute inset-x-0 bottom-0 h-14 bg-linear-to-b from-transparent to-black/50" />

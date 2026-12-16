@@ -53,7 +53,7 @@ const SEND_DWELL = 350
 
 // Parses the little Markdown a reply here needs: `**bold**`, `` `code` ``,
 // `[text](href)`, and blank-line paragraphs.
-export function parseChatText(source: string): ChatSegment[] {
+function parseChatText(source: string): ChatSegment[] {
   const segments: ChatSegment[] = []
   const pattern = /\*\*(.+?)\*\*|`(.+?)`|\[(.+?)\]\((.+?)\)|\n\n/g
   let last = 0

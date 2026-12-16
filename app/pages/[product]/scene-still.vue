@@ -24,6 +24,6 @@ useSeoMeta({ title: 'Scene Still' })
 <template>
   <!-- About as wide as the Scene in a 4:3 SocialCard. -->
   <div class="scene-still w-[1000px]">
-    <component :is="EXHIBITION_SCENES[productId]" theme="light" />
+    <component :is="EXHIBITION_SCENES[productId]" />
   </div>
 </template>

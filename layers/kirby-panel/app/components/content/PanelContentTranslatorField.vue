@@ -3,15 +3,10 @@ import type { PanelContentTranslatorOptions } from '../../types/plugins'
 import { ActionButtons, FieldBody } from '#kirby-plugin/content-translator'
 import { translate } from '#panel-mock/translate'
 
-const props = withDefaults(
-  defineProps<
-    PanelContentTranslatorOptions & {
-      label?: string
-      isTranslating?: boolean
-    }
-  >(),
-  { import: true, batch: true },
-)
+const props = withDefaults(defineProps<PanelContentTranslatorOptions & { label?: string }>(), {
+  import: true,
+  batch: true,
+})
 
 const resolution = useTranslatorActions(props)
 </script>
@@ -24,7 +19,6 @@ const resolution = useTranslatorActions(props)
   >
     <ActionButtons
       :actions="resolution.groups"
-      :is-translating="isTranslating"
       :info="
         resolution.hasDefaultLanguageInfo
           ? translate('johannschopplich.content-translator.help.defaultLanguageInfo')
