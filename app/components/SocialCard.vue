@@ -52,7 +52,7 @@ const isWide = computed(() => props.format === 'og')
           {{ product.name }}
         </h1>
         <p
-          class="font-medium text-pretty whitespace-pre-line text-(--social-card-muted-color) [text-box:trim-both_cap_alphabetic]"
+          class="font-normal text-pretty whitespace-pre-line text-(--social-card-muted-color) [text-box:trim-both_cap_alphabetic]"
           :class="isWide ? 'text-[32px] leading-[1.15]' : 'text-5xl leading-tight'"
         >
           {{ product.tagline.join('\n') }}
@@ -67,7 +67,7 @@ const isWide = computed(() => props.format === 'og')
       <div v-else class="order-1 flex items-center gap-5">
         <UIcon name="i-tools-logo" class="-ml-[5px] size-16 text-(--social-card-logo-color)" />
         <span
-          class="text-[44px] leading-none font-semibold text-(--social-card-muted-color) [text-box:trim-both_cap_alphabetic]"
+          class="text-[44px] leading-none font-medium text-(--social-card-muted-color) [text-box:trim-both_cap_alphabetic]"
         >
           Kirby Tools
         </span>
