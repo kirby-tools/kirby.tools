@@ -1,5 +1,5 @@
 import type { SocialCardFormat } from '../shared/social-card.ts'
-import { mkdir } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import process from 'node:process'
 import { chromium } from 'playwright-core'
@@ -67,5 +67,16 @@ for (const { id: productId } of PRODUCT_LIST) {
 for (const productId of EXHIBITION_PRODUCT_IDS) {
   await capture(`/${productId}/scene-still`, '.scene-still', `/scene-still/${productId}.png`)
 }
+
+// Mail clients don't render SVG, so the emails load the logo as a PNG, white for their dark ground.
+const logoSvg = await readFile(resolve(import.meta.dirname, '../app/assets/icons/logo.svg'), 'utf8')
+const logoPage = await browser.newPage()
+await logoPage.setContent(logoSvg.replace('stroke="currentColor"', 'stroke="#fff"'))
+await logoPage.locator('svg').screenshot({
+  path: resolve(publicDirectory, 'logo-white-64w.png'),
+  omitBackground: true,
+  style: 'svg { display: block; width: 64px; height: 64px; }',
+})
+console.log('/logo-white-64w.png')
 
 await browser.close()
