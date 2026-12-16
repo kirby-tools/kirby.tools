@@ -90,7 +90,7 @@ function submit() {
 
 <style>
 /* The stage stands in for the portal where the dialog is all there is. */
-.panel-mock .panel-mock-stage:has(> .panel-dialog) {
+.panel-mock .panel-mock-stage:has(> .panel-mock-view > .panel-dialog) {
   background: var(--overlay-color-back);
   display: flex;
   /* Cards crop the stage taller than the dialog, which `stretch` would fill. */

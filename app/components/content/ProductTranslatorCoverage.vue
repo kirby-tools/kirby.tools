@@ -63,7 +63,7 @@ function translateSelectedItems() {
 </script>
 
 <template>
-  <PanelMock label="Languages" :is-dialog-modal="isDialogOpen" @cancel="isDialogOpen = false">
+  <PanelMock label="Languages" @cancel="isDialogOpen = false">
     <PanelContentTranslatorCoverage
       :languages="languages"
       :tree="tree"
@@ -74,11 +74,8 @@ function translateSelectedItems() {
 
     <PanelNotification v-if="notification" v-bind="notification" @click="closeNotification" />
 
-    <!-- The slot is always filled: a slot that comes and goes remounts the
-         plugin's coverage, which holds the selection. -->
-    <template #dialog>
+    <template v-if="isDialogOpen" #dialog>
       <PanelContentTranslatorDialog
-        v-if="isDialogOpen"
         batch
         :languages="dialogLanguages"
         :help="

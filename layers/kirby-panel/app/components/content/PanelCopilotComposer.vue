@@ -348,7 +348,7 @@ function submit() {
 }
 
 /* The stage stands in for the page where the composer is all there is. */
-.panel-mock .panel-mock-stage:has(> .panel-copilot-composer) {
+.panel-mock .panel-mock-stage:has(> .panel-mock-view > .panel-copilot-composer) {
   display: flex;
   /* Cards crop the stage taller than the composer, which `stretch` would fill. */
   align-items: safe center;
@@ -368,12 +368,15 @@ function submit() {
 
 /* The plugin dims the page only under a first prompt, and lighter than Kirby
    dims it under a dialog: as much as under a drawer. */
-.panel-mock :is(.panel-mock-stage, .panel-mock-portal):has(> .panel-copilot-composer) {
+.panel-mock .panel-mock-stage:has(> .panel-mock-view > .panel-copilot-composer),
+.panel-mock .panel-mock-portal:has(> .panel-copilot-composer) {
   --overlay-color-back: var(--overlay-color-back-dimmed);
 }
 
 .panel-mock
-  .panel-mock-stage:has(> .panel-copilot-composer > .k-copilot-composer[data-modal='true']) {
+  .panel-mock-stage:has(
+    > .panel-mock-view > .panel-copilot-composer > .k-copilot-composer[data-modal='true']
+  ) {
   background-image: linear-gradient(var(--overlay-color-back) 0 0);
 }
 

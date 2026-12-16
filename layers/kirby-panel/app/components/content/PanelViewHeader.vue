@@ -72,7 +72,7 @@ function pageStatusButton(status: PanelPageStatus) {
 
 <style>
 /* Kirby pads the header itself, and that padding stands in for the stage's. */
-.panel-mock .panel-mock-stage:has(> .panel-view-header, > .panel-mock-view > .panel-view-header) {
+.panel-mock .panel-mock-stage:has(> .panel-mock-view > .panel-view-header) {
   padding-top: 0;
 }
 </style>

@@ -60,25 +60,24 @@ function cancelFromKeyboard(event: KeyboardEvent) {
       <div class="panel-mock-stage" :class="isFramed && 'h-full'">
         <!-- Kirby's overlay is a `<dialog>` opened with `showModal()`, so the
              platform inerts the view behind it. Nothing here is in the top
-             layer. -->
-        <template v-if="$slots.dialog">
-          <div class="panel-mock-view" :inert="isDialogModal">
-            <slot />
-          </div>
+             layer. The view keeps its wrapper without a dialog, so one that
+             opens or closes leaves the view mounted. -->
+        <div class="panel-mock-view" :inert="!!$slots.dialog && isDialogModal">
+          <slot />
+        </div>
 
-          <!-- Kirby's dialog takes focus as it opens, so Escape cancels it.
-               A Mock's dialog takes it only when the reader opens it, and
-               answers Escape once the reader is in it. -->
-          <div
-            class="panel-mock-portal"
-            :data-modal="isDialogModal"
-            @mousedown.self="cancelFromBackdrop"
-            @keydown.esc="cancelFromKeyboard"
-          >
-            <slot name="dialog" />
-          </div>
-        </template>
-        <slot v-else />
+        <!-- Kirby's dialog takes focus as it opens, so Escape cancels it.
+             A Mock's dialog takes it only when the reader opens it, and
+             answers Escape once the reader is in it. -->
+        <div
+          v-if="$slots.dialog"
+          class="panel-mock-portal"
+          :data-modal="isDialogModal"
+          @mousedown.self="cancelFromBackdrop"
+          @keydown.esc="cancelFromKeyboard"
+        >
+          <slot name="dialog" />
+        </div>
       </div>
 
       <slot name="sidebar" />
@@ -114,8 +113,8 @@ function cancelFromKeyboard(event: KeyboardEvent) {
   color-scheme: light;
 }
 
-/* `display: contents` drops the box, not the node: the stage's `:has(> …)`
-   rules stop at the wrapper, so nothing behind a dialog can be styled by one. */
+/* `display: contents` drops the box, not the node: a rule about what the stage
+   holds names the wrapper, `:has(> .panel-mock-view > …)`. */
 .panel-mock .panel-mock-view {
   display: contents;
 }

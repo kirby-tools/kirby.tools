@@ -41,7 +41,7 @@ A rule earns a block when it
 
 Scope it under `.panel-mock`: Kirby's own selectors are rewritten to that prefix, and the rule should reach nothing outside a Mock. Keep the component's hook class (`.panel-dialog`) on the element so sibling components can target it.
 
-A Mock renders into the Stage, `.panel-mock-stage`. A rule about what the Panel would supply around a component reaches it from the Mock's own block: `.panel-mock .panel-mock-stage:has(> .panel-dialog)`. A container query names `panel-stage`: Kirby's dialogs are containers too, and an unnamed query measures whichever is nearest.
+A Mock renders into the Stage, `.panel-mock-stage`. A rule about what the Panel would supply around a component reaches it from the Mock's own block: `.panel-mock .panel-mock-stage:has(> .panel-mock-view > .panel-dialog)` – the view sits in a wrapper without a box, `.panel-mock-view`, and a dialog over it in `.panel-mock-portal`. A container query names `panel-stage`: Kirby's dialogs are containers too, and an unnamed query measures whichever is nearest.
 
 A block that departs from Kirby or the plugin names what that side does and why the Mock differs, the way `PanelLivePreviewField.vue` does: the Panel always shows the plugin's frame, empty until the first render, and a Mock that stages the header alone would carry an empty frame below it.
 
