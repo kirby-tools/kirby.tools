@@ -76,7 +76,7 @@ const fields = computed(() =>
         t: translate,
       })
     : createTranslationDialogFields({
-        help: cascadeHelp.value,
+        help: props.help ?? cascadeHelp.value,
         strategyField: strategyField.value,
       }),
 )
