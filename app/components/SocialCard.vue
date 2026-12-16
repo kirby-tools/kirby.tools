@@ -51,18 +51,29 @@ const isWide = computed(() => props.format === 'og')
           {{ product.name }}
         </h1>
         <p
-          class="leading-tight font-medium text-pretty text-(--social-card-tagline-color) [text-box:trim-both_cap_alphabetic]"
+          class="leading-tight font-medium text-pretty text-(--social-card-muted-color) [text-box:trim-both_cap_alphabetic]"
           :class="isWide ? 'max-w-[960px] text-3xl' : 'text-5xl whitespace-pre-line'"
         >
           {{ product.tagline.join(isWide ? ' ' : '\n') }}
         </p>
       </div>
-      <!-- The negative margin aligns the hexagon's ink, not its box, with the frame. -->
+      <!-- The negative margins align the hexagon's ink, not its box, with the frame. -->
       <UIcon
+        v-if="isWide"
         name="i-tools-logo"
-        class="size-20 text-(--social-card-logo-color)"
-        :class="isWide ? 'order-2 -mr-[6px]' : 'order-1 -ml-[6px]'"
+        class="order-2 -mr-[6px] size-20 text-(--social-card-logo-color)"
       />
+      <div v-else class="order-1 flex items-center gap-5">
+        <UIcon
+          name="i-tools-logo"
+          class="-ml-[5px] size-16 text-(--social-card-logo-color)"
+        />
+        <span
+          class="text-[44px] leading-none font-semibold text-(--social-card-muted-color) [text-box:trim-both_cap_alphabetic]"
+        >
+          Kirby Tools
+        </span>
+      </div>
     </div>
 
     <!-- The frame keeps its height, so a Tagline that wraps takes its room from the header and lifts the title. -->
@@ -92,8 +103,8 @@ const isWide = computed(() => props.format === 'og')
 <style>
 .social-card {
   --social-card-wash-color: oklch(from var(--ui-color-primary-700) l calc(c * 0.7) h);
-  /* Below the title's chroma, so the tagline recedes behind it. */
-  --social-card-tagline-color: oklch(
+  /* Below the title's chroma, so it recedes behind the title. */
+  --social-card-muted-color: oklch(
     from var(--ui-color-primary-200) calc(l * 0.94) calc(c * 0.45) h
   );
   /* Desaturated toward the wash, so the logo sits in the field rather than standing out beside the near-neutral text. */
