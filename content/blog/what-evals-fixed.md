@@ -65,8 +65,9 @@ On Kirby 5, Content Translator v3.20 and Copilot v3.16 bring the same changes, a
 
 There's nothing to set up. If you've set your own system prompt, it stays as it is, and the model gets the field names and locales as well. Your AI provider bills slightly more input per translation, for the field names and a slightly longer prompt.
 
-Two things are worth a look after the update:
+Three things are worth a look after the update:
 
+- **Labels you've already translated.** The update doesn't touch existing translations. If AI translated your buttons and other short labels, read through them once.
 - **Formal or informal.** English doesn't show how formal a text is, so from English, Content Translator now writes "Sie" in German, "vous" in French, and "tú" in Spanish. If your site says "du", [copy the default prompt and change its address line](/docs/content-translator/providers/ai-translation#formal-or-informal-address).
 - **Regional variants.** If your site is written for Switzerland or Brazil, check that the `locale` of the language says so.
 
