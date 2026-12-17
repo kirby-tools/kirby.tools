@@ -1,11 +1,11 @@
 {
   "content-translator": {
     "repository": "https://github.com/kirby-tools/kirby-content-translator.git",
-    "ref": "680718e226de4cbd9c11e44095efaee674aeb44b"
+    "ref": "62a218efca558cac2997967ac0dd858ab706ee61"
   },
   "copilot": {
     "repository": "https://github.com/kirby-tools/kirby-copilot.git",
-    "ref": "3fd2c4819d6d66f830d74036ac0e46aa79477476"
+    "ref": "dbb215186cb0588328e2caafff623870e09c6ce0"
   },
   "deploy-trigger": {
     "repository": "https://github.com/johannschopplich/kirby-deploy-trigger.git",
