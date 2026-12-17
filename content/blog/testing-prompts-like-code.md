@@ -96,7 +96,7 @@ There's a limit in the grading, too: the reviewer was Claude Opus, so it also gr
 
 ## What Changes for You
 
-The translation part comes with Content Translator v4.4, the rest with Copilot v4.3.2 – there's nothing to set up. Your AI provider bills slightly more input per translation, for the field names and a prompt that is 50 words longer. On Kirby 5, Content Translator v3.20 and Copilot v3.16 bring the same changes, and Copilot defaults to Claude Sonnet 5.5 there, as it already does on Kirby 6.
+The translation part comes with Content Translator v4.4, the rest with Copilot v4.4 – there's nothing to set up. Your AI provider bills slightly more input per translation, for the field names and a prompt that is 50 words longer. On Kirby 5, Content Translator v3.20 and Copilot v3.16 bring the same changes, and Copilot defaults to Claude Sonnet 5.5 there, as it already does on Kirby 6.
 
 One thing to look at after the update: English doesn't show how formal a text is, so from English, Content Translator now writes "Sie" in German, "vous" in French, and "tú" in Spanish. If your site says "du", [change one line of the prompt](/docs/content-translator/providers/ai-translation#formal-or-informal-address). And if your language has a regional variant, check that its `locale` says so.
 
