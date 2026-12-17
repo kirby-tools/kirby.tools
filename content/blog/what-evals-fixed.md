@@ -1,6 +1,6 @@
 ---
-title: What 11,000 Eval Runs Taught Me
-description: Nobody had told the AI it was translating a button. How testing my prompts made Content Translator and Copilot better, and what I learned.
+title: What 11,000 Eval Runs Fixed
+description: Nobody had told the AI it was translating a button. Now Content Translator and Copilot pass on what Kirby knows about your fields.
 date: "2026-12-17"
 ---
 
@@ -39,6 +39,10 @@ Copilot fills fields, and there the model saw less than an editor does. If a sel
 
 Before, every model got something wrong in more than a quarter of my test runs. With those facts in the request, GPT and Claude Opus filled every field correctly in all of them, and Gemini and Claude Sonnet in almost all. Mistral still slips in about one of ten.
 
+## Facts Did More Than Rules
+
+Only the form of address needed a new instruction. The labels, the region, and the Copilot fields got better once the model knew what an editor sees in the Panel. If you write a [system prompt](/docs/copilot/configuration/system-prompt) of your own, I'd start there, too: tell the model about your site before you tell it what to do.
+
 ## Two Ideas That Backfired
 
 Not everything I tried was an improvement. When I first added the missing facts to the prompt, Claude Sonnet's answer often couldn't be read on difficult pages, and the whole page stayed untranslated. The facts weren't to blame: I had asked for all translations as one list, and Claude sometimes closed that list wrongly.
@@ -47,15 +51,17 @@ The released version could lose a page the same way, only less often. Now the mo
 
 The other idea was to cut a sentence that looked redundant. Every tool that lets an [agent](/docs/copilot/agents) publish or delete says "Call it only when the user asks". In a test round without it, Claude Opus sometimes published a page it had only been asked to change. So the sentence stays.
 
-## What I Learned
+## Where the Numbers Stop
 
-- **Facts did more than rules.** Only the form of address needed a new instruction. The labels, the region, and the Copilot fields got better once the model knew what an editor sees in the Panel. If you write a [system prompt](/docs/copilot/configuration/system-prompt) of your own, I'd start there, too.
-- **Keep some pages aside.** On the pages I worked on, traps and all, the translations got a lot better. On ordinary pages I only tried at the end, the old prompt already did well: only Gemini clearly improved, and the rest could be chance. Without those pages, I'd be promising you far more here.
-- **An eval doesn't replace a look at the result.** In the real Panel, I ran into a Copilot bug no eval had shown: a follow-up on blocks sometimes failed. And the reviewer was Claude Opus, which also graded its own translations. It finds a wrong word, but it doesn't know your site the way a native speaker on your team does.
+On the pages I worked on, traps and all, the translations got a lot better. On ordinary pages I only tried at the end, the old prompt already did well: only Gemini clearly improved, and the rest could be chance. Without those pages, I'd be promising you far more here.
 
-## What Changes for You
+The evals missed things, too. In the real Panel, I ran into a Copilot bug none of them had shown: a follow-up on blocks sometimes failed. And the reviewer was Claude Opus, which also graded its own translations. It finds a wrong word, but it doesn't know your site the way a native speaker on your team does.
 
-The translation part comes with [Content Translator v4.4](/content-translator/changelog), the rest, with a fix for that follow-up bug, with [Copilot v4.4](/copilot/changelog). On Kirby 5, Content Translator v3.20 and Copilot v3.16 bring the same changes, and Copilot moves to the newer default models and the higher reasoning effort that Kirby 6 sites already have.
+## "Book" Is Now "Buchen"
+
+With [Content Translator v4.4](/content-translator/changelog), a short label is translated to fit its field, a Swiss page is written for Swiss readers, and your site keeps one form of address. With [Copilot v4.4](/copilot/changelog), the model knows the options, link types, and formatting each field accepts, and follow-ups on blocks no longer fail over that bug.
+
+On Kirby 5, Content Translator v3.20 and Copilot v3.16 bring the same changes, and Copilot moves to the newer default models and the higher reasoning effort that Kirby 6 sites already have.
 
 There's nothing to set up. If you've set your own system prompt, it stays as it is, and the model gets the field names and locales as well. Your AI provider bills slightly more input per translation, for the field names and a slightly longer prompt.
 
