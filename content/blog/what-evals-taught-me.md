@@ -1,6 +1,6 @@
 ---
-title: I Tested My Prompts Like Code
-description: "Short labels translated right, fields filled with values they accept: what 11,000 test runs changed in Content Translator and Copilot."
+title: What 11,000 Eval Runs Taught Me
+description: Nobody had told the AI it was translating a button. How testing my prompts made Content Translator and Copilot better, and what I learned.
 date: "2026-12-17"
 ---
 
@@ -47,11 +47,15 @@ The released version could lose a page the same way, only less often. Now the mo
 
 The other idea was to cut a sentence that looked redundant. Every tool that lets an [agent](/docs/copilot/agents) publish or delete says "Call it only when the user asks". In a test round without it, Claude Opus sometimes published a page it had only been asked to change. So the sentence stays.
 
-## What You'll Notice
+## What I Learned
 
-On pages full of ambiguous labels, the translations got a lot better. On the ordinary pages I had kept aside until the end, the old prompt already did well: only Gemini clearly improved, and the rest could be chance. The reviewer was Claude Opus, so it also graded its own translations. It's good at finding a wrong word, and no replacement for a native speaker who knows your site.
+- **Facts did more than rules.** Only the form of address needed a new instruction. The labels, the region, and the Copilot fields got better once the model knew what an editor sees in the Panel. If you write a [system prompt](/docs/copilot/configuration/system-prompt) of your own, I'd start there, too.
+- **Keep some pages aside.** On the pages I worked on, traps and all, the translations got a lot better. On ordinary pages I only tried at the end, the old prompt already did well: only Gemini clearly improved, and the rest could be chance. Without those pages, I'd be promising you far more here.
+- **An eval doesn't replace a look at the result.** In the real Panel, I ran into a Copilot bug no eval had shown: a follow-up on blocks sometimes failed. And the reviewer was Claude Opus, which also graded its own translations. It finds a wrong word, but it doesn't know your site the way a native speaker on your team does.
 
-The translation part comes with Content Translator v4.4, the rest with Copilot v4.4. On Kirby 5, Content Translator v3.20 and Copilot v3.16 bring the same changes, and Copilot moves to the newer default models and the higher reasoning effort that Kirby 6 sites already have.
+## What Changes for You
+
+The translation part comes with [Content Translator v4.4](/content-translator/changelog), the rest, with a fix for that follow-up bug, with [Copilot v4.4](/copilot/changelog). On Kirby 5, Content Translator v3.20 and Copilot v3.16 bring the same changes, and Copilot moves to the newer default models and the higher reasoning effort that Kirby 6 sites already have.
 
 There's nothing to set up. If you've set your own system prompt, it stays as it is, and the model gets the field names and locales as well. Your AI provider bills slightly more input per translation, for the field names and a slightly longer prompt.
 
