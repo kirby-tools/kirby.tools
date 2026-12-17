@@ -1,6 +1,6 @@
 ---
 title: What 11,000 Eval Runs Fixed
-description: Nobody had told the AI it was translating a button. Now Content Translator and Copilot pass on what Kirby knows about your fields.
+description: "The AI has less to guess: Content Translator now tells it which field a text comes from, and Copilot what each field accepts."
 date: "2026-12-17"
 ---
 
@@ -35,9 +35,9 @@ And nothing told it how to address the reader, so Claude Sonnet mixed "du" and "
 
 ## Copilot Had to Guess, Too
 
-Copilot fills fields, and there the model saw less than an editor does. If a select field stores "Dark" as `a7`, it only saw `a7`, and it almost always picked the wrong option. Nobody told it that a color field wants hex, or which headings a writer field allows.
+Copilot fills fields, and there the model saw less than an editor does. If a select field stores "Dark" as `a7`, it only saw `a7`, and it almost always picked the wrong option. Copilot didn't tell it which color format a field wants, or which headings a writer field allows.
 
-Before, every model got something wrong in more than a quarter of my test runs. With those facts in the request, GPT and Claude Opus filled every field correctly in all of them, and Gemini and Claude Sonnet in almost all. Mistral still slips in about one of ten.
+Before, every model got something wrong in more than a quarter of my test runs. With those facts in the request, GPT and Claude Opus filled every field correctly in all of them, and Gemini and Claude Sonnet in almost all. Mistral still slips up in about one run in ten.
 
 ## Facts Did More Than Rules
 
@@ -47,7 +47,7 @@ Only the form of address needed a new instruction. The labels, the region, and t
 
 Not everything I tried was an improvement. When I first added the missing facts to the prompt, Claude Sonnet's answer often couldn't be read on difficult pages, and the whole page stayed untranslated. The facts weren't to blame: I had asked for all translations as one list, and Claude sometimes closed that list wrongly.
 
-The released version could lose a page the same way, only less often. Now the model returns each text under a name of its own, and in the final tests no page was lost.
+The version before this one could leave a page untranslated the same way, only less often. Now the model returns each text under a name of its own, and in the final tests no page stayed untranslated.
 
 The other idea was to cut a sentence that looked redundant. Every tool that lets an [agent](/docs/copilot/agents) publish or delete says "Call it only when the user asks". In a test round without it, Claude Opus sometimes published a page it had only been asked to change. So the sentence stays.
 
@@ -59,7 +59,7 @@ The evals missed things, too. In the real Panel, I ran into a Copilot bug none o
 
 ## "Book" Is Now "Buchen"
 
-With [Content Translator v4.4](/content-translator/changelog), a short label is translated to fit its field, a Swiss page is written for Swiss readers, and your site keeps one form of address. With [Copilot v4.4](/copilot/changelog), the model knows the options, link types, and formatting each field accepts, and follow-ups on blocks no longer fail over that bug.
+With [Content Translator v4.4](/content-translator/changelog), the AI model knows which field a short label belongs to, which region a page is for, and which form of address to use. With [Copilot v4.4](/copilot/changelog), the model knows the options, link types, and formatting each field accepts, and follow-ups on blocks no longer fail because of that bug.
 
 On Kirby 5, Content Translator v3.20 and Copilot v3.16 bring the same changes, and Copilot moves to the newer default models and the higher reasoning effort that Kirby 6 sites already have.
 
