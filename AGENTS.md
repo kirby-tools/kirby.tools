@@ -21,3 +21,4 @@ pnpm kirby-panel:fetch   # after changing kirby.json or plugins.json
 - `layers/kirby-panel/kirby` is a checkout of Kirby's source, pinned by `kirby.json`, and Kirby's license forbids redistributing it.
 - The plugin repositories sit next to this one as `../kirby-<ProductId>`.
 - `KIRBY_PANEL_LOCAL_PLUGINS=<ProductId>,…` compiles the sibling checkout instead of the `plugins.json` pin; its `index.css` is only as current as its last build.
+- A `plugins.json` pin between releases pairs that commit's `src/panel` with the last release's `index.css`.
