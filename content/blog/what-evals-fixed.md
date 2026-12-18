@@ -4,9 +4,9 @@ description: "The AI has less to guess: Content Translator now tells it which fi
 date: "2026-12-17"
 ---
 
-One of my test pages has a button labeled "Book". Content Translator sent it to the AI for a German translation, and "Buch" came back: the thing you read, on a button that should take a booking. GPT, Gemini, and both Claude models I tried made that mistake every single time.
+One of my test pages has a button labeled "Book". Content Translator sent it to the AI for a German translation, and "Buch" came back: the thing you read, on a button that should take a booking. GPT, Gemini, and both Claude models I tried made that mistake every time.
 
-Reading my prompt, I'd never have noticed. So I started testing the prompts of Content Translator and Copilot the way I test code, and around 11,000 runs later, both plugins tell the model a good deal more than they used to.
+Reading my prompt, I'd never have noticed. So I started testing the prompts of Content Translator and Copilot the way I test code, and around 11,000 runs later, both plugins tell the model more than they used to.
 
 ## How You Test a Prompt
 
@@ -18,7 +18,7 @@ Claude Code built the evals and ran them, for about $220 on the Claude models al
 
 ## The Model Never Saw the Field Name
 
-"Book" wasn't the only label that went wrong. These four did in every German run, with GPT, Gemini, and Claude alike:
+These four labels went wrong in every German run, with GPT, Gemini, and Claude alike:
 
 | Field            | English | Before | Now      |
 | ---------------- | ------- | ------ | -------- |
@@ -29,7 +29,7 @@ Claude Code built the evals and ran them, for about $220 on the Claude models al
 
 Content Translator sent the text and left out where it came from. Now each text travels with the name of its field, and "Book" in `cta.button` is an action.
 
-The region was missing, too. The request said "Deutsch" and kept `de_CH` to itself, so Swiss pages got an "ß" no Swiss reader uses. Now the model gets the language's locale as well.
+The region was missing, too. The request said only "Deutsch", so Swiss pages got an "ß" no Swiss reader uses. Now the model gets the language's locale as well, such as `de_CH`.
 
 And nothing told it how to address the reader, so Claude Sonnet mixed "du" and "Sie" within one small site. The new prompt settles on one form.
 
@@ -45,17 +45,19 @@ Only the form of address needed a new instruction. The labels, the region, and t
 
 ## Two Ideas That Backfired
 
-Not everything I tried was an improvement. When I first added the missing facts to the prompt, Claude Sonnet's answer often couldn't be read on difficult pages, and the whole page stayed untranslated. The facts weren't to blame: I had asked for all translations as one list, and Claude sometimes closed that list wrongly.
+When I first added the missing facts to the prompt, Claude Sonnet's answer often couldn't be read on difficult pages, and the whole page stayed untranslated. The facts weren't to blame: I had asked for all translations as one list, and Claude sometimes closed that list wrongly.
 
 The version before this one could leave a page untranslated the same way, only less often. Now the model returns each text under a name of its own, and in the final tests no page stayed untranslated.
 
-The other idea was to cut a sentence that looked redundant. Every tool that lets an [agent](/docs/copilot/agents) publish or delete says "Call it only when the user asks". In a test round without it, Claude Opus sometimes published a page it had only been asked to change. So the sentence stays.
+The other idea was to cut a sentence that looked redundant. Every tool that lets an [agent](/docs/copilot/agents) publish or delete says "Call it only when the user asks". In a test round without it, Claude Opus sometimes published a page it had only been asked to change, so the sentence stays.
 
 ## Where the Numbers Stop
 
-On the pages I worked on, traps and all, the translations got a lot better. On ordinary pages I only tried at the end, the old prompt already did well: only Gemini clearly improved, and the rest could be chance. Without those pages, I'd be promising you far more here.
+On the pages I worked on, traps and all, the translations got a lot better. On ordinary pages I only tried at the end, the old prompt already did well: only Gemini clearly improved, and the rest could be chance.
 
-The evals missed things, too. In the real Panel, I ran into a Copilot bug none of them had shown: a follow-up on blocks sometimes failed. And the reviewer was Claude Opus, which also graded its own translations. It finds a wrong word, but it doesn't know your site the way a native speaker on your team does.
+In the real Panel, I ran into a Copilot bug no eval had shown: a follow-up on blocks sometimes failed. And the reviewer was Claude Opus, which also graded its own translations. It finds a wrong word, but it doesn't know your site the way a native speaker on your team does.
+
+The goal was a base that works with GPT, Gemini, and Claude alike. A slip that only one model makes once in a while didn't get a rule of its own, so the odd one remains.
 
 ## "Book" Is Now "Buchen"
 
