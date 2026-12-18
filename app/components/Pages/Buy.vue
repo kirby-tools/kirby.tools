@@ -5,17 +5,30 @@ const props = defineProps<{
   page: BuyCollectionItem
 }>()
 
+const route = useRoute()
 const licenseHolder = ref('')
+const upgradeDiscountCode = ref<string>()
 const { openCheckout: openPaddleCheckout } = usePaddleCheckout()
 
 function openCheckout() {
   return openPaddleCheckout({
     items: [{ priceId: props.page.plan.paddlePriceId, quantity: 1 }],
+    discountCode: upgradeDiscountCode.value,
     customData: {
       licenseHolder: licenseHolder.value || undefined,
     },
   })
 }
+
+// The Hub links an upgrade here. The page is prerendered without a query, so it is read on the client.
+onMounted(() => {
+  const { discount, holder } = route.query
+  if (typeof discount !== 'string' || !discount) return
+
+  upgradeDiscountCode.value = discount
+  if (typeof holder === 'string') licenseHolder.value = holder
+  openCheckout()
+})
 
 const [DefinePricingPlanTemplate, ReusePricingPlanTemplate] = createReusableTemplate()
 </script>
@@ -44,6 +57,9 @@ const [DefinePricingPlanTemplate, ReusePricingPlanTemplate] = createReusableTemp
       </template>
 
       <template #terms>
+        <template v-if="upgradeDiscountCode">
+          Your upgrade discount <code>{{ upgradeDiscountCode }}</code> is applied at checkout.
+        </template>
         By buying, you accept the
         <NuxtLink to="/license" class="text-highlighted underline">license agreement</NuxtLink>.
       </template>
