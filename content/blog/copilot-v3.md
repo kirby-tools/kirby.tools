@@ -1,6 +1,6 @@
 ---
 title: Your Quiet Co-Writer
-description: Inline suggestions, prompt templates, and API keys that never leave your server – Copilot v3 is a free upgrade for every license.
+description: Inline suggestions, prompt templates, and API keys that never leave your server – Copilot v3 is a free upgrade for every v2 license.
 date: "2026-01-01"
 product: copilot
 ---
@@ -15,7 +15,7 @@ That changed over the course of 2025. AI stopped being a novelty and started bec
 
 Kirby Copilot v3 is what the plugin was always meant to be: a quiet co-writer, right where content is created. It sits in the background until you need it, then gets out of the way when you don't.
 
-v3 is a **free upgrade for all existing users**. If you have a license, you already have access.
+v3 is a **free upgrade**: a license that covers v2 covers v3 too. An older license upgrades at a [discount](/license-compatibility#upgrade-discount).
 
 ## What's New
 
