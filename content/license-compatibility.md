@@ -18,6 +18,17 @@ A newer generation covers every plugin version an older one does. Updates within
 View your licenses, check your generation, and get upgrade discounts.
 ::
 
+## Plugin Versions per Generation
+
+| Plugin                   | Gen 1 | Gen 2 | Gen 3 |
+| ------------------------ | ----- | ----- | ----- |
+| Kirby Copilot            | v1    | v1–v3 | v1–v4 |
+| Kirby SEO Audit          | v1    | v1–v3 | v1–v4 |
+| Kirby Content Translator | v2    | v2–v3 | v2–v4 |
+| Kirby Live Preview       | v1    | v1–v2 | v1–v3 |
+
+A major released within a generation is part of it.
+
 ## Plugin Versions per Kirby Version
 
 Every commercial Kirby Tools plugin has one major for Kirby 6, and it runs on Kirby 6 only. The earlier majors run on Kirby 4, Kirby 5, or both:
@@ -28,8 +39,6 @@ Every commercial Kirby Tools plugin has one major for Kirby 6, and it runs on Ki
 | Kirby SEO Audit          | v1, v2, v3      | v2, v3          | v4              |
 | Kirby Content Translator | v2, v3          | v3              | v4              |
 | Kirby Live Preview       | v1, v2          | v2              | v3              |
-
-A major released within a generation is part of it: a Generation 2 license covers Copilot v3, SEO Audit v3, and Content Translator v3.
 
 ## Upgrade Discount
 
