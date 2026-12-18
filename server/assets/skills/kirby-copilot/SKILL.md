@@ -75,9 +75,9 @@ buttons:
 
 ## Generating Blocks and Layouts
 
-A view button or Copilot field writing to a `blocks` or `layout` field generates whole blocks from the site's own block blueprints. `excludedBlocks` in `config.php` keeps content-less custom blocks out everywhere, for connected agents too. `copilot: false` on a blueprint field keeps that one field out, at any depth, and a generated block holds the field's single-value `default`: put it on design fields such as spacing and animations. A `description` key on a custom block blueprint is all the AI model learns about the block beyond its name, and what a connected agent picks a type by. Generated content is appended to the field; only a Copilot field with `insertMode: replace` overwrites it. A block that holds a `blocks` field of its own is generated with its inner blocks, at any depth.
+A view button or Copilot field writing to a `blocks` or `layout` field generates whole blocks from the site's own block blueprints. `excludedBlocks` in `config.php` keeps content-less custom blocks out everywhere, for connected agents too. `copilot: false` at the top of a block blueprint does the same from the blueprint, which suits a theme or plugin that ships its blocks. `copilot: false` on a blueprint field keeps that one field out, at any depth, and a generated block holds the field's single-value `default`: put it on design fields such as spacing and animations. It is no access control: an agent still reads a nested field's stored value inside its parent's. A `description` key on a custom block blueprint is all the AI model learns about the block beyond its name, and what a connected agent picks a type by. Generated content is appended to the field; only a Copilot field with `insertMode: replace` overwrites it.
 
-<https://kirby.tools/docs/copilot/advanced/blocks-and-layouts.md>
+<https://kirby.tools/docs/copilot/advanced/blocks-and-layouts.md> and <https://kirby.tools/docs/copilot/configuration/local.md>
 
 ## Driving Generation From PHP
 
@@ -122,7 +122,7 @@ With `debug` on, the exception names the option. An unknown `provider` fails eit
 
 **Blocks come back malformed** – generate fewer blocks per prompt and set `logLevel: 'debug'` to see the prompts that were sent in the browser console. Through a gateway, confirm it translates `json_schema` at all.
 
-**The fields are more than a model generates in one run** – Gemini and Claude refuse a schema past their size limits: `The fields are more than Google Gemini generates in one run.` Select fewer fields, allow fewer block types (`fieldsets`, `excludedBlocks`), or put `copilot: false` on design fields.
+**A generation with many fields fails** – `The fields are more than Google Gemini generates in one run.`, or the same for Anthropic Claude. Pick fewer fields, allow fewer block types (`fieldsets`, `excludedBlocks`, `copilot: false` on a block blueprint), or put `copilot: false` on design fields.
 
 **Inline suggestions never appear** – in order: a writer field with its own `marks` lists `copilot-suggestions`, `completion` is not `false`, and behind a gateway `completionModel` is set.
 
