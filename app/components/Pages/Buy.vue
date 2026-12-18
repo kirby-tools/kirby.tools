@@ -7,13 +7,13 @@ const props = defineProps<{
 
 const route = useRoute()
 const licenseHolder = ref('')
-const upgradeDiscountCode = ref<string>()
+let upgradeDiscountCode: string | undefined
 const { openCheckout: openPaddleCheckout } = usePaddleCheckout()
 
 function openCheckout() {
   return openPaddleCheckout({
     items: [{ priceId: props.page.plan.paddlePriceId, quantity: 1 }],
-    discountCode: upgradeDiscountCode.value,
+    discountCode: upgradeDiscountCode,
     customData: {
       licenseHolder: licenseHolder.value || undefined,
     },
@@ -25,7 +25,7 @@ onMounted(() => {
   const { discount, holder } = route.query
   if (typeof discount !== 'string' || !discount) return
 
-  upgradeDiscountCode.value = discount
+  upgradeDiscountCode = discount
   if (typeof holder === 'string') licenseHolder.value = holder
   openCheckout()
 })
@@ -57,9 +57,6 @@ const [DefinePricingPlanTemplate, ReusePricingPlanTemplate] = createReusableTemp
       </template>
 
       <template #terms>
-        <template v-if="upgradeDiscountCode">
-          Your upgrade discount <code>{{ upgradeDiscountCode }}</code> is applied at checkout.
-        </template>
         By buying, you accept the
         <NuxtLink to="/license" class="text-highlighted underline">license agreement</NuxtLink>.
       </template>
