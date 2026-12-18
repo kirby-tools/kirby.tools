@@ -50,7 +50,7 @@ A blueprint key that takes a list of names – `marks`, `buttons`, `fields` – 
 
 ## Changelog
 
-A website changelog entry is for the editor or developer who upgrades, and it earns its place through value to them: a feature they can use, a fix for something that failed or went wrong, or a change they have to act on. Polish – an autofocused input, a reworded label, a click saved – stays in the GitHub release notes, which changelogithub writes from the commits.
+A website changelog entry is for the editor or developer who upgrades, and it earns its place through value to them: a feature they can use, a fix for something that failed or went wrong, or a change they have to act on. Polish – an autofocused input, a reworded label, a click saved, a missing space – stays in the GitHub release notes, which changelogithub writes from the commits.
 
 An entry is a short bold label to scan by ("Hosting compatibility", "A translation stays on its page"), then as few sentences as say it, four at most. A feature entry names the capability and assumes the Kirby concept behind it. A release may open with a headline `::tip`, which stays even where it overlaps the first feature.
 
