@@ -1,6 +1,6 @@
 ---
 title: License & Plugin Compatibility
-description: Which plugin versions each license generation covers, which Kirby versions they run on, the upgrade discount, and the Composer constraints behind a license key.
+description: Which plugin versions each license generation covers, which Kirby versions they run on, the upgrade discount, and the format of a license key.
 navigation.icon: i-ri-key-2-line
 ---
 
@@ -27,7 +27,7 @@ View your licenses, check your generation, and get upgrade discounts.
 | Kirby Content Translator | v2    | v2–v3 | v2–v4 |
 | Kirby Live Preview       | v1    | v1–v2 | v1–v3 |
 
-A major released within a generation is part of it.
+A major released within a generation is part of it. On a major newer than your license covers, the Panel shows **License upgrade available**; on an older one, **License does not cover this plugin version**.
 
 ## Plugin Versions per Kirby Version
 
@@ -54,21 +54,6 @@ An update is a minor or patch release of a major your license covers – bug fix
 
 An upgrade moves to a major your generation doesn't cover, usually the one for a new Kirby version. It buys a license of the current generation, at the upgrade discount for an older one.
 
-## Technical Reference
-
-### License Key Format
+## License Key Format
 
 License keys follow the format `KT{generation}-{hash}-{hash}`: the digit after `KT` is the generation, so `KT3-xxxxx-xxxxx` is a Generation 3 key.
-
-### Version Constraints
-
-A license key activates a plugin version only if the version matches its generation's constraint. On a major newer than the constraint, the Panel shows **License upgrade available**, on any other version **License does not cover this plugin version**.
-
-| Plugin                   | Gen 1 Constraint | Gen 2 Constraint     | Gen 3 Constraint             |
-| ------------------------ | ---------------- | -------------------- | ---------------------------- |
-| Kirby Content Translator | `^2`             | `^2 \|\| ^3`         | `^2 \|\| ^3 \|\| ^4`         |
-| Kirby Copilot            | `^1`             | `^1 \|\| ^2 \|\| ^3` | `^1 \|\| ^2 \|\| ^3 \|\| ^4` |
-| Kirby SEO Audit          | `^1`             | `^1 \|\| ^2 \|\| ^3` | `^1 \|\| ^2 \|\| ^3 \|\| ^4` |
-| Kirby Live Preview       | `^1`             | `^1 \|\| ^2`         | `^1 \|\| ^2 \|\| ^3`         |
-
-Generation 3 adds each plugin's Kirby 6 major to the versions Generation 2 covers.
