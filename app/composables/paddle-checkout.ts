@@ -13,8 +13,8 @@ export function usePaddleCheckout() {
     toast.add({
       // A repeated failure pulses the one toast.
       id: 'checkout-failure',
-      title: 'The checkout could not be opened',
-      description: 'I have been notified. Get in touch if it keeps failing.',
+      title: 'Checkout failed',
+      description: 'I have been notified. Please get in touch if it keeps failing.',
       color: 'error',
       duration: 0,
       actions: [{ label: 'Get in touch', to: '/contact' }],
