@@ -46,6 +46,8 @@ export function usePaddleCheckout() {
       const paddleInstance = await paddlePromise
       if (!paddleInstance) throw new Error('Paddle.js not available')
 
+      let isCheckoutLoaded = false
+
       paddleInstance.Update({
         eventCallback(event) {
           if (import.meta.dev) {
@@ -53,7 +55,12 @@ export function usePaddleCheckout() {
             console.log('Paddle event:', event)
           }
 
-          if (event.name === CheckoutEventNames.CHECKOUT_ERROR) {
+          if (event.name === CheckoutEventNames.CHECKOUT_LOADED) {
+            isCheckoutLoaded = true
+          }
+
+          // A loaded checkout shows the buyer its own errors, like a mistyped email.
+          if (event.name === CheckoutEventNames.CHECKOUT_ERROR && !isCheckoutLoaded) {
             paddleInstance.Checkout.close()
             reportFailure(event)
           }
