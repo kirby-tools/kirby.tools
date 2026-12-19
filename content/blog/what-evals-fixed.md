@@ -1,12 +1,12 @@
 ---
-title: What 11,000 Eval Runs Fixed
+title: What 12,000 Eval Runs Fixed
 description: "The AI has less to guess: Content Translator now tells it which field a text comes from, and Copilot what each field accepts."
-date: "2026-12-17"
+date: "2026-12-19"
 ---
 
 One of my test pages has a button labeled "Book". Content Translator sent it to the AI for a German translation, and "Buch" came back: the thing you read, on a button that should take a booking. GPT, Gemini, and both Claude models I tried made that mistake every time.
 
-Reading my prompt, I'd never have noticed. So I started testing the prompts of Content Translator and Copilot the way I test code, and around 11,000 runs later, both plugins tell the model more than they used to.
+Reading my prompt, I'd never have noticed. So I started testing the prompts of Content Translator and Copilot the way I test code, and around 12,000 runs later, both plugins tell the model more than they used to.
 
 ## How You Test a Prompt
 
@@ -14,7 +14,7 @@ Code gives the same result twice, so one test run is enough. A model doesn't, so
 
 My tasks looked like real work: translate this page, fill these fields, publish this draft. Some pages I filled with traps, such as one ambiguous label after another. Code checked that every HTML tag and URL was still there, and a second model reviewed the wording without knowing whether the old or the new prompt had written it.
 
-Claude Code built the evals and ran them, for about $220 on the Claude models alone. Most of what they turned up had the same cause: the model was missing facts that Kirby had all along.
+The tasks ran on GPT, Gemini, Claude, and Mistral models. Most of what the evals turned up had the same cause: the model was missing facts that Kirby had all along.
 
 ## The Model Never Saw the Field Name
 
@@ -33,6 +33,8 @@ The region was missing, too. The request said only "Deutsch", so Swiss pages got
 
 And nothing told it how to address the reader, so Claude Sonnet mixed "du" and "Sie" within one small site. The new prompt settles on one form.
 
+Sometimes the model's answer couldn't be read, and the whole page stayed untranslated. Now the model returns each text under a name of its own, and in the final tests no page stayed untranslated.
+
 ## Copilot Had to Guess, Too
 
 Copilot fills fields, and there the model saw less than an editor does. If a select field stores "Dark" as `a7`, it only saw `a7`, and it almost always picked the wrong option. Copilot didn't tell it which color format a field wants, or which headings a writer field allows.
@@ -43,19 +45,17 @@ Before, every model got something wrong in more than a quarter of my test runs. 
 
 Only the form of address needed a new instruction. The labels, the region, and the Copilot fields got better once the model knew what an editor sees in the Panel. If you write a [system prompt](/docs/copilot/configuration/system-prompt) of your own, I'd start there, too: tell the model about your site before you tell it what to do.
 
-## Two Ideas That Backfired
+## One Sentence Had to Stay
 
-When I first added the missing facts to the prompt, Claude Sonnet's answer often couldn't be read on difficult pages, and the whole page stayed untranslated. The facts weren't to blame: I had asked for all translations as one list, and Claude sometimes closed that list wrongly.
-
-The version before this one could leave a page untranslated the same way, only less often. Now the model returns each text under a name of its own, and in the final tests no page stayed untranslated.
-
-The other idea was to cut a sentence that looked redundant. Every tool that lets an [agent](/docs/copilot/agents) publish or delete says "Call it only when the user asks". In a test round without it, Claude Opus sometimes published a page it had only been asked to change, so the sentence stays.
+Every tool that lets an [agent](/docs/copilot/agents) publish or delete says "Call it only when the user asks". It looked redundant, so I ran a test round without it, and Claude Opus sometimes published a page it had only been asked to change.
 
 ## Where the Numbers Stop
 
 On the pages I worked on, traps and all, the translations got a lot better. On ordinary pages I only tried at the end, the old prompt already did well: only Gemini clearly improved, and the rest could be chance.
 
-In the real Panel, I ran into a Copilot bug no eval had shown: a follow-up on blocks sometimes failed. And the reviewer was Claude Opus, which also graded its own translations. It finds a wrong word, but it doesn't know your site the way a native speaker on your team does.
+In the real Panel, I ran into a Copilot bug no eval had shown: a follow-up on blocks sometimes failed. A theme with 41 block types showed what my test site with four couldn't: each time an agent read a page, Copilot sent it the fields of all 41 block types, used on the page or not. Since [Copilot v4.6](/copilot/changelog), an agent on such a site gets each type with its description and asks for the fields of the ones it writes. On my own test page with 38 block types, the agent gets about a sixth as much text and still solves every task, with Claude, GPT, and Gemini.
+
+The model that reviewed the wording was Claude Opus, which also graded its own translations. It finds a wrong word, but it doesn't know your site the way a native speaker on your team does.
 
 The goal was a base that works with GPT, Gemini, and Claude alike. A slip that only one model makes once in a while didn't get a rule of its own, so the odd one remains.
 
