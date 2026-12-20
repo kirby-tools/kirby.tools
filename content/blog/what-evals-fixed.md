@@ -1,18 +1,18 @@
 ---
 title: What 12,000 Eval Runs Fixed
-description: "The AI has less to guess: Content Translator now tells it which field a text comes from, and Copilot what each field accepts."
+description: "Less guessing for the AI model: Content Translator now tells it which field a text comes from, and Copilot what each field accepts."
 date: "2026-12-19"
 ---
 
-One of my test pages has a button labeled "Book". Content Translator sent it to the AI for a German translation, and "Buch" came back: the thing you read, on a button that should take a booking. GPT, Gemini, and both Claude models I tried made that mistake every time.
+One of my test pages for building the plugins has a button labeled "Book". Content Translator sent it to the AI model for a German translation, and "Buch" came back. The thing you read, on a button that should actually take a booking. GPT, Gemini, and both Claude models I tried made that mistake every time.
 
-Reading my prompt, I'd never have noticed. So I started testing the prompts of Content Translator and Copilot the way I test code, and around 12,000 runs later, both plugins tell the model more than they used to.
+Reading my prompt, I'd never have noticed. So I started testing the prompts of Content Translator and Copilot, and around 12,000 runs later, both plugins tell the model more than they used to.
 
 ## How You Test a Prompt
 
-Code gives the same result twice, so one test run is enough. A model doesn't, so you give it the same task several times and count how often it goes right. That's called an eval.
+Executing code is deterministic: it always returns the same result. A model doesn't, so you give it the same task several times and count how often it goes right. That's called an eval.
 
-My tasks looked like real work: translate this page, fill these fields, publish this draft. Some pages I filled with traps, such as one ambiguous label after another. Code checked that every HTML tag and URL was still there, and a second model reviewed the wording without knowing whether the old or the new prompt had written it.
+I set up my tasks to look like real work: translate this page, fill these fields, publish this draft. Some pages I filled with traps, such as one ambiguous label after another. Code checked that every HTML tag and URL was still there, and a second model reviewed the wording without knowing whether it came from the old or the new prompt.
 
 The tasks ran on GPT, Gemini, Claude, and Mistral models. Most of what the evals turned up had the same cause: the model was missing facts that Kirby had all along.
 
@@ -27,19 +27,19 @@ These four labels went wrong in every German run, with GPT, Gemini, and Claude a
 | `product.weight` | Light   | Licht  | Leicht   |
 | `board.role`     | Chair   | Stuhl  | Vorsitz  |
 
-Content Translator sent the text and left out where it came from. Now each text travels with the name of its field, and "Book" in `cta.button` is an action.
+Content Translator only sent the text, not the field it belongs to. Now it sends the field name with each text, so the model knows that "Book" in `cta.button` is an action.
 
-The region was missing, too. The request said only "Deutsch", so Swiss pages got an "ß" no Swiss reader uses. Now the model gets the language's locale as well, such as `de_CH`.
+The region was missing, too. The prompt only said "Deutsch", so Swiss pages got an "ß" no Swiss reader uses. Now the model gets the language's locale as well, such as `de_CH`.
 
-And nothing told it how to address the reader, so Claude Sonnet mixed "du" and "Sie" within one small site. The new prompt settles on one form.
+And nothing told the model how to address the reader, so Claude Sonnet mixed "du" and "Sie" within one site. The new prompt says which form to use.
 
-Sometimes the model's answer couldn't be read, and the whole page stayed untranslated. Now the model returns each text under a name of its own, and in the final tests no page stayed untranslated.
+Sometimes Claude returned invalid JSON, and the whole page stayed untranslated. Now the model returns one key per text instead of a list, and in the final tests no page stayed untranslated.
 
-## Copilot Had to Guess, Too
+## Copilot Left the Model Guessing, Too
 
-Copilot fills fields, and there the model saw less than an editor does. If a select field stores "Dark" as `a7`, it only saw `a7`, and it almost always picked the wrong option. Copilot didn't tell it which color format a field wants, or which headings a writer field allows.
+Copilot gave the model less information than an editor sees in the Panel. If a select field stores "Dark" as `a7`, the model only got `a7` and almost always picked the wrong option. Copilot also didn't tell it which color format a field expects, or which headings a writer field allows.
 
-Before, every model got something wrong in more than a quarter of my test runs. With those facts in the request, GPT and Claude Opus filled every field correctly in all of them, and Gemini and Claude Sonnet in almost all. Mistral still slips up in about one run in ten.
+Before, every model got something wrong in more than a quarter of my test runs. With those facts in the request, GPT and Claude Opus filled every field correctly in all of them, and Gemini and Claude Sonnet in almost all. Mistral still gets a field wrong in about one run in ten.
 
 ## Facts Did More Than Rules
 
@@ -47,17 +47,19 @@ Only the form of address needed a new instruction. The labels, the region, and t
 
 ## One Sentence Had to Stay
 
-Every tool that lets an [agent](/docs/copilot/agents) publish or delete says "Call it only when the user asks". It looked redundant, so I ran a test round without it, and Claude Opus sometimes published a page it had only been asked to change.
+The description of every tool that lets an [agent](/docs/copilot/agents) publish or delete says "Call it only when the user asks". It looked redundant, so I ran a test round without it, and Claude Opus sometimes published a page it had only been asked to change.
 
-## Where the Numbers Stop
+## What the Evals Don't Show
 
-On the pages I worked on, traps and all, the translations got a lot better. On ordinary pages I only tried at the end, the old prompt already did well: only Gemini clearly improved, and the rest could be chance.
+On the pages I used to write the new prompt, traps and all, the translations got a lot better. On ordinary pages that I only tested at the end, the old prompt already did well: only Gemini clearly improved, and the rest could be chance.
 
-In the real Panel, I ran into a Copilot bug no eval had shown: a follow-up on blocks sometimes failed. A theme with 41 block types showed what my test site with four couldn't: each time an agent read a page, Copilot sent it the fields of all 41 block types, used on the page or not. Since [Copilot v4.6](/copilot/changelog), an agent on such a site gets each type with its description and asks for the fields of the ones it writes. On my own test page with 38 block types, the agent gets about a sixth as much text and still solves every task, with Claude, GPT, and Gemini.
+In the real Panel, I ran into a Copilot bug no eval had shown: a follow-up on blocks sometimes failed, because Copilot sent the model its last answer with IDs the schema doesn't allow.
+
+A theme with 41 block types showed something else that my test site with four couldn't: each time an agent read a page, Copilot sent it the fields of all 41 block types, used on the page or not. Since [Copilot v4.6](/copilot/changelog), an agent on such a site gets each type with its description and asks for the fields of the ones it writes. On my own test page with 38 block types, the agent gets about a sixth as much text and still solves every task, with Claude, GPT, and Gemini.
 
 The model that reviewed the wording was Claude Opus, which also graded its own translations. It finds a wrong word, but it doesn't know your site the way a native speaker on your team does.
 
-The goal was a base that works with GPT, Gemini, and Claude alike. A slip that only one model makes once in a while didn't get a rule of its own, so the odd one remains.
+The goal was default prompts that work with GPT, Gemini, and Claude alike. A mistake that only one model makes once in a while didn't get a rule of its own, so some of those still happen.
 
 ## "Book" Is Now "Buchen"
 
