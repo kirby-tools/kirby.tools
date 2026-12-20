@@ -69,20 +69,18 @@ sections:
           content: |
             // Run: kirby translate-blog
 
-            use JohannSchopplich\ContentTranslator\Translation\Strategies\CopilotAIStrategy;
             use Kirby\CLI\CLI;
 
             return [
-                'description' => 'Translate all blog posts to German with Kirby Copilot',
+                'description' => 'Translate all blog posts to German',
                 'command' => static function (CLI $cli): void {
                     $kirby = $cli->kirby();
                     $source = $kirby->defaultLanguage()->code();
-                    $strategy = new CopilotAIStrategy();
 
                     foreach (page('blog')->children() as $post) {
                         $translator = $post->translator();
                         $translator->copyContent('de', $source);
-                        $translator->translateContent('de', 'de', $source, $strategy);
+                        $translator->translateContent('de', 'de', $source);
                         $translator->translateTitle('de', 'de', $source);
                         $cli->out('✓ ' . $post->title());
                     }
