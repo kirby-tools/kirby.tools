@@ -93,7 +93,7 @@ A view button or Copilot field writing to a `blocks` or `layout` field generates
 
 ## Connecting Agents
 
-`'agents' => true` under `johannschopplich.copilot` lets Panel users connect any agent that logs in to remote MCP servers with OAuth to the MCP URL, by default `https://<site>/api/copilot/mcp`. The agent logs in through the Panel, works as that Kirby user within their role, and brings its own model, so it needs no provider. Keep a role out with `copilot-agents: false` under `permissions.access` in its blueprint.
+`'agents' => true` under `johannschopplich.copilot` lets Panel users connect an agent to the MCP URL, by default `https://<site>/api/copilot/mcp`, if the agent can log in to remote MCP servers with OAuth. The agent logs in through the Panel, works as that Kirby user within their role, and brings its own model, so it needs no provider. Keep a role out with `copilot-agents: false` under `permissions.access` in its blueprint.
 
 ```bash
 claude mcp add --transport http kirby https://example.com/api/copilot/mcp
