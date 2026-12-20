@@ -107,7 +107,7 @@ sections:
             return [
                 'routes' => [
                     [
-                        'pattern' => 'api/login',
+                        'pattern' => 'login',
                         'method' => 'POST',
                         'action' => Api::createHandler(
                             Middlewares::hasBearerToken(),
