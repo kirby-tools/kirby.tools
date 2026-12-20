@@ -24,7 +24,7 @@ sections:
       - id: batch-translation
         name: Batch Translation
         title: Pick languages and strategy in one dialog
-        description: 'In the default language, tick the target languages and choose DeepL or, with the Kirby Copilot plugin installed, AI. Every eligible field comes with it, nested or not.'
+        description: 'In the default language, tick the target languages and choose DeepL or, with the Kirby Copilot plugin installed, AI. Every eligible field is translated, nested or not.'
         to: /docs/content-translator/configuration/local#batch
         wide: true
       - id: kirbytags
