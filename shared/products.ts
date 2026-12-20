@@ -9,7 +9,7 @@ export interface Product {
   label: string
   description: string
   /**
-   * Each entry is one line of the SocialCard's 4:3 format. The Plugin's
+   * Each entry is one line of the SocialCard. The Plugin's
    * `composer.json` description, its subtitle on plugins.getkirby.com and,
    * after an emoji, its GitHub About repeat it verbatim, the entries joined by
    * a space.
