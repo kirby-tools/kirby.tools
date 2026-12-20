@@ -23,7 +23,7 @@ sections:
         description: Switch the endpoint to bearer mode and one token from config.php guards it.
         icon: i-ri-shield-keyhole-line
       - title: Response Caching
-        description: Cached per query and language once the pages cache is on; one header bypasses it.
+        description: One header bypasses the cache.
         icon: i-ri-speed-line
     links:
       - label: KQL Reference

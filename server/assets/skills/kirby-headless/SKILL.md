@@ -19,7 +19,7 @@ return [
 
 `globalRoutes` is the fork in the road. Left off, Kirby routes as usual and the plugin only adds its endpoints. Turned on, a catch-all serves **every** page as JSON and Kirby stops rendering HTML – which is what a decoupled site wants and what a hybrid site must avoid.
 
-CORS is Kirby's own since 5.2.0, under the top-level `cors` key. `'cors' => true` alone sends no `Access-Control-Allow-Headers`, so the browser stops a request carrying `Authorization`, `X-Language`, or `Content-Type: application/json` at preflight; `'allowHeaders' => true` fixes it.
+CORS is Kirby's own, under the top-level `cors` key. `'cors' => true` alone sends no `Access-Control-Allow-Headers`, so the browser stops a request carrying `Authorization`, `X-Language`, or `Content-Type: application/json` at preflight; `'allowHeaders' => true` fixes it.
 
 <https://kirby.tools/docs/headless/configuration/cors.md>
 
