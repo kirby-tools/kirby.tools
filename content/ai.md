@@ -40,6 +40,6 @@ Install them with the [`skills`](https://skills.sh) CLI:
 npx skills add https://kirby.tools
 ```
 
-It writes them into whichever agent your project uses.
+It installs them for whichever agent your project uses.
 
 Each skill links back to the Markdown pages it summarizes, so an agent can read the full reference when the summary runs out. The index lives at [`/.well-known/agent-skills/index.json`](https://kirby.tools/.well-known/agent-skills/index.json) if you would rather wire it up yourself.

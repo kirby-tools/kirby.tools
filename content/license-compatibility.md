@@ -52,7 +52,7 @@ Upgrading to Kirby 6 – the PHP versions, the license, and the blueprint change
 
 An update is a minor or patch release of a major your license covers – bug fixes, security patches, and new features. `composer update` installs it at no cost.
 
-An upgrade moves to a major your generation doesn't cover, usually the one for a new Kirby version. It buys a license of the current generation, at the upgrade discount for an older one.
+An upgrade moves to a major your generation doesn't cover, usually the one for a new Kirby version. You buy a license of the current generation, at the upgrade discount if you hold an older one.
 
 ## License Key Format
 

@@ -4,7 +4,7 @@ description: Moving a Kirby Tools site to Kirby 6 – the PHP and license you ne
 navigation.icon: i-ri-arrow-up-circle-line
 ---
 
-Kirby 6 ships a new Panel, and every plugin with a Panel part has a new major for it: Kirby Copilot v4, Kirby Content Translator v4, Kirby SEO Audit v4, and Kirby Live Preview v3. Kirby SERP Preview v2, Kirby Minimap v2, and Kirby Deploy Trigger v2 are free and follow the same rules. Each major runs on Kirby 6 only. Your current versions keep working on the Kirby 4 or 5 site they run on. The last major before Kirby 6 of each plugin gets security and critical fixes for six months after Kirby 6's release.
+Kirby 6 ships a new Panel, and every plugin with a Panel part has a new major for it: Kirby Copilot v4, Kirby Content Translator v4, Kirby SEO Audit v4, and Kirby Live Preview v3. Kirby SERP Preview v2, Kirby Minimap v2, and Kirby Deploy Trigger v2 are free and follow the same rules. Each major runs on Kirby 6 only. Your current versions keep working on the Kirby 4 or 5 site they run on. Each plugin's last major before Kirby 6 gets security and critical fixes for six months after Kirby 6's release.
 
 ## Before You Upgrade
 
@@ -25,7 +25,7 @@ Kirby 6 keeps `sections:` for its own section types – `fields`, `files`, `info
 
 Sections and fields share one namespace on Kirby 6, and upper and lower case count as the same name. If a field already has the entry's name, Kirby shows a box saying the field already exists – rename one of them.
 
-A `fields` section wrapper can stay, since Kirby 6 unwraps it into its fields. At the top of a blueprint, though, `fields:` next to `sections:` only defines fields and renders none of them, without an error box – while a `pages`, `files`, `info`, or `stats` section stays, put the moved entry in a tab or column, where fields and sections mix. SERP Preview and the meta fields it reads become one map:
+A `fields` section wrapper can stay, since Kirby 6 unwraps it into its fields. At the top of a blueprint, though, `fields:` next to `sections:` only defines fields and renders none of them, without an error box – as long as the blueprint keeps a `pages`, `files`, `info`, or `stats` section, put the moved entry in a tab or column, where fields and sections mix. SERP Preview and the meta fields it reads become one map:
 
 ```yaml [site/blueprints/pages/default.yml]
 fields:
