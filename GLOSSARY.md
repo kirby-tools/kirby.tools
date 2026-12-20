@@ -25,7 +25,7 @@ The option namespace a Plugin reads from Kirby's `config.php`, e.g. `johannschop
 _Avoid_: Namespace, option prefix
 
 **ThemeColor**:
-One of the named color ramps the site is drawn in. One is the site's own; a Product may carry one of the others, alone or shared with the Products it forms a family with, and everything themed after that Product takes the color from it. Every path resolves to a ThemeColor, so a Product is distinguished by carrying one, not by being themed.
+One of the named color ramps the site is drawn in. One is the site's own; a Product may carry one of the others, alone or shared with the Products it forms a family with, and everything themed after that Product takes the color from the Product. Every path resolves to a ThemeColor, so a Product is distinguished by carrying one, not by being themed.
 _Avoid_: Color slot, brand color, palette, hex code
 
 **Mock**:
@@ -52,11 +52,11 @@ A Stage the page gives less room than the Mock renders into, showing the top of 
 _Avoid_: Clip, cutoff, truncation, fold
 
 **Exhibition**:
-The one fictional site every Scene depicts and other Mocks and SocialCards may borrow from: an art venue's site, edited in a Panel with several of the Plugins installed. A Product is in the Exhibition when its Plugin adds to the site's page for a photography exhibition in the Panel; a Plugin with nothing to add there may still serve the page without joining.
+The one fictional site every Scene depicts and other Mocks and SocialCards may borrow from: an art venue's site, edited in a Panel with several of the Plugins installed. A Product is in the Exhibition when its Plugin adds, in the Panel, to the site's page for a photography exhibition; a Plugin with nothing to add there may still serve the page without joining.
 _Avoid_: Demo site, sample content, fixture
 
 **Scene**:
-The Interactive Mock of the Exhibition's page for a photography exhibition, one for each Product in the Exhibition. The page is the same in every Scene; the Scenes differ in what each Plugin adds to it – a section, a sidebar, a view button, a dialog over the view.
+The Interactive Mock of the Exhibition's page for a photography exhibition, one for each Product in the Exhibition. The Scenes differ in what each Plugin adds to the page – a section, a sidebar, a view button, a dialog over the view.
 _Avoid_: Demo, variant
 
 **Showcase**:
