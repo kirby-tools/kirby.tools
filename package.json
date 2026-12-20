@@ -44,7 +44,7 @@
     "@vueuse/nuxt": "^15.1.0",
     "eslint": "^10.17.0",
     "h3": "^1.15.11",
-    "kirby-types": "^2.1.0",
+    "kirby-types": "^2.1.1",
     "kirbyuse": "^2.0.0",
     "logo-soup": "^0.3.1",
     "minimark": "^1.0.0",
