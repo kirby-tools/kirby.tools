@@ -76,7 +76,7 @@ sections:
     slot: code
     orientation: horizontal
     reverse: true
-    description: Call AI providers from CLI commands, hooks, or custom workflows. The same Client that powers the Panel is available to your code.
+    description: Call AI providers from CLI commands, hooks, or custom workflows. The PHP Client uses the providers and API keys you configured for the Panel.
     features:
       - title: Hooks & CLI
         description: Generate content on save or in batch from the command line.
@@ -103,6 +103,7 @@ sections:
             return [
                 'description' => 'Generate missing meta descriptions for blog posts',
                 'command' => static function (CLI $cli): void {
+                    $cli->kirby()->impersonate('kirby');
                     $client = Client::instance();
 
                     foreach (page('blog')->children() as $post) {
