@@ -3,7 +3,7 @@ description: 'Kirby CMS plugins for editors and developers: AI generation, agent
 navigation: false
 hero:
   headline:
-    label: 'New: Copilot Agents'
+    label: Copilot Agents
     to: /blog/agents-prepare-editors-publish
     icon: i-ri-plug-line
     color: neutral

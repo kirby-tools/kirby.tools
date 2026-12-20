@@ -23,8 +23,6 @@ return [
 
 `provider` names the active one of `openai`, `anthropic`, `google`, or `mistral`. `providers` holds credentials for each. Every provider takes `model` for generation and `completionModel` for inline suggestions. Both have per-provider defaults, so omit them unless the project needs specific versions. `reasoningEffort` (default `medium`) is the one setting that trades speed for depth.
 
-**Recommend Google Gemini when the project generates blocks or layouts.** OpenAI's models cap the nesting depth of structured output, which large layout schemas exceed. Gemini handles nested schemas most reliably.
-
 <https://kirby.tools/docs/copilot/configuration/global.md>
 
 ## Gateways and OpenAI-Compatible Endpoints
@@ -35,10 +33,9 @@ Any endpoint that speaks the OpenAI shape is `provider: 'openai'` with a custom 
 | --------------------------------------------- | ------ |
 | Direct OpenAI, Vercel AI Gateway, OpenRouter  | –      |
 | Cloudflare AI Gateway `…/openai`              | –      |
-| Cloudflare AI Gateway `…/compat`              | `chat` |
 | Self-hosted: llama.cpp, vLLM, LiteLLM default | `chat` |
 
-**Set `completionModel` explicitly whenever the `model` carries a foreign prefix** such as `google-ai-studio/…`. Copilot derives a completion model only from a prefix that matches the provider. Without one, inline suggestions fail while everything else works.
+**Set `completionModel` explicitly whenever the `model` carries a foreign prefix** such as `google/…`. Copilot derives a completion model only from a prefix that matches the provider. Without one, inline suggestions fail while everything else works.
 
 Structured output and `reasoningEffort` only reach a non-OpenAI model as far as the gateway translates them. For full control over Anthropic or Google models, configure that provider directly.
 
