@@ -4,13 +4,13 @@ description: Which plugin versions each license generation covers, which Kirby v
 navigation.icon: i-ri-key-2-line
 ---
 
-Every Kirby Tools license belongs to a generation, set by the date you bought it. The generation decides which plugin versions the license covers, and with them the Kirby versions you can run:
+Every Kirby Tools license belongs to a generation, set by the date you bought it. The generation decides which plugin versions the license covers, and with them the Kirby versions you can run. A license you buy today is Generation 3, which covers every plugin version on this page.
 
 | Generation | Purchased                        | Kirby Versions |
 | ---------- | -------------------------------- | -------------- |
-| Gen 1      | Before December 1, 2024          | Kirby 4        |
-| Gen 2      | December 1, 2024 – July 31, 2026 | Kirby 4 & 5    |
 | Gen 3      | From August 1, 2026              | Kirby 4–6      |
+| Gen 2      | December 1, 2024 – July 31, 2026 | Kirby 4 & 5    |
+| Gen 1      | Before December 1, 2024          | Kirby 4        |
 
 A newer generation covers every plugin version an older one does. Updates within the versions your license covers are free. A Generation 1 or Generation 2 license upgrades to Generation 3 at a [discount](#upgrade-discount).
 
@@ -18,27 +18,17 @@ A newer generation covers every plugin version an older one does. Updates within
 View your licenses, check your generation, and get upgrade discounts.
 ::
 
-## Plugin Versions per Generation
+## Plugin Versions
 
-| Plugin                   | Gen 1 | Gen 2 | Gen 3 |
-| ------------------------ | ----- | ----- | ----- |
-| Kirby Copilot            | v1    | v1–v3 | v1–v4 |
-| Kirby SEO Audit          | v1    | v1–v3 | v1–v4 |
-| Kirby Content Translator | v2    | v2–v3 | v2–v4 |
-| Kirby Live Preview       | v1    | v1–v2 | v1–v3 |
+Each row lists the plugin versions that run on its Kirby versions and the license that covers them.
+
+| Runs on      | License        | Copilot | SEO Audit | Content Translator | Live Preview |
+| ------------ | -------------- | ------- | --------- | ------------------ | ------------ |
+| Kirby 6      | Gen 3          | v4      | v4        | v4                 | v3           |
+| Kirby 4 & 5  | Gen 2 or newer | v2, v3  | v2, v3    | v3                 | v2           |
+| Kirby 4 only | Any generation | v1      | v1        | v2                 | v1           |
 
 A major released within a generation is part of it. On a major newer than your license covers, the Panel shows **License upgrade available**; on an older one, **License does not cover this plugin version**.
-
-## Plugin Versions per Kirby Version
-
-Every commercial Kirby Tools plugin has one major for Kirby 6, and it runs on Kirby 6 only. The earlier majors run on Kirby 4, Kirby 5, or both:
-
-| Plugin                   | Kirby 4 Version | Kirby 5 Version | Kirby 6 Version |
-| ------------------------ | --------------- | --------------- | --------------- |
-| Kirby Copilot            | v1, v2, v3      | v2, v3          | v4              |
-| Kirby SEO Audit          | v1, v2, v3      | v2, v3          | v4              |
-| Kirby Content Translator | v2, v3          | v3              | v4              |
-| Kirby Live Preview       | v1, v2          | v2              | v3              |
 
 ## Upgrade Discount
 
