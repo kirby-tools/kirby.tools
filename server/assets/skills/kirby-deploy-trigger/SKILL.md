@@ -48,6 +48,6 @@ Vercel and Netlify hand out a URL that needs no token. GitHub Actions takes `htt
 
 ## When a Deployment Fails
 
-The Panel error names the hook's status code and its response body unless that is an HTML page, or the connection error for an unknown host or a timeout. `Missing "johannschopplich.deploy-trigger.deployUrl" plugin option` means the config the Panel runs with has no `deployUrl`.
+For an error status, the Panel error names the hook's status code and its response body, unless the body is an HTML page. For an unknown host or a timeout, it names the connection error. `Missing "johannschopplich.deploy-trigger.deployUrl" plugin option` means the config the Panel runs with has no `deployUrl`.
 
 <https://kirby.tools/docs/deploy-trigger.md>
