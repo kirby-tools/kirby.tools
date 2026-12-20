@@ -35,7 +35,7 @@ A major released within a generation is part of it. On a major newer than your l
 A Generation 2 license upgrades to Generation 3 at **50% off** through May 24, 2027, and at **25% off** after that. A Generation 1 license upgrades at **25% off**. Sign in at [hub.kirby.tools](https://hub.kirby.tools) with the email address from your purchase, open the **Upgrade Discount** on your license card, and click **Upgrade Now**: the plugin's buy page opens the checkout with your discount code applied, at the discount it was created with. Each license gets one single-use code, for its own plugin.
 
 ::callout{icon="i-ri-arrow-up-circle-line" to="/upgrading-to-kirby-6"}
-Upgrading to Kirby 6 – the PHP versions, the license, and the blueprint change for each plugin
+**Upgrading to Kirby 6** lists the PHP versions, the license, and the blueprint change for each plugin.
 ::
 
 ## Updates and Upgrades
