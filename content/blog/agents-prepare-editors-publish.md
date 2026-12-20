@@ -5,7 +5,7 @@ date: "2026-10-10"
 product: copilot
 ---
 
-Copy a page into Claude, ask for a tighter version, paste the result back field by field – until now, that's how a chat with an AI edited a Kirby page. The AI never saw the blueprint, the other languages, or the block next to the one it rewrote, and you were the clipboard in between.
+Copy a page into Claude, ask for a tighter version, paste the result back field by field – until now, that's how a chat with an AI model edited a Kirby page. The model never saw the blueprint, the other languages, or the block next to the one it rewrote, and you were the clipboard in between.
 
 Copilot removes the clipboard. Your site now runs an MCP server, and the agent you already use – Claude, ChatGPT, or any other with remote MCP support – connects to it through the Panel's login. It reads your pages with their fields and blocks, and it writes where your own edits go: into the page's unsaved changes, or into a new draft.
 
@@ -45,7 +45,7 @@ defaultPermissions:
 ::
 :::
 
-Nobody creates an API token, pastes it into a chat, or shares it across the team. The login is the Panel's own, two-factor codes included, and each editor connects as themselves. The Agents view lists your connections, and an admin can revoke the team's. Where each agent takes the URL is in [Connect an Agent Over MCP](/docs/copilot/agents).
+Nobody creates an API token, pastes it into a chat, or shares it across the team. The login is the Panel's own, two-factor codes included, and each editor connects as themselves. The Agents view lists your connections, and an admin can revoke the team's. [Connect an Agent Over MCP](/docs/copilot/agents) shows where to add the URL in each agent.
 
 claude.ai, Claude Desktop, and ChatGPT connect from their own servers, so they need a site that's reachable from the internet. The Agents view checks whether agents can reach yours, and [Hosting & Troubleshooting](/docs/copilot/agents/hosting) has the fix for each problem it names.
 
@@ -57,7 +57,7 @@ On a team site, every Panel user can connect an agent, but that decision doesn't
 
 ## Your Role Is the Ceiling
 
-The agent works as the user who connected it, on every request. A page your role can't update, the agent can't change, and a page your role can't see, it doesn't find. A connection ends when you revoke it, change your password, or leave it unused for 30 days.
+The agent works as the user who connected it, on every request. The agent can't change a page your role can't update, and it doesn't find a page your role can't see. A connection ends when you revoke it, change your password, or leave it unused for 30 days.
 
 ## Smaller Edits, Fewer Searches
 
@@ -77,7 +77,7 @@ To see what's waiting, ask the agent: it finds the pages with unsaved changes, a
 ::product-copilot-agents-chat{chat="waiting"}
 ::
 
-If you have the page open while the agent works, the view reloads and tells you why. Typing before the reload keeps what the agent wrote; a field you both change keeps the value written last. If a colleague is editing the page, Kirby keeps the agent from changing it until they leave, and the agent tells you whom it's waiting for. [Working Alongside an Agent](/docs/copilot/agents/permissions-and-review#working-alongside-an-agent) also covers the unsaved changes a colleague left on the page.
+If you have the page open while the agent works, the view reloads and tells you why. If you type before the reload, what the agent wrote stays; a field you both change keeps the value written last. If a colleague is editing the page, Kirby keeps the agent from changing it until they leave, and the agent tells you whom it's waiting for. [Working Alongside an Agent](/docs/copilot/agents/permissions-and-review#working-alongside-an-agent) also covers the unsaved changes a colleague left on the page.
 
 Give an agent **Publish changes**, and it publishes the way the Panel's **Save** button does: all unsaved changes of the page in that language, whoever made them. In my tests, an agent asked to publish a new intro spotted a half-finished teaser in the same page's changes and asked before publishing both. I still wouldn't leave unfinished edits on a page you hand to an agent.
 

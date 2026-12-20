@@ -48,13 +48,13 @@ A skill is a small, named set of instructions you keep in your Kirby config. It 
 
 That's the whole thing. Add one for each rule you keep reaching for – a brand voice, a "keep it concise" preset, the tone you use for product copy as opposed to support articles. They live in the project, in version control, next to everything else that describes the site. When the way you write changes, you update it in one place and everyone gets the new version.
 
-If you run a multilingual Panel, both the label and the instructions can be localized, so your German editors read German instructions and the AI is steered in the language they're actually working in.
+If you run a multilingual Panel, both the label and the instructions can be localized, so your German editors read German instructions and the AI model is instructed in the language they're actually working in.
 
 ## A Mention Away
 
-Editors never touch the config. In the prompt dialog, they start typing `@skill://` and a dropdown lists everything you've defined. Pick one and it drops in as a green token. Add as many as the task needs – `@skill://brand-voice` and `@skill://concise` together, say.
+Editors never touch the config. In the composer, they start typing `@skill://` and a dropdown lists everything you've defined. Pick one and it drops in as a green token. Add as many as the task needs – `@skill://brand-voice` and `@skill://concise` together, say.
 
-The prompt itself stays about the content – _write a tagline for the festival's 2027 edition_ – while the skills carry the _how_. When you send the request, their instructions are folded into the system prompt behind the scenes and the tokens are stripped back out, so the AI is shaped by your rules without ever seeing `@skill://` as part of the ask.
+The prompt itself stays about the content – _write a tagline for the festival's 2027 edition_ – while the skills carry the _how_. When you send the request, their instructions are folded into the system prompt behind the scenes and the tokens are stripped back out, so the model follows your rules without ever seeing `@skill://` as part of the ask.
 
 ## Presets, Not Agents
 
@@ -68,6 +68,6 @@ On most projects, the way a team writes isn't written down anywhere useful. It l
 
 You write it down once. Everyone reaches for the same words. The writing stops drifting, and nobody has to play editor-in-chief to keep it that way.
 
-Skills are available in Kirby Copilot. Update to the latest version, open the prompt dialog on any field, and type `@skill://` to see the ones you've defined.
+Skills are available in Kirby Copilot. Update to the latest version, open the composer on any field, and type `@skill://` to see the ones you've defined.
 
 [Read the Skills documentation](/docs/copilot/composer/skills)

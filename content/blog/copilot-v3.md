@@ -21,7 +21,7 @@ v3 is a **free upgrade**: a license that covers v2 covers v3 too. An older licen
 
 ### Server-Side API Proxy
 
-All AI requests now route through a PHP proxy on your server. This means API keys never leave your backend – they're no longer visible in browser network requests. There's nothing to configure. If your setup could never expose a key to the browser, Copilot works there now.
+All AI requests now route through a PHP proxy on your server. This means API keys never leave your backend – they're no longer visible in browser network requests. There's nothing to configure. If your project must never expose an API key to the browser, you can use Copilot there now.
 
 ### Inline Suggestions
 
@@ -37,7 +37,7 @@ Inline suggestions use a separate, faster model than the one that generates cont
 
 v3 ships with five built-in prompt templates: **Fix Grammar**, **Make Concise**, **Simplify**, **Extend**, and **Summarize**. Each one is a single click from the prompt dialog.
 
-You can also create your own templates, stored in your browser's local storage. Custom templates support the same placeholder syntax as built-in ones, so they fill from your fields the same way.
+You can also create your own templates, stored in your browser's local storage. Custom templates support the same placeholder syntax as built-in ones, so their placeholders are filled from your fields the same way.
 
 All templates are available in English, German, French, and Dutch.
 
@@ -68,7 +68,7 @@ dropdown:
 
 ### Prompt Preview
 
-Ever wondered what the AI actually receives when you hit send? The new prompt preview lets you expand a **Preview** section in the prompt dialog to see all placeholders resolved with your actual field values. It makes debugging custom prompts much easier.
+Ever wondered what the AI model actually receives when you hit send? The new prompt preview lets you expand a **Preview** section in the prompt dialog to see all placeholders resolved with your actual field values. It makes debugging custom prompts much easier.
 
 [Learn about prompt preview](/docs/copilot/composer/placeholders#prompt-preview)
 
