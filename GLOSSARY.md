@@ -17,7 +17,7 @@ The canonical key of a Product, e.g. `copilot` or `seo-audit`. It is also the fi
 _Avoid_: Slug, product key, product name
 
 **License**:
-Whether a Product is `commercial` (requires a license key) or `free`. Describes the terms, not the transaction.
+Whether a Product is `commercial` (requires a license key) or `free`. Describes the terms, not the transaction. The license a customer holds for a Plugin is the license server's term, not this one.
 _Avoid_: Paid, pricing, isPaid
 
 **ConfigKey**:
