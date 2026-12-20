@@ -430,7 +430,7 @@ function toTreeEntries(pages: TranslatorCoveragePage[], parentId?: string): Tran
 export const SEO_REPORT_TIMESTAMP = Date.parse('2026-09-01T08:40Z')
 
 export const SEO_RATINGS: Report['ratings'] = {
-  seo: { score: 40, rating: 'bad' },
+  seo: { score: 67, rating: 'ok' },
   readability: { score: 90, rating: 'good' },
 }
 
@@ -458,13 +458,18 @@ export const SEO_RESULTS: Report['results'] = {
       rating: 'good',
       text: '<a href="https://yoa.st/35d">Paragraph length</a>: There are no paragraphs that are too long. Great job.',
     },
+    {
+      score: 9,
+      rating: 'good',
+      text: '<a href="https://yoa.st/34v">Sentence length</a>: Great.',
+    },
   ],
 }
 
 export const SEO_PAGE_RATING: Rating = {
-  seo: 'bad',
+  seo: 'ok',
   readability: 'good',
-  counts: { good: 2, ok: 1, bad: 1 },
+  counts: { good: 3, ok: 1, bad: 1 },
   version: 'latest',
   timestamp: SEO_REPORT_TIMESTAMP,
   isStale: false,

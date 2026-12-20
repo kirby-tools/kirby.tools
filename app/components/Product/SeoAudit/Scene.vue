@@ -15,11 +15,11 @@ const { isPending: isAnalyzing, start: startAnalysis } = useTimeoutFn(
 )
 
 const ratings: Report['ratings'] = isInPng
-  ? { ...SEO_RATINGS, seo: { score: 70, rating: 'ok' } }
+  ? { ...SEO_RATINGS, seo: { score: 83, rating: 'good' } }
   : SEO_RATINGS
 
 const rating: Rating = isInPng
-  ? { ...SEO_PAGE_RATING, seo: 'ok', counts: { good: 2, ok: 1, bad: 0 } }
+  ? { ...SEO_PAGE_RATING, seo: 'good', counts: { good: 3, ok: 1, bad: 0 } }
   : SEO_PAGE_RATING
 
 const results: Report['results'] = isInPng
