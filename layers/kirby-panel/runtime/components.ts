@@ -67,7 +67,7 @@ import { sizeTextareaToContent } from './textarea'
 import { translate } from './translate'
 import { withPlaceholder } from './withPlaceholder'
 
-type TextareaToolbarInstance = Omit<TextareaToolbarContext, 'buttons'> & {
+type TextareaToolbarInstance = Pick<TextareaToolbarContext, '$panel' | 'commands' | 'default'> & {
   buttons: boolean | (string | TextareaButton)[]
 }
 
