@@ -25,7 +25,7 @@ The option namespace a Plugin reads from Kirby's `config.php`, e.g. `johannschop
 _Avoid_: Namespace, option prefix
 
 **ThemeColor**:
-One of the named color ramps the site is drawn in: Pumpkin, Orchid, Danube, Lima. Pumpkin is the site's own; a Product may carry one of the others, alone or shared with the Products it forms a family with, and everything themed after that Product – its pages, its favicon, its SocialCard – takes the color from the Product. Every path resolves to a ThemeColor, so a Product is distinguished by carrying one, not by being themed.
+One of the named color ramps the site is drawn in. One is the site's own; a Product may carry one of the others, alone or shared with the Products it forms a family with, and everything themed after that Product takes the color from it. Every path resolves to a ThemeColor, so a Product is distinguished by carrying one, not by being themed.
 _Avoid_: Color slot, brand color, palette, hex code
 
 **Mock**:
@@ -36,7 +36,7 @@ _Avoid_: Screenshot, demo, replica, figure
 A Mock that lets the reader do some of what Kirby lets an editor do – type, unfold, close, switch language – and plays the Plugin's answer where the Mock stages one; nothing else answers, nothing is kept, and while its dialog is open, only the dialog answers.
 
 **Looping Mock**:
-A Mock that plays its Plugin's answer on its own, over and over, for an answer whose trigger a reader would not find, such as the moment an editor stops typing. The reader can pause it, except inside a FeatureCard, where a click follows the card's link; nothing else reaches it.
+A Mock that plays its Plugin's answer on its own, over and over, for an answer whose trigger a reader would not find, such as the moment an editor stops typing. The reader can at most pause it.
 _Avoid_: Animated
 
 **Still Mock**:
@@ -52,11 +52,11 @@ A Stage the page gives less room than the Mock renders into, showing the top of 
 _Avoid_: Clip, cutoff, truncation, fold
 
 **Exhibition**:
-The one fictional site every Scene depicts and other Mocks and SocialCards may borrow from: an art venue's site, edited in a Panel with several of the Plugins installed. Every Scene shows the same page of it: its page for a photography exhibition. A Product is in the Exhibition when its Plugin adds to that page in the Panel, and only then does it have a Scene; a Plugin with nothing to add there may still serve the page without joining. Membership is a fact about the fiction, not a place on the site.
+The one fictional site every Scene depicts and other Mocks and SocialCards may borrow from: an art venue's site, edited in a Panel with several of the Plugins installed. A Product is in the Exhibition when its Plugin adds to the site's page for a photography exhibition in the Panel; a Plugin with nothing to add there may still serve the page without joining.
 _Avoid_: Demo site, sample content, fixture
 
 **Scene**:
-The Interactive Mock of the Exhibition's page, one for each Product in the Exhibition; the page is the same in every Scene, except that Copilot's, unless still, shows the page before its text and description are written, and the Products differ in what their Plugin adds to it – a section, a sidebar, a view button, a dialog over the view. A Scene shows its Plugin's dialog open, if it has one, unless it can play its way there, and a still Scene of a Plugin without a dialog shows the answer its view button ends on: in the Showcase and on a landing page, a Scene the reader scrolls to may play its way to its Plugin's answer once on its own, until the reader acts.
+The Interactive Mock of the Exhibition's page for a photography exhibition, one for each Product in the Exhibition. The page is the same in every Scene; the Scenes differ in what each Plugin adds to it – a section, a sidebar, a view button, a dialog over the view.
 _Avoid_: Demo, variant
 
 **Showcase**:
@@ -84,7 +84,7 @@ The three lines under a Product on the home page, each a name and one sentence. 
 _Avoid_: Feature bullets, highlights, key features
 
 **SocialCard**:
-A PNG rendered from the site's own components for sharing off-site. Every Product has one, in two formats: the Open Graph format, linked from the landing page's meta tags, and the 4:3 format, posted by hand. The SocialCard of a Product in the Exhibition shows its Scene; any other Product's shows a file the developer writes beside what its Plugin renders from it for the Exhibition's page. Every other page shares the site's generated share image unless it brings its own; neither is a SocialCard.
+A PNG rendered from the site's own components for sharing off-site. Every Product has one, in the Open Graph format and in 4:3. The SocialCard of a Product in the Exhibition shows its Scene; any other Product's shows a file the developer writes beside what its Plugin renders from it for the Exhibition's page. The share image of any other page is not a SocialCard.
 _Avoid_: OG image, social image, header image
 
 **Scene Still**:
