@@ -20,13 +20,15 @@ View your licenses, check your generation, and get upgrade discounts.
 
 ## Plugin Versions
 
-Each row lists the plugin versions that run on its Kirby versions and the license that covers them.
+A plugin version runs on the Kirby versions at the top of its column, and the license in the first row covers it.
 
-| Runs on      | License        | Copilot | SEO Audit | Content Translator | Live Preview |
-| ------------ | -------------- | ------- | --------- | ------------------ | ------------ |
-| Kirby 6      | Gen 3          | v4      | v4        | v4                 | v3           |
-| Kirby 4 & 5  | Gen 2 or newer | v2, v3  | v2, v3    | v3                 | v2           |
-| Kirby 4 only | Any generation | v1      | v1        | v2                 | v1           |
+| Runs on                  | Kirby 6 | Kirby 4 & 5    | Kirby 4 only   |
+| ------------------------ | ------- | -------------- | -------------- |
+| License                  | Gen 3   | Gen 2 or newer | Any generation |
+| Kirby Copilot            | v4      | v2, v3         | v1             |
+| Kirby SEO Audit          | v4      | v2, v3         | v1             |
+| Kirby Content Translator | v4      | v3             | v2             |
+| Kirby Live Preview       | v3      | v2             | v1             |
 
 A major released within a generation is part of it. On a major newer than your license covers, the Panel shows **License upgrade available**; on an older one, **License does not cover this plugin version**.
 
