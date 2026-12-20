@@ -56,7 +56,7 @@ The one fictional site every Scene depicts and other Mocks and SocialCards may b
 _Avoid_: Demo site, sample content, fixture
 
 **Scene**:
-The Interactive Mock of the Exhibition's page for a photography exhibition, one for each Product in the Exhibition. The Scenes differ in what each Plugin adds to the page – a section, a sidebar, a view button, a dialog over the view.
+The Interactive Mock of the Exhibition's page for a photography exhibition, one for each Product in the Exhibition. The Scenes differ in what each Plugin adds to the page – a field, a sidebar, a view button, a dialog over the view.
 _Avoid_: Demo, variant
 
 **Showcase**:
