@@ -7,6 +7,8 @@ const SUCCESS_NOTIFICATION: PanelNotificationProps = {
   text: translate('johannschopplich.deploy-trigger.success'),
 }
 
+// With no dialog to show open, the still Scene shows the answer its view button
+// ends on.
 const isInert = inject(panelMockInertKey, false)
 const reducedMotion = usePreferredReducedMotion()
 const page = useExhibitionPage()
