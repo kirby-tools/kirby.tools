@@ -4,6 +4,10 @@
 composer require johannschopplich/kirby-copilot
 ```
 
+Or extract the ZIP from the releases page into `site/plugins/`.
+
+<https://kirby.tools/docs/copilot/getting-started/installation.md>
+
 ## Minimum Working Config
 
 One provider with a valid key, under `johannschopplich.copilot`. Nothing generates in the Panel or from PHP until this exists.
@@ -21,7 +25,7 @@ return [
 ];
 ```
 
-`provider` names the active one of `openai`, `anthropic`, `google`, or `mistral`. `providers` holds credentials for each. Every provider takes `model` for generation and `completionModel` for inline suggestions. Both have per-provider defaults, so omit them unless the project needs specific versions. `reasoningEffort` (default `medium`) is the one setting that trades speed for depth.
+`provider` names the active one of `openai`, `anthropic`, `google`, or `mistral`. `providers` holds credentials for each. Every provider takes `model` for generation and `completionModel` for inline suggestions. Both have per-provider defaults, so omit them unless the project needs specific versions. `reasoningEffort`, set beside `provider` (default `medium` in the Panel, unset from PHP), trades speed for depth.
 
 <https://kirby.tools/docs/copilot/configuration/global.md>
 
@@ -29,13 +33,13 @@ return [
 
 Any endpoint that speaks the OpenAI shape is `provider: 'openai'` with a custom `baseUrl` – Vercel AI Gateway, Cloudflare AI Gateway, OpenRouter, llama.cpp, vLLM, LiteLLM. Copilot defaults to the Responses API; an endpoint that only exposes `/v1/chat/completions` needs `api: 'chat'`. Without it, requests fail with 404 or JSON parse errors.
 
-| Endpoint                                      | `api`  |
-| --------------------------------------------- | ------ |
-| Direct OpenAI, Vercel AI Gateway, OpenRouter  | –      |
-| Cloudflare AI Gateway `…/openai`              | –      |
-| Self-hosted: llama.cpp, vLLM, LiteLLM default | `chat` |
+| Endpoint                                     | `api`  |
+| -------------------------------------------- | ------ |
+| Direct OpenAI, Vercel AI Gateway, OpenRouter | –      |
+| Cloudflare AI Gateway `…/openai`             | –      |
+| OpenCode                                     | `chat` |
 
-**Set `completionModel` explicitly whenever the `model` carries a foreign prefix** such as `google/…`. Copilot derives a completion model only from a prefix that matches the provider. Without one, inline suggestions fail while everything else works.
+**Set `completionModel` explicitly unless `model` is an OpenAI model.** Copilot otherwise requests OpenAI's default completion model, and throws where `model` carries a foreign prefix such as `google/…`. Inline suggestions then fail while everything else works.
 
 Structured output and `reasoningEffort` only reach a non-OpenAI model as far as the gateway translates them. For full control over Anthropic or Google models, configure that provider directly.
 
@@ -64,23 +68,23 @@ buttons:
   status: true
 ```
 
-`buttons` and a writer's `toolbar.marks` are allow-lists: Kirby's default buttons have to be named alongside `copilot`, or they disappear. The writer button goes in `toolbar.marks`, never the field's `marks`, which strips every mark it leaves out from stored content on the next save. To reach every view without editing blueprints, list the button names in Kirby's `panel.viewButtons.<view>` option. A Kirby query in `userPrompt` or `systemPrompt` resolves only in the blueprint. A blueprint's `buttons` wins over the option.
+`buttons` and a writer's `toolbar.marks` are allow-lists: Kirby's default buttons have to be named alongside `copilot`, or they disappear. The writer button goes in `toolbar.marks`. A `marks` list on the field strips every mark it leaves out from stored content on the next save, so add none for the button; a field that already has one names `copilot` there too. To reach every view without editing blueprints, list the button names in Kirby's `panel.viewButtons.<view>` option. A Kirby query in `userPrompt` or `systemPrompt` resolves only in the blueprint. A blueprint's `buttons` wins over the option.
 
-`completion: false` stops ghost text appearing on its own while the shortcut still requests one.
+`'completion' => false` in `config.php` stops ghost text appearing on its own while the shortcut still requests one.
 
-<https://kirby.tools/docs/copilot/configuration/local.md>
+<https://kirby.tools/docs/copilot/configuration/local.md> and <https://kirby.tools/docs/copilot/usage/inline-suggestions.md>
 
 ## Generating Blocks and Layouts
 
-A view button or Copilot field writing to a `blocks` or `layout` field generates whole blocks from the site's own block blueprints. `excludedBlocks` in `config.php` keeps content-less custom blocks out everywhere, for connected agents too. `copilot: false` at the top of a block blueprint does the same from the blueprint, which suits a theme or plugin that ships its blocks. `copilot: false` on a blueprint field keeps that one field out, at any depth, and a generated block holds the field's single-value `default`. `copilot: { generate: false }` keeps a field or block type out of Panel generations alone, `copilot: { agents: false }` from agents alone: put `generate: false` on design fields such as spacing and animations. None of them is access control: an agent still reads a nested field's stored value inside its parent's. A `description` key on a custom block blueprint is all the AI model learns about the block beyond its name, and what a connected agent picks a type by. Generated content is appended to the field; only a Copilot field with `insertMode: replace` overwrites it.
+A view button or Copilot field writing to a `blocks` or `layout` field generates whole blocks from the site's own block blueprints. `excludedBlocks` in `config.php` keeps block types such as custom forms out everywhere, for connected agents too. `copilot: false` at the top of a block blueprint does the same from the blueprint, which suits a theme or plugin that ships its blocks. `copilot: false` on a blueprint field keeps that one field out, at any depth, and a generated block holds the field's single-value `default`. `copilot: { generate: false }` keeps a field or block type out of Panel generations alone, `copilot: { agents: false }` from agents alone: put `generate: false` on design fields such as spacing and animations. None of them is access control: an agent still reads a nested field's stored value inside its parent's. A `description` key on a custom block blueprint tells the AI model what the block is for, and is what a connected agent picks a type by. Generated content is appended to the field; only a Copilot field with `insertMode: replace` overwrites it.
 
 <https://kirby.tools/docs/copilot/advanced/blocks-and-layouts.md> and <https://kirby.tools/docs/copilot/configuration/local.md>
 
 ## Driving Generation From PHP
 
-`Client::instance()` reads the same `johannschopplich.copilot` options as the Panel and keeps them until `Client::reset()`. `generateText` and `generateObject` are the calls. The bound on a call is the provider's `timeout` (120 seconds, set per provider alongside `apiKey`), not the web server.
+`Client::instance()` reads the same `johannschopplich.copilot` options as the Panel and keeps them until `Client::reset()`. `generateText` and `generateObject` are the calls. The provider's `timeout` (120 seconds, set per provider alongside `apiKey`) bounds one request, and a request that hits it is retried up to three times; in a hook or controller the web server's read timeout applies to the whole call.
 
-<https://kirby.tools/docs/copilot/php-classes/client.md>
+<https://kirby.tools/docs/copilot/php-classes/client.md> and <https://kirby.tools/docs/copilot/php-classes/providers/openai.md>
 
 ## Prompt Templates and Skills
 
@@ -98,7 +102,7 @@ claude mcp add --transport http kirby https://example.com/api/copilot/mcp
 
 Then `/mcp` in Claude Code or `claude mcp login kirby` opens the Panel's login.
 
-The user picks the connection permissions in the Panel's consent view, capped by their role, and changes them later in the **Agents** view. House rules for agents go where editors read them: a field's `help` or `placeholder`, or an info field. A rule for agents alone is `copilot: { instructions: '…' }` on a field or at the top of a block blueprint; a `{{ … }}` query in it must read a value only developers set, since the agent follows the result. A plugin field type that extends no core field is writable once a plugin maps it to a core type with `'johannschopplich.copilot' => ['fieldTypes' => ['rating' => 'number']]`. A role blueprint withholds publishing or deleting from agents with `agentsPublish: false` or `agentsDelete: false` under `permissions.johannschopplich.copilot`. Remove Copilot's permissions from the role blueprints before uninstalling the plugin: with `debug` on, a permission no plugin defines stops the Panel with an error.
+The user picks the connection permissions in the Panel's consent view, capped by their role, and changes them later in the **Agents** view. House rules for agents go where editors read them: a field's `help` or `placeholder`, or an info field. A rule for agents alone is `copilot: { instructions: '…' }` on a field or at the top of a block blueprint; a `{{ … }}` query in it must read a value only developers set, since the agent follows the result. A plugin field type that extends no core field is writable once a `Kirby::plugin()` call maps it to a core type in its extensions, not in `config.php`: `'johannschopplich.copilot' => ['fieldTypes' => ['rating' => 'number']]`. A role blueprint withholds publishing or deleting from agents with `agentsPublish: false` or `agentsDelete: false` under `permissions.johannschopplich.copilot`. Remove Copilot's permissions from the role blueprints before uninstalling the plugin: with `debug` on, a permission no plugin defines stops the Panel with an error.
 
 The hosting has to pass the `/.well-known/` discovery paths and the `Authorization` header to Kirby. The Panel's **Agents** view checks this from the browser and names the fix. HTTP basic auth has to exempt the paths agents use. An agent connected through its provider reaches the MCP URL from the provider's servers, so it needs a site reachable from the internet, which the browser check doesn't test. An agent may remember the login server of an earlier connection: after a server fix, remove the MCP URL from the agent and add it again.
 
@@ -106,7 +110,7 @@ The hosting has to pass the `/.well-known/` discovery paths and the `Authorizati
 
 ## When Generation Fails
 
-**A generation cut off** – before any text appears, with _The web server stopped waiting for the AI model_ (504), an error 500, or a closed connection: the web server's read timeout ran out before the response started (nginx `fastcgi_read_timeout`, Apache `ProxyTimeout`, mod_fcgid `FcgidIOTimeout`). Midway, with a closed connection, _No object generated_, or _Unterminated string_: a limit on the request's total time, such as PHP-FPM's `request_terminate_timeout`. PHP's `max_execution_time` is neither, as Copilot lifts it for the request. From PHP the bound is the provider's `timeout`; a run that stops at the output token limit is no timeout – raise `providers.anthropic.maxTokens` or lower `reasoningEffort`.
+**A generation times out** – before any text appears: the web server's read timeout ran out before the response started, such as nginx's `fastcgi_read_timeout`. Midway, with _Failed to process successful response_, _No object generated_, or _Unterminated string_: a limit on the request's total time, such as PHP-FPM's `request_terminate_timeout`. The troubleshooting page has the setting for each web server. For a Panel generation, raising PHP's `max_execution_time` helps only where the host disables `set_time_limit`; otherwise Copilot lifts it. From PHP, a run that stops at the output token limit is no timeout – raise `providers.anthropic.maxTokens` or lower `reasoningEffort`.
 
 **A missing API key** – the PHP `Client` fails with `Missing API key in "johannschopplich.copilot.providers.<name>.apiKey"`, the Panel with `Missing API key for the "<name>" provider`. The key sits under `providers.<name>.apiKey`. A key read from an environment variable resolves in the environment the **Panel** runs under, which routinely differs from the CLI's.
 
@@ -121,7 +125,7 @@ With `debug` on, the exception names the option. An unknown `provider` fails eit
 
 **A generation with many fields fails** – `The fields are more than Google Gemini generates in one run.`, or the same for Anthropic Claude. Pick fewer fields, allow fewer block types (`fieldsets`, `excludedBlocks`, `copilot: false` on a block blueprint), or put `copilot: { generate: false }` on design fields.
 
-**Inline suggestions never appear** – in order: a writer field with its own `marks` lists `copilot-suggestions`, `completion` is not `false`, and behind a gateway `completionModel` is set.
+**Inline suggestions never appear** – in order: a writer field with its own `marks` lists `copilot-suggestions`, `completion` is not `false`, and for a `model` that isn't an OpenAI model, `completionModel` is set.
 
 <https://kirby.tools/docs/copilot/advanced/troubleshooting.md>
 

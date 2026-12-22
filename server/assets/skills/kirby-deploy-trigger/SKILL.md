@@ -24,13 +24,13 @@ buttons:
   - languages
 ```
 
-`buttons` is an allow-list, so Kirby's defaults have to be named alongside `deploy-trigger` or they disappear. A page blueprint takes the same entry. `panel.viewButtons.page` in `config.php` shows it in every page view whose blueprint sets no `buttons`.
+`buttons` is an allow-list, so Kirby's defaults have to be named alongside `deploy-trigger` or they disappear. A page blueprint takes the same entry. To reach every page view without editing blueprints, list the button names in Kirby's `panel.viewButtons.page` option. A blueprint's `buttons` wins over the option.
 
 <https://kirby.tools/docs/deploy-trigger.md>
 
 ## Sending a Token or a Body
 
-`requestOptions` takes the options of Kirby's `Remote` class: a token goes in `headers`, a body in `data`, and a hook slower than the 10-second default needs `timeout`. An array in `data` is sent as form fields, so a JSON hook takes `json_encode()` and a `Content-Type: application/json` header. The server sends the request, so the URL and the token never reach the browser.
+`requestOptions` takes the options of Kirby's `Remote` class: a token goes in `headers`, a body in `data`, and a hook slower than the 10-second default needs `timeout`. An array in `data` is sent as form fields, so a JSON hook takes `json_encode()` and a `Content-Type: application/json` header.
 
 <https://kirby.tools/docs/deploy-trigger/configuration.md>
 
@@ -42,12 +42,12 @@ Vercel and Netlify hand out a URL that needs no token. GitHub Actions takes `htt
 
 ## Keeping a Role From Deploying
 
-`deploy: false` under `johannschopplich.deploy-trigger` in a role blueprint hides the button and makes the server refuse the request. A role blueprint with `"*": false` turns `deploy` off too; `deploy: true` next to the wildcard grants it back.
+In a role blueprint's `permissions`, `deploy: false` under `johannschopplich.deploy-trigger` hides the button and makes the server refuse the request. `"*": false` turns `deploy` off too; `deploy: true` under `johannschopplich.deploy-trigger`, next to the wildcard, grants it back.
 
 <https://kirby.tools/docs/deploy-trigger/permissions.md>
 
 ## When a Deployment Fails
 
-For an error status, the Panel error names the hook's status code and its response body, unless the body is an HTML page. For an unknown host or a timeout, it names the connection error. `Missing "johannschopplich.deploy-trigger.deployUrl" plugin option` means the config the Panel runs with has no `deployUrl`.
+For an error status, the Panel error names the hook's status code and its response body, unless the body is an HTML page. For an unknown host or a timeout, it names the connection error. `Missing "johannschopplich.deploy-trigger.deployUrl" plugin option` means `deployUrl` is absent or empty in the config the Panel runs with, as with an unset environment variable.
 
 <https://kirby.tools/docs/deploy-trigger.md>

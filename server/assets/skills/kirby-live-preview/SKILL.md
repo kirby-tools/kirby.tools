@@ -4,6 +4,8 @@
 composer require johannschopplich/kirby-live-preview
 ```
 
+Or extract the ZIP from the releases page into `site/plugins/`.
+
 Then add the field to a page or site blueprint:
 
 ```yaml [site/blueprints/pages/default.yml]
@@ -20,7 +22,7 @@ The plugin has no `config.php` namespace – every option is a field property.
 
 ## When It Rerenders
 
-The preview rerenders once the editor pauses typing for `updateInterval` milliseconds. `updateInterval: false` stops only those rerenders; the preview still renders on load and from the **Refresh preview** button.
+The preview rerenders once the editor pauses typing for `updateInterval` milliseconds. `updateInterval: false` stops only those rerenders; the preview still renders on load, on save, and from the **Refresh preview** button.
 
 <https://kirby.tools/docs/live-preview/configuration.md>
 
@@ -45,12 +47,7 @@ A link inside the preview opens the matching Panel view. `data-preview-ignore` o
 
 ## A Blank Preview
 
-A render that throws replaces the preview with a **Preview failed** button. The button carries no detail. The browser console has the error. These causes come up:
-
-- Neither the page's template nor `default.php` exists.
-- `pageId` names a page that doesn't exist or that the editor's role can't access.
-- The template renders no `<head>` tag.
-- The template or its controller raised an error on the unsaved content it was handed.
+A render that throws replaces the preview with a **Preview failed** button. The button carries no detail. The browser console has the error, and the page below names the cause behind each message. `The page "<id>" cannot be found` also covers a page the editor's role can't access.
 
 Safari refuses to frame the Panel unless the site allows it, and reports a sandbox access violation. Kirby's own `panel.frameAncestors` option opens it:
 

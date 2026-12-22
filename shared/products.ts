@@ -209,7 +209,7 @@ const PRODUCT_REGISTRY = {
     ],
     notFor: 'Building the frontend itself – it exposes the content, you bring the client.',
     skillDescription:
-      "Configure Kirby Headless, which turns Kirby into a JSON API for a decoupled frontend. Use when locking the API behind a bearer token, serving every page as JSON, querying through KQL, resolving block and permalink UUIDs, filtering the sitemap, writing your own endpoint with the API builder, pointing the Panel's preview at the frontend, or when a request answers 401.",
+      "Configure Kirby Headless, which turns Kirby into a JSON API for a decoupled frontend. Use when locking the API behind a bearer token, serving every page as JSON, querying through KQL, resolving block and permalink UUIDs, filtering the sitemap, writing your own endpoint with the API builder, pointing the Panel's preview at the frontend, or when a request answers 401 or fails at CORS preflight.",
   },
   helpers: {
     name: 'Kirby Helpers',

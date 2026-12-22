@@ -8,7 +8,7 @@ Or extract the ZIP from the releases page into `site/plugins/`.
 
 Then add the field to a blueprint:
 
-```yaml
+```yaml [site/blueprints/pages/default.yml]
 fields:
   serpPreview:
     type: serp-preview
@@ -20,7 +20,7 @@ fields:
 
 `titleContentKey` and `descriptionContentKey` name the fields the snippet reads.
 
-```yaml
+```yaml [site/blueprints/pages/default.yml]
 fields:
   serpPreview:
     type: serp-preview
@@ -29,15 +29,15 @@ fields:
     defaultDescription: '{{ site.metaDescription }}'
 ```
 
-A content key takes a field name, not a query – a `{{ ... }}` there is read literally and finds nothing. Without a `titleContentKey` the title line is the page title as last saved.
+A content key takes a field name, not a query – a `{{ ... }}` there is read literally and finds nothing. Without a `titleContentKey` or `defaultTitle`, the title line is the page title as last saved, followed by the site title.
 
 <https://kirby.tools/docs/serp-preview/configuration.md>
 
 ## Favicon & URL Line
 
-`faviconUrl`, `siteTitle`, and `siteUrl` accept Kirby queries. `siteUrl` defaults to the URL Kirby runs under, so a staging install sets the production host. The path after it is the page's preview URL path, language prefix included. A blueprint whose `options.preview` is `false` leaves the line at the site URL.
+`faviconUrl`, `siteTitle`, and `siteUrl` accept Kirby queries. `siteUrl` defaults to the URL Kirby runs under, so a staging install sets the production URL, its subfolder included. The path of the page's preview URL below the Kirby install follows, language prefix included. A blueprint whose `options.preview` is `false` leaves the line at the site URL.
 
-```yaml
+```yaml [site/blueprints/pages/default.yml]
 fields:
   serpPreview:
     type: serp-preview
@@ -63,6 +63,6 @@ return [
 ];
 ```
 
-A formatter that throws shows no error in the Panel: the snippet keeps the last text a formatter returned, and the failed request is in the browser's network tab. On the site view the page is the home page.
+A formatter that throws shows no error in the Panel: the snippet keeps the last text a formatter returned, or the unformatted text before the first success, and the failed request is in the browser's network tab. On the site view the page is the home page.
 
 <https://kirby.tools/docs/serp-preview/formatters.md>

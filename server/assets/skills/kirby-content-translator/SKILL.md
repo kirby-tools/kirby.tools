@@ -4,13 +4,15 @@
 composer require johannschopplich/kirby-content-translator
 ```
 
+Or extract the ZIP from the releases page into `site/plugins/`.
+
 The site must be multi-language. The plugin translates between Kirby's configured languages and adds none.
 
 <https://kirby.tools/docs/content-translator/getting-started/installation.md>
 
 ## Which Strategy Translates
 
-Set `strategy` explicitly. Without it the plugin uses DeepL.
+Without `strategy`, PHP and CLI runs use DeepL, and the Panel offers whichever of DeepL and Copilot has an API key. `'ai'` removes DeepL from the Panel.
 
 | `strategy` | Resolves to                   | Needs                                                                          |
 | ---------- | ----------------------------- | ------------------------------------------------------------------------------ |
@@ -22,6 +24,8 @@ Set `strategy` explicitly. Without it the plugin uses DeepL.
 A closure or `Strategy` instance enables the translation buttons without a `DeepL.apiKey`. `'ai'` runs through Copilot's provider configuration. Shape its output with the global `ai.systemPrompt`, or per blueprint with `systemPrompt`. A closure that cannot translate a text returns an empty string, and the field keeps its source text.
 
 <https://kirby.tools/docs/content-translator/configuration/global.md>
+<https://kirby.tools/docs/content-translator/providers/deepl.md>
+<https://kirby.tools/docs/content-translator/providers/ai-translation.md>
 <https://kirby.tools/docs/content-translator/providers/custom-translator.md>
 
 ## Adding It to the Panel
@@ -53,7 +57,7 @@ Kirby's language view, where the button translates language variables, has no bl
 
 The defaults translate every text-like field. These settings narrow the set and compose with each other. A blueprint value replaces the global one:
 
-- `fieldTypes` – which field **types** participate. A container type opens its contents but does not translate them: a text field inside a blocks field needs both `blocks` and `text` in the list. Kirby's `code` block is never translated.
+- `fieldTypes` – which field **types** participate. A container type opens its contents but does not translate them: Kirby's text, heading, and quote blocks hold `writer` fields, so they need both `blocks` and `writer` in the list. Kirby's `code` block is never translated.
 - `includeFields` and `excludeFields` – which **top-level** field names participate. A field nested in a block, structure, layout, or object is reached through its parent, never by its own name. Both still respect `fieldTypes`.
 - `translate: false` in a field's blueprint wins over all of the above. When a field refuses to translate and the config looks right, that flag is the first thing to check.
 - `kirbyTags` – excluded by default. Opt in per tag type, naming only the attributes that carry prose: `link: [text, title]`, `image: [alt, title, caption]`.
@@ -65,7 +69,7 @@ return [
     'johannschopplich.content-translator' => [
         'strategy' => 'deepl',
         'DeepL' => ['apiKey' => 'your-deepl-api-key'],
-        'fieldTypes' => ['blocks', 'text', 'textarea'],
+        'fieldTypes' => ['blocks', 'list', 'text', 'textarea', 'writer'],
         'title' => true,
         'slug' => true,
     ],
@@ -83,8 +87,7 @@ return [
 - Child pages, module pages, or file metadata stay untranslated because they are separate models: name them in the `cascade` option of the view button or field – there is no global `cascade` option. Each is translated by the options of its own blueprint, not the host's. A failing query yields an empty cascade without an error. <https://kirby.tools/docs/content-translator/advanced/cascade.md>
 - Batch translation runs two languages in parallel. On provider rate-limit errors set `batchConcurrency` to `1`. <https://kirby.tools/docs/content-translator/configuration/global.md#batchconcurrency>
 - `Kirby found no blueprint for this content` means the blueprint lookup failed: the blueprint filename must match the template exactly, including case. <https://kirby.tools/docs/content-translator/panel/translation-results.md>
-- Translating into a Kirby language whose code DeepL cannot name fails with `Cannot resolve a DeepL target language`. Map it with `targetLanguageOverrides`. <https://kirby.tools/docs/content-translator/providers/deepl.md>
-- `new DeepL()` at the top level of `config.php` throws `AuthException: Missing DeepL API key` even with the key set, because the client reads the key as it is built. A bare `new DeepLStrategy()` resolves its client lazily and is safe there. Build a custom client inside Kirby's `ready` callback. <https://kirby.tools/docs/content-translator/php-classes/strategies.md#deeplstrategy>
+- `new DeepL()` at the top level of `config.php` throws `AuthException: Missing DeepL API key` even with the key set, because the client reads the key as it is built. Build a strategy instance or a custom client inside Kirby's `ready` callback. <https://kirby.tools/docs/content-translator/php-classes/strategies.md#deeplstrategy>
 
 ## Scripting It
 
