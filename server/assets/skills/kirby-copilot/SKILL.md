@@ -106,7 +106,7 @@ The hosting has to pass the `/.well-known/` discovery paths and the `Authorizati
 
 ## When Generation Fails
 
-**Long generations cut off** – _No object generated_, _Unterminated string_, _The web server stopped waiting for the AI model_ (504), or a closed connection. In the Panel the cause is the web server's read timeout (nginx `fastcgi_read_timeout`, Apache `ProxyTimeout`); PHP's own execution limit is already lifted for proxy requests. From PHP the bound is the provider's `timeout`; a run that stops at the output token limit is no timeout – raise `providers.anthropic.maxTokens` or lower `reasoningEffort`.
+**A generation cut off** – before any text appears, with _The web server stopped waiting for the AI model_ (504), an error 500, or a closed connection: the web server's read timeout ran out before the response started (nginx `fastcgi_read_timeout`, Apache `ProxyTimeout`, mod_fcgid `FcgidIOTimeout`). Midway, with a closed connection, _No object generated_, or _Unterminated string_: a limit on the request's total time, such as PHP-FPM's `request_terminate_timeout`. PHP's `max_execution_time` is neither, as Copilot lifts it for the request. From PHP the bound is the provider's `timeout`; a run that stops at the output token limit is no timeout – raise `providers.anthropic.maxTokens` or lower `reasoningEffort`.
 
 **A missing API key** – the PHP `Client` fails with `Missing API key in "johannschopplich.copilot.providers.<name>.apiKey"`, the Panel with `Missing API key for the "<name>" provider`. The key sits under `providers.<name>.apiKey`. A key read from an environment variable resolves in the environment the **Panel** runs under, which routinely differs from the CLI's.
 
