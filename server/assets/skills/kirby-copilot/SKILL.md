@@ -52,7 +52,7 @@ The surfaces are independent. Pick what the blueprint needs rather than adding a
 | Inline suggestions | ghost text while typing, on in every writer field                                              |
 | Copilot field      | one field; can lock the prompt (`editable: false`) and attach the current file (`files: auto`) |
 
-Every surface but the inline suggestions takes follow-ups that revise a result; a Copilot field with `editable: false` takes none.
+Every surface but the inline suggestions takes follow-ups that revise a result; a Copilot field with `editable: false` takes none. The view button sends the view's field values with a prompt, unsaved changes included, so a prompt about the page needs no placeholder; `viewContent: false` on the button or in `config.php` sends the prompt alone.
 
 ```yaml [site/blueprints/pages/default.yml]
 buttons:
@@ -98,15 +98,15 @@ claude mcp add --transport http kirby https://example.com/api/copilot/mcp
 
 Then `/mcp` in Claude Code or `claude mcp login kirby` opens the Panel's login.
 
-The user picks the connection permissions in the Panel's consent view, capped by their role, and changes them later in the **Agents** view. House rules for agents go where editors read them: a field's `help` or `placeholder`, or an info field. A plugin field type that extends no core field is writable once a plugin maps it to a core type with `'johannschopplich.copilot' => ['fieldTypes' => ['rating' => 'number']]`. A role blueprint withholds publishing or deleting from agents with `agentsPublish: false` or `agentsDelete: false` under `permissions.johannschopplich.copilot`.
+The user picks the connection permissions in the Panel's consent view, capped by their role, and changes them later in the **Agents** view. House rules for agents go where editors read them: a field's `help` or `placeholder`, or an info field. A rule for agents alone is `copilot: { instructions: '…' }` on a field or at the top of a block blueprint; a `{{ … }}` query in it must read a value only developers set, since the agent follows the result. A plugin field type that extends no core field is writable once a plugin maps it to a core type with `'johannschopplich.copilot' => ['fieldTypes' => ['rating' => 'number']]`. A role blueprint withholds publishing or deleting from agents with `agentsPublish: false` or `agentsDelete: false` under `permissions.johannschopplich.copilot`. Remove Copilot's permissions from the role blueprints before uninstalling the plugin: with `debug` on, a permission no plugin defines stops the Panel with an error.
 
 The hosting has to pass the `/.well-known/` discovery paths and the `Authorization` header to Kirby. The Panel's **Agents** view checks this from the browser and names the fix. HTTP basic auth has to exempt the paths agents use. An agent connected through its provider reaches the MCP URL from the provider's servers, so it needs a site reachable from the internet, which the browser check doesn't test. An agent may remember the login server of an earlier connection: after a server fix, remove the MCP URL from the agent and add it again.
 
-<https://kirby.tools/docs/copilot/agents.md>, <https://kirby.tools/docs/copilot/agents/tools.md>, and <https://kirby.tools/docs/copilot/agents/hosting.md>
+<https://kirby.tools/docs/copilot/agents.md>, <https://kirby.tools/docs/copilot/agents/tools.md>, <https://kirby.tools/docs/copilot/agents/hosting.md>, and <https://kirby.tools/docs/copilot/configuration/local.md>
 
 ## When Generation Fails
 
-**Long generations cut off** – _No object generated_, _Unterminated string_, a 504, or a closed connection. In the Panel the cause is the web server's read timeout (nginx `fastcgi_read_timeout`, Apache `ProxyTimeout`); PHP's own execution limit is already lifted for proxy requests. From PHP the bound is the provider's `timeout`; a run that stops at the output token limit is no timeout – raise `providers.anthropic.maxTokens` or lower `reasoningEffort`.
+**Long generations cut off** – _No object generated_, _Unterminated string_, _The web server stopped waiting for the AI model_ (504), or a closed connection. In the Panel the cause is the web server's read timeout (nginx `fastcgi_read_timeout`, Apache `ProxyTimeout`); PHP's own execution limit is already lifted for proxy requests. From PHP the bound is the provider's `timeout`; a run that stops at the output token limit is no timeout – raise `providers.anthropic.maxTokens` or lower `reasoningEffort`.
 
 **A missing API key** – the PHP `Client` fails with `Missing API key in "johannschopplich.copilot.providers.<name>.apiKey"`, the Panel with `Missing API key for the "<name>" provider`. The key sits under `providers.<name>.apiKey`. A key read from an environment variable resolves in the environment the **Panel** runs under, which routinely differs from the CLI's.
 
