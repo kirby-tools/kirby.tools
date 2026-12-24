@@ -56,9 +56,9 @@ On a multi-language site, a page gets an entry and an `hreflang` alternate only 
 
 ## Vite
 
-`vite()->css()` and `vite()->js()` serve the dev server until `<outDir>/.vite/manifest.json` exists under Kirby's index root. A leftover build keeps the site on built files. Delete it when starting the dev server. Set Vite's `base` to `/dist/` for the build only: the built files need it to find their assets, and the dev server returns 404 with it. In a public folder setup, set Vite's `build.outDir` to `public/dist` and its `publicDir` to `false` for the build only: in development, `publicDir` serves the `url(/…)` files of a stylesheet entry. The plugin's `vite.build.outDir` stays `dist`.
+`vite()->css()` and `vite()->js()` serve the dev server until `<outDir>/.vite/manifest.json` exists under Kirby's index root. A leftover build keeps the site on built files. Delete it when starting the dev server. Set Vite's `base` to `./`, or the built CSS looks for its fonts and images outside the build folder. In a public folder setup, set Vite's `build.outDir` to `public/dist` and, for the build only, its `publicDir` to `false`; the plugin's `vite.build.outDir` stays `dist`.
 
-In development, `css()` returns `null` for a script entry, whose styles Vite injects from JavaScript. Where the page flashes unstyled, make the stylesheet a Vite entry of its own instead of a script import, and pass it to `vite()->css()`. Keep `css()` on the script entry when the script imports other styles, or production loses them.
+In development, `css()` returns `null` for a script entry. If the page flashes unstyled, make the stylesheet a Vite entry of its own instead of a script import, and pass it to `css()`. Keep the script's `css()` call while the script imports other styles, or production loses them.
 
 Call `vite()->panelJs()` and `vite()->panelCss()` inside the `ready` callback, not at the top level of `config.php`.
 
