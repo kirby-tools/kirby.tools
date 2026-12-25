@@ -134,7 +134,7 @@ const mobileNavigation = computed<ContentNavigationItem[]>(() => {
 </script>
 
 <template>
-  <UHeader>
+  <UHeader :ui="{ left: 'max-lg:min-w-0' }">
     <template #left>
       <NuxtLink to="/" class="flex items-center gap-2">
         <UIcon name="i-tools-logo" class="size-6 text-primary" />
@@ -154,10 +154,10 @@ const mobileNavigation = computed<ContentNavigationItem[]>(() => {
             color="neutral"
             variant="ghost"
             trailing-icon="i-ri-expand-up-down-line"
-            class="text-base/5 font-semibold text-highlighted"
+            class="min-w-0 text-base/5 font-semibold text-highlighted"
             :class="isProductSwitcherOpen && 'bg-elevated'"
             :ui="{
-              leadingIcon: 'text-primary',
+              leadingIcon: 'text-primary max-[390px]:hidden',
               trailingIcon: 'size-4 text-dimmed',
             }"
           />
