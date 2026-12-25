@@ -37,6 +37,8 @@ page.on('console', (message) => {
 
 async function capture(url: string, selector: string, path: string) {
   await page.goto(`${origin}${url}`)
+  // A Mock draws some of its state on mount, such as the outlines of the fields a prompt writes to.
+  await page.waitForFunction('window.useNuxtApp?.().isHydrating === false')
   await page.evaluate(async () => {
     await document.fonts.ready
     // Two frames: the first schedules the paint, the second runs after it.
@@ -46,10 +48,6 @@ async function capture(url: string, selector: string, path: string) {
     path: resolve(publicDirectory, `.${path}`),
     type: 'png',
     style: '#nuxt-devtools-container, devframes-onboard { display: none; }',
-    // Hiding the caret writes an inline style to every input, which the
-    // hydration still under way then reports as a mismatch. Nothing captured
-    // has focus.
-    caret: 'initial',
   })
   console.log(path)
 }
