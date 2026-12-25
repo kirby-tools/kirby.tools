@@ -38,7 +38,7 @@ const isWide = computed(() => props.format === 'og')
       :class="
         isWide
           ? 'flex-row items-center justify-between px-[75px]'
-          : 'flex-col items-start justify-between p-[100px]'
+          : 'flex-col items-start justify-between px-[100px] py-[80px]'
       "
     >
       <div
