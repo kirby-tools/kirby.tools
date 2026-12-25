@@ -107,12 +107,6 @@ function cancelFromKeyboard(event: KeyboardEvent) {
   overflow: clip;
 }
 
-/* Kirby only ever declares `color-scheme: dark`, because a Panel sits in a
-   document that is otherwise light. Here the page around it may be either. */
-:root:not(.dark) .panel-mock {
-  color-scheme: light;
-}
-
 /* `display: contents` drops the box, not the node: a rule about what the stage
    holds names the wrapper, `:has(> .panel-mock-view > …)`. */
 .panel-mock .panel-mock-view {
