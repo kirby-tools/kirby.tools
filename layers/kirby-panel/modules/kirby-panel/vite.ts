@@ -15,6 +15,9 @@ const CSS_LAYER_ORDER = `@layer theme, base, components, ${CSS_LAYER}, ${PLUGIN_
 
 const KIRBY_ALIAS = /(["'])@\//g
 
+const UNSTAGED_TRANSLATIONS =
+  /^(?:account|error|installation|languages?|license|login|role|system|upload|user)\./
+
 /**
  * Rewrites the `@/` prefix Kirby's SFCs import their own source with, which in
  * Nuxt points at the site instead.
@@ -46,6 +49,21 @@ export function kirbyDocsBlockPlugin(): Plugin {
     transform(_code, id) {
       if (!id.includes('?vue&type=docs')) return
       return { code: 'export default {};', map: null }
+    },
+  }
+}
+
+export function kirbyTranslationsPlugin(file: string): Plugin {
+  return {
+    name: 'kirby-panel:translations',
+    enforce: 'pre',
+    transform(code, id) {
+      if (id !== file) return
+
+      const translations = Object.entries(JSON.parse(code)).filter(
+        ([key]) => !UNSTAGED_TRANSLATIONS.test(key),
+      )
+      return { code: JSON.stringify(Object.fromEntries(translations)), map: null }
     },
   }
 }

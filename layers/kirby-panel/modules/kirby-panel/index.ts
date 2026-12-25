@@ -8,7 +8,13 @@ import {
   defineNuxtModule,
   extendViteConfig,
 } from '@nuxt/kit'
-import { kirbyAliasPlugin, kirbyCssPlugin, kirbyDocsBlockPlugin, PLUGIN_CSS_LAYER } from './vite.ts'
+import {
+  kirbyAliasPlugin,
+  kirbyCssPlugin,
+  kirbyDocsBlockPlugin,
+  kirbyTranslationsPlugin,
+  PLUGIN_CSS_LAYER,
+} from './vite.ts'
 
 const LOCAL_PLUGINS_ENV = 'KIRBY_PANEL_LOCAL_PLUGINS'
 
@@ -44,6 +50,7 @@ export default defineNuxtModule({
 
     addVitePlugin(kirbyAliasPlugin(srcDir))
     addVitePlugin(kirbyDocsBlockPlugin())
+    addVitePlugin(kirbyTranslationsPlugin(resolve('../../kirby/i18n/translations/en.json')))
     addVitePlugin(kirbyCssPlugin([srcDir]))
     addVitePlugin(
       kirbyCssPlugin(
