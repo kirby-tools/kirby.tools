@@ -32,19 +32,19 @@ A plugin version runs on the Kirby versions at the top of its column, and the li
 | Kirby Content Translator | v4      | v3             | v2             |
 | Kirby Live Preview       | v3      | v2             | v1             |
 
-A major released within a generation is part of it. On a major newer than your license covers, the Panel shows **License upgrade available**; on an older one, **License does not cover this plugin version**.
+A license also covers every major of its plugin released before the next generation starts. On a newer major, the Panel shows **License upgrade available**.
 
 ## Upgrade Discount
 
 A Generation 2 license upgrades to Generation 3 at **50% off** through May 24, 2027, and at **25% off** after that. A Generation 1 license upgrades at **25% off**. Sign in at [hub.kirby.tools](https://hub.kirby.tools) with the email address from your purchase, open the **Upgrade Discount** on your license card, and click **Upgrade Now**: the plugin's buy page opens the checkout with your discount code applied, at the discount it was created with. Each license gets one single-use code, for its own plugin.
 
 ::callout{icon="i-ri-arrow-up-circle-line" to="/upgrading-to-kirby-6"}
-**Upgrading to Kirby 6** lists the PHP versions, the license, and the blueprint change for each plugin.
+**Upgrading to Kirby 6** lists the PHP version, the license, and the blueprint change for each plugin.
 ::
 
 ## Updates and Upgrades
 
-An update is a minor or patch release of a major your license covers – bug fixes, security patches, and new features. `composer update` installs it at no cost.
+An update is a release of any major your license covers, at no cost. `composer update` installs bug fixes, security patches, and new features. A new major needs its own version constraint: `composer require johannschopplich/kirby-copilot:^3` moves Copilot from v2 to v3.
 
 An upgrade moves to a major your generation doesn't cover, usually the one for a new Kirby version. You buy a license of the current generation, at the upgrade discount if you hold an older one.
 
