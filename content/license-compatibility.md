@@ -12,6 +12,8 @@ Every Kirby Tools license belongs to a generation, set by the date you bought it
 | Gen 2      | December 1, 2024 – July 31, 2026 | Kirby 4 & 5    |
 | Gen 1      | Before December 1, 2024          | Kirby 4        |
 
+All dates on this page are in UTC.
+
 A newer generation covers every plugin version an older one does. Updates within the versions your license covers are free. A Generation 1 or Generation 2 license upgrades to Generation 3 at a [discount](#upgrade-discount).
 
 ::card{title="Manage Your Licenses" icon="i-ri-key-2-line" to="https://hub.kirby.tools" target="\_blank"}
