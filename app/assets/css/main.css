@@ -107,6 +107,11 @@
   --illustration-primary: var(--ui-color-primary-400);
 }
 
+/* Paddle's checkout is a light document: in a dark frame, Chrome paints it an opaque white backdrop. */
+iframe.paddle-frame {
+  color-scheme: light;
+}
+
 main :is(h1, h2[data-slot='title']):not(.panel-mock *) {
   font-family: var(--font-display);
   font-weight: 400;
