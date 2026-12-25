@@ -32,6 +32,7 @@ const latestReleaseUrl = computed(() =>
   <div class="min-h-screen xl:grid xl:grid-cols-2">
     <UPageSection
       :title="page.title"
+      :as="{ title: 'h1' }"
       :description="page.description"
       orientation="vertical"
       :ui="{

@@ -66,6 +66,7 @@ const [DefinePricingPlanTemplate, ReusePricingPlanTemplate] = createReusableTemp
   <div v-if="page">
     <UPageSection
       :title="page.hero.title"
+      :as="{ title: 'h1' }"
       :description="page.hero.description"
       :ui="{ container: 'py-16 sm:py-16 lg:py-16' }"
     />
