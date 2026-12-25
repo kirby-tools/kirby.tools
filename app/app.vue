@@ -63,6 +63,8 @@ useSeoMeta({
 
 <template>
   <UApp>
+    <NuxtRouteAnnouncer />
+
     <AppHeader v-if="!route.meta.standalone" />
 
     <NuxtLayout>
