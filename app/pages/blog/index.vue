@@ -1,12 +1,6 @@
 <script setup lang="ts">
 import type { ProductTile } from '~/utils/product-tile'
 
-const SPRING_TRANSITION = {
-  type: 'spring',
-  stiffness: 300,
-  damping: 30,
-} as const
-
 const route = useRoute()
 
 const { data: page } = await useAsyncData('blog', () => queryCollection('blog').first())
@@ -55,7 +49,7 @@ function productTileClass(tile?: ProductTile) {
 </script>
 
 <template>
-  <main v-if="page" class="relative flex min-h-[calc(100vh-var(--ui-header-height))] flex-col">
+  <div v-if="page" class="relative flex min-h-[calc(100vh-var(--ui-header-height))] flex-col">
     <UPageHero :ui="{ container: 'relative py-10 sm:py-16 lg:py-24' }">
       <template #top>
         <BackgroundContainerRules />
@@ -75,12 +69,9 @@ function productTileClass(tile?: ProductTile) {
     <UPageBody class="my-0! border-y border-default py-0!">
       <div class="mx-auto max-w-(--ui-container)">
         <div class="border-default lg:-mx-px lg:border-x">
-          <Motion
+          <div
             v-if="latestPost"
-            :initial="{ opacity: 0, y: 12 }"
-            :animate="{ opacity: 1, y: 0 }"
-            :transition="SPRING_TRANSITION"
-            class="border-b border-default"
+            class="animate-[post-enter_400ms_ease-out_backwards] border-b border-default motion-reduce:animate-none"
           >
             <NuxtLink
               :to="latestPost.path"
@@ -120,16 +111,14 @@ function productTileClass(tile?: ProductTile) {
                 </span>
               </div>
             </NuxtLink>
-          </Motion>
+          </div>
 
           <div class="grid sm:grid-cols-2 lg:grid-cols-3">
-            <Motion
+            <div
               v-for="(post, index) in olderPosts"
               :key="post.path"
-              :initial="{ opacity: 0, y: 12 }"
-              :animate="{ opacity: 1, y: 0 }"
-              :transition="{ ...SPRING_TRANSITION, delay: (index + 1) * 0.05 }"
-              class="-mb-px border-b border-default sm:border-r sm:nth-[2n]:border-r-0 lg:nth-[2n]:border-r lg:nth-[3n]:border-r-0"
+              class="-mb-px animate-[post-enter_400ms_ease-out_backwards] border-b border-default motion-reduce:animate-none sm:border-r sm:nth-[2n]:border-r-0 lg:nth-[2n]:border-r lg:nth-[3n]:border-r-0"
+              :style="{ animationDelay: `${(index + 1) * 50}ms` }"
             >
               <NuxtLink
                 :to="post.path"
@@ -157,7 +146,7 @@ function productTileClass(tile?: ProductTile) {
                   {{ post.description }}
                 </p>
               </NuxtLink>
-            </Motion>
+            </div>
           </div>
         </div>
       </div>
@@ -166,5 +155,14 @@ function productTileClass(tile?: ProductTile) {
     <div class="relative min-h-24 grow">
       <BackgroundContainerRules />
     </div>
-  </main>
+  </div>
 </template>
+
+<style>
+@keyframes post-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+</style>
