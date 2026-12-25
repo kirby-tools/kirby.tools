@@ -64,10 +64,10 @@ const isWide = computed(() => props.format === 'og')
         name="i-tools-logo"
         class="order-2 -mr-[6px] size-20 shrink-0 text-(--social-card-logo-color)"
       />
-      <div v-else class="order-1 flex items-center gap-5">
-        <UIcon name="i-tools-logo" class="-ml-[5px] size-16 text-(--social-card-logo-color)" />
+      <div v-else class="order-1 flex items-center gap-[14px]">
+        <UIcon name="i-tools-logo" class="-ml-[3px] size-11 text-(--social-card-logo-color)" />
         <span
-          class="text-[44px] leading-none font-medium text-(--social-card-muted-color) [text-box:trim-both_cap_alphabetic]"
+          class="text-[32px] leading-none font-semibold text-(--social-card-muted-color) [text-box:trim-both_cap_alphabetic]"
         >
           Kirby Tools
         </span>
