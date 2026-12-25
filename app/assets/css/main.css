@@ -8,6 +8,8 @@
 :root {
   --ui-radius: 0;
 
+  color-scheme: light;
+
   --illustration-ink: var(--ui-text-highlighted);
   --illustration-paper: var(--ui-bg);
   --illustration-highlight: var(--ui-text-dimmed);
@@ -98,6 +100,8 @@
 }
 
 .dark {
+  color-scheme: dark;
+
   --ui-bg: var(--ui-color-neutral-950);
 
   --illustration-primary: var(--ui-color-primary-400);
