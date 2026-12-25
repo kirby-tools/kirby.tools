@@ -77,7 +77,7 @@ const isWide = computed(() => props.format === 'og')
     <!-- The frame keeps its height, so a Tagline that wraps takes its room from the header and lifts the title. -->
     <div
       class="flex-none rounded-t-[12px] border-b-0 border-transparent shadow-[0_0_140px] shadow-primary-500/30"
-      :class="isWide ? 'mx-[75px] h-[380px] border-4' : 'mx-[100px] h-[640px] border-6'"
+      :class="isWide ? 'mx-[75px] h-[410px] border-4' : 'mx-[100px] h-[640px] border-6'"
     >
       <!-- Chrome clips each layer on its own and leaves a light seam in the corners; a no-op mask clips the subtree in one pass. -->
       <div
