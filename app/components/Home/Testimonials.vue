@@ -70,8 +70,17 @@ function alignAfterFade(viewSize: number) {
           :alt="item.brand"
           :width="item.width"
           :height="item.height"
+          :provider="item.logo.light.endsWith('.svg') ? 'none' : undefined"
+          loading="lazy"
         />
-        <img v-else :src="item.logo" :alt="item.brand" :width="item.width" :height="item.height" />
+        <img
+          v-else
+          :src="item.logo"
+          :alt="item.brand"
+          :width="item.width"
+          :height="item.height"
+          loading="lazy"
+        />
       </span>
     </UCarousel>
   </div>
