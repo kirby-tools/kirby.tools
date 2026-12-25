@@ -302,7 +302,7 @@ export default defineNuxtConfig({
     '/_nuxt/builds/meta/**': {
       headers: { 'Cache-Control': IMMUTABLE_CACHE_CONTROL },
     },
-    '/_fonts/**': { headers: { 'Cache-Control': IMMUTABLE_CACHE_CONTROL } },
+    '/_nuxt/fonts/**': { headers: { 'Cache-Control': IMMUTABLE_CACHE_CONTROL } },
     '/__nuxt_content/**': {
       headers: { 'Cache-Control': IMMUTABLE_CACHE_CONTROL },
     },
