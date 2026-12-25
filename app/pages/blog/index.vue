@@ -5,7 +5,10 @@ const route = useRoute()
 
 const { data: page } = await useAsyncData('blog', () => queryCollection('blog').first())
 const { data: posts } = await useAsyncData(route.path, () =>
-  queryCollection('posts').order('date', 'DESC').all(),
+  queryCollection('posts')
+    .select('path', 'title', 'description', 'date', 'product')
+    .order('date', 'DESC')
+    .all(),
 )
 
 useSeoMeta({
