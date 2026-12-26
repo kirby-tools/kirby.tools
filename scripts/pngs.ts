@@ -35,7 +35,18 @@ page.on('console', (message) => {
   if (message.type() === 'error') console.error(`[chrome] ${message.text()}`)
 })
 
+const failedRequests = new Set<string>()
+page.on('requestfailed', (request) => {
+  const reason = request.failure()?.errorText
+  // Chromium also aborts requests a navigation cancels and fonts that already returned a 404.
+  if (reason !== 'net::ERR_ABORTED') failedRequests.add(`${request.url()} – ${reason}`)
+})
+page.on('response', (response) => {
+  if (response.status() >= 400) failedRequests.add(`${response.url()} – HTTP ${response.status()}`)
+})
+
 async function capture(url: string, selector: string, path: string) {
+  failedRequests.clear()
   await page.goto(`${origin}${url}`)
   // A Mock draws some of its state on mount, such as the outlines of the fields a prompt writes to.
   await page.waitForFunction('window.useNuxtApp?.().isHydrating === false')
@@ -44,6 +55,11 @@ async function capture(url: string, selector: string, path: string) {
     // Two frames: the first schedules the paint, the second runs after it.
     await new Promise((settle) => requestAnimationFrame(() => requestAnimationFrame(settle)))
   })
+  if (failedRequests.size > 0) {
+    throw new Error(
+      `${url}: ${failedRequests.size} resource(s) failed to load:\n${Array.from(failedRequests, (entry) => `  ${entry}`).join('\n')}`,
+    )
+  }
   await page.locator(selector).screenshot({
     path: resolve(publicDirectory, `.${path}`),
     type: 'png',
