@@ -38,7 +38,7 @@ page.on('console', (message) => {
 const failedRequests = new Set<string>()
 page.on('requestfailed', (request) => {
   const reason = request.failure()?.errorText
-  // Chromium also aborts requests a navigation cancels and fonts that already returned a 404.
+  // Chromium aborts requests a navigation cancels.
   if (reason !== 'net::ERR_ABORTED') failedRequests.add(`${request.url()} – ${reason}`)
 })
 page.on('response', (response) => {
