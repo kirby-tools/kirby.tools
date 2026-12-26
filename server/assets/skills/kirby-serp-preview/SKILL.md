@@ -35,7 +35,7 @@ A content key takes a field name, not a query – a `{{ ... }}` there is read li
 
 ## Favicon & URL Line
 
-`faviconUrl`, `siteTitle`, and `siteUrl` accept Kirby queries. `siteUrl` defaults to the URL Kirby runs under, so a staging install sets the production URL, its subfolder included. The path of the page's preview URL below the Kirby install follows, language prefix included. A blueprint whose `options.preview` is `false` leaves the line at the site URL.
+`faviconUrl`, `siteTitle`, and `siteUrl` accept Kirby queries. Point `faviconUrl` at the site's ICO or PNG, since Google Search does not support SVG favicons. `siteUrl` defaults to the URL Kirby runs under, so a staging install sets the production URL, its subfolder included. The path of the page's preview URL below the Kirby install follows, language prefix included. A blueprint whose `options.preview` is `false` leaves the line at the site URL.
 
 ```yaml [site/blueprints/pages/default.yml]
 fields:
