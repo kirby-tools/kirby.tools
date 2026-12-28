@@ -90,3 +90,7 @@ _Avoid_: OG image, social image, header image
 **Scene Still**:
 A PNG of a Product's still Scene, without the SocialCard around it, for articles and READMEs off-site. Every Product in the Exhibition has one.
 _Avoid_: Screenshot
+
+**Slide**:
+A 16:10 PNG for the Kirby Tools project page on johann.schopplich.com, which keeps its own copy. A Product's Slide shows one component from its Scene as a Still Mock, enlarged on a flat ground in the hue of its ThemeColor. The logo Slide shows the Kirby Tools logo and name, and names the Products that have a Slide.
+_Avoid_: Fragment, project image

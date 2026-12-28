@@ -14,6 +14,8 @@ pnpm run test:types
 pnpm run format          # Oxfmt, runs separately from ESLint and before it in CI
 pnpm run lint
 pnpm kirby-panel:fetch   # after changing kirby.json or plugins.json
+pnpm docs:pngs           # needs a running `pnpm dev`; SocialCards, Scene Stills and the email logo go into public/, Slides into the git-ignored slides/
+pnpm docs:pngs slides/   # only the PNGs whose path, without public/, contains the argument
 ```
 
 ## Conventions
