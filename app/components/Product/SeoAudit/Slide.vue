@@ -1,0 +1,10 @@
+<template>
+  <PanelMock>
+    <PanelSeoAuditReportDialog
+      :ratings="SEO_RATINGS"
+      :results="SEO_RESULTS"
+      version="latest"
+      :timestamp="SEO_REPORT_TIMESTAMP"
+    />
+  </PanelMock>
+</template>

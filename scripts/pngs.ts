@@ -1,14 +1,17 @@
 import type { SocialCardFormat } from '../shared/social-card.ts'
-import { mkdir, readFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import process from 'node:process'
 import { chromium } from 'playwright-core'
 import { EXHIBITION_PRODUCT_IDS } from '../shared/exhibition.ts'
 import { PRODUCT_LIST } from '../shared/products.ts'
+import { SLIDE_IDS } from '../shared/slides.ts'
 import { SOCIAL_CARD_FORMATS, socialCardPath } from '../shared/social-card.ts'
 
 const origin = process.env.PNG_ORIGIN ?? 'http://localhost:3000'
-const publicDirectory = resolve(import.meta.dirname, '../public')
+const rootDirectory = resolve(import.meta.dirname, '..')
+const publicDirectory = resolve(rootDirectory, 'public')
+const filter = process.argv[2] ?? ''
 
 const isServerUp = await fetch(origin, { method: 'HEAD' })
   .then((response) => response.ok)
@@ -20,9 +23,6 @@ if (!isServerUp) {
   )
   process.exit(1)
 }
-
-await mkdir(resolve(publicDirectory, 'social-card'), { recursive: true })
-await mkdir(resolve(publicDirectory, 'scene-still'), { recursive: true })
 
 const browser = await chromium.launch({ channel: 'chrome' })
 const page = await browser.newPage({
@@ -36,6 +36,7 @@ page.on('console', (message) => {
 })
 
 const failedRequests = new Set<string>()
+let pngCount = 0
 page.on('requestfailed', (request) => {
   const reason = request.failure()?.errorText
   // Chromium aborts requests a navigation cancels.
@@ -45,7 +46,8 @@ page.on('response', (response) => {
   if (response.status() >= 400) failedRequests.add(`${response.url()} – HTTP ${response.status()}`)
 })
 
-async function capture(url: string, selector: string, path: string) {
+async function capture(url: string, selector: string, path: string, directory = publicDirectory) {
+  if (!path.includes(filter)) return
   failedRequests.clear()
   await page.goto(`${origin}${url}`)
   // A Mock draws some of its state on mount, such as the outlines of the fields a prompt writes to.
@@ -61,11 +63,12 @@ async function capture(url: string, selector: string, path: string) {
     )
   }
   await page.locator(selector).screenshot({
-    path: resolve(publicDirectory, `.${path}`),
+    path: resolve(directory, `.${path}`),
     type: 'png',
     style: '#nuxt-devtools-container, devframes-onboard { display: none; }',
   })
   console.log(path)
+  pngCount++
 }
 
 for (const { id: productId } of PRODUCT_LIST) {
@@ -82,15 +85,28 @@ for (const productId of EXHIBITION_PRODUCT_IDS) {
   await capture(`/${productId}/scene-still`, '.scene-still', `/scene-still/${productId}.png`)
 }
 
+for (const slideId of SLIDE_IDS) {
+  await capture(`/slide/${slideId}`, '.slide', `/slides/${slideId}.png`, rootDirectory)
+}
+
 // Mail clients don't render SVG, so the emails load the logo as a PNG, white for their dark ground.
-const logoSvg = await readFile(resolve(import.meta.dirname, '../app/assets/icons/logo.svg'), 'utf8')
-const logoPage = await browser.newPage()
-await logoPage.setContent(logoSvg.replace('stroke="currentColor"', 'stroke="#fff"'))
-await logoPage.locator('svg').screenshot({
-  path: resolve(publicDirectory, 'logo-white-64w.png'),
-  omitBackground: true,
-  style: 'svg { display: block; width: 64px; height: 64px; }',
-})
-console.log('/logo-white-64w.png')
+const logoPath = '/logo-white-64w.png'
+if (logoPath.includes(filter)) {
+  const logoSvg = await readFile(resolve(rootDirectory, 'app/assets/icons/logo.svg'), 'utf8')
+  const logoPage = await browser.newPage()
+  await logoPage.setContent(logoSvg.replace('stroke="currentColor"', 'stroke="#fff"'))
+  await logoPage.locator('svg').screenshot({
+    path: resolve(publicDirectory, `.${logoPath}`),
+    omitBackground: true,
+    style: 'svg { display: block; width: 64px; height: 64px; }',
+  })
+  console.log(logoPath)
+  pngCount++
+}
 
 await browser.close()
+
+if (pngCount === 0) {
+  console.error(`No PNG path contains "${filter}".`)
+  process.exit(1)
+}
