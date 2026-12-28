@@ -105,7 +105,7 @@ Kirby Tools is built on [Kirby](https://getkirby.com) – with gratitude to the 
               class="top-0 left-[calc(100%+1px)] max-lg:hidden"
             />
             <div v-for="group in groups" :key="group.label">
-              <h3 class="font-mono text-xs tracking-widest text-dimmed uppercase">
+              <h3 class="text-xs font-semibold text-highlighted">
                 {{ group.label }}
               </h3>
               <ul class="mt-6 space-y-4">
@@ -133,7 +133,7 @@ Kirby Tools is built on [Kirby](https://getkirby.com) – with gratitude to the 
         </div>
 
         <div class="flex items-center justify-between gap-x-3 px-4 sm:px-6 lg:px-8">
-          <p class="py-4 font-mono text-xs text-muted">
+          <p class="py-4 text-xs text-muted">
             © {{ new Date().getFullYear() }}
             <NuxtLink to="https://byjohann.link" target="_blank" class="text-highlighted"
               >Johann Schopplich</NuxtLink
