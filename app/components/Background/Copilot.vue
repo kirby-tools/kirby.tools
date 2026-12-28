@@ -86,4 +86,22 @@ const MAX_ROW_COUNT = 32
     transparent calc(50% + var(--end-offset))
   );
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .background-copilot-row {
+    animation: background-copilot-grow 1000ms cubic-bezier(0.16, 1, 0.3, 1)
+      calc(300ms * var(--progress)) backwards;
+  }
+}
+
+/* `clip-path` does not animate to its initial `none`, so the end state is written out. */
+@keyframes background-copilot-grow {
+  from {
+    clip-path: inset(0 calc(50% - var(--half-gap)));
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
 </style>
