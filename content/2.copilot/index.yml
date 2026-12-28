@@ -9,7 +9,7 @@ hero:
     color: neutral
     variant: solid
   title: Generate With AI<br> in the Kirby Panel
-  description: Whole layouts from your own blocks, custom blocks included. Refine or extend<br class="hidden lg:block"> the selected text from the toolbar, or take an inline suggestion as you type.
+  description: Whole layouts from your own blocks, custom blocks<br class="hidden sm:block"> included. Refine or extend the selected text from<br class="hidden sm:block"> the toolbar, or take an inline suggestion as you type.
   links:
     - label: Try Copilot Yourself
       trailingIcon: i-ri-arrow-right-line

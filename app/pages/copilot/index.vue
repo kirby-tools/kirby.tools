@@ -5,9 +5,7 @@ const page = await useProductPage()
 <template>
   <PagesProduct :page="page!">
     <template #hero>
-      <div class="absolute inset-0 z-[-1] flex items-start justify-center overflow-hidden">
-        <BackgroundCopilot class="h-full w-full scale-[2] transform lg:scale-[1.2]" />
-      </div>
+      <BackgroundCopilot />
     </template>
 
     <template #mock-follow-ups>
