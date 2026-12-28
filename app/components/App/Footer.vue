@@ -133,7 +133,7 @@ Kirby Tools is built on [Kirby](https://getkirby.com) – with gratitude to the 
         </div>
 
         <div class="flex items-center justify-between gap-x-3 px-4 sm:px-6 lg:px-8">
-          <p class="py-4 text-xs text-muted">
+          <p class="py-4 text-sm text-muted">
             © {{ new Date().getFullYear() }}
             <NuxtLink to="https://byjohann.link" target="_blank" class="text-highlighted"
               >Johann Schopplich</NuxtLink
