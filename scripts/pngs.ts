@@ -25,30 +25,33 @@ if (!isServerUp) {
 }
 
 const browser = await chromium.launch({ channel: 'chrome' })
-const page = await browser.newPage({
-  viewport: SOCIAL_CARD_FORMATS['4x3'],
-  deviceScaleFactor: 2,
-  colorScheme: 'light',
-})
-page.on('pageerror', (error) => console.error(`[chrome] ${error.message}`))
-page.on('console', (message) => {
-  if (message.type() === 'error') console.error(`[chrome] ${message.text()}`)
-})
-
-const failedRequests = new Set<string>()
 let pngCount = 0
-page.on('requestfailed', (request) => {
-  const reason = request.failure()?.errorText
-  // Chromium aborts requests a navigation cancels.
-  if (reason !== 'net::ERR_ABORTED') failedRequests.add(`${request.url()} – ${reason}`)
-})
-page.on('response', (response) => {
-  if (response.status() >= 400) failedRequests.add(`${response.url()} – HTTP ${response.status()}`)
-})
 
 async function capture(url: string, selector: string, path: string, directory = publicDirectory) {
   if (!path.includes(filter)) return
-  failedRequests.clear()
+
+  // A page of its own: Chrome spaces the letters of a system font by what its page drew before.
+  const page = await browser.newPage({
+    viewport: { width: 1600, height: 1200 },
+    deviceScaleFactor: 2,
+    colorScheme: 'light',
+  })
+  page.on('pageerror', (error) => console.error(`[chrome] ${error.message}`))
+  page.on('console', (message) => {
+    if (message.type() === 'error') console.error(`[chrome] ${message.text()}`)
+  })
+
+  const failedRequests = new Set<string>()
+  page.on('requestfailed', (request) => {
+    const reason = request.failure()?.errorText
+    // A reload by the dev server aborts the requests in flight.
+    if (reason !== 'net::ERR_ABORTED') failedRequests.add(`${request.url()} – ${reason}`)
+  })
+  page.on('response', (response) => {
+    if (response.status() >= 400)
+      failedRequests.add(`${response.url()} – HTTP ${response.status()}`)
+  })
+
   await page.goto(`${origin}${url}`)
   // A Mock draws some of its state on mount, such as the outlines of the fields a prompt writes to.
   await page.waitForFunction('window.useNuxtApp?.().isHydrating === false')
@@ -67,6 +70,7 @@ async function capture(url: string, selector: string, path: string, directory = 
     type: 'png',
     style: '#nuxt-devtools-container, devframes-onboard { display: none; }',
   })
+  await page.close()
   console.log(path)
   pngCount++
 }
