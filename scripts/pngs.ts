@@ -1,4 +1,3 @@
-import type { SocialCardFormat } from '../shared/social-card.ts'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import process from 'node:process'
@@ -6,7 +5,7 @@ import { chromium } from 'playwright-core'
 import { EXHIBITION_PRODUCT_IDS } from '../shared/exhibition.ts'
 import { PRODUCT_LIST } from '../shared/products.ts'
 import { SLIDE_IDS } from '../shared/slides.ts'
-import { SOCIAL_CARD_FORMATS, socialCardPath } from '../shared/social-card.ts'
+import { socialCardPath } from '../shared/social-card.ts'
 
 const origin = process.env.PNG_ORIGIN ?? 'http://localhost:3000'
 const rootDirectory = resolve(import.meta.dirname, '..')
@@ -76,13 +75,7 @@ async function capture(url: string, selector: string, path: string, directory = 
 }
 
 for (const { id: productId } of PRODUCT_LIST) {
-  for (const format of Object.keys(SOCIAL_CARD_FORMATS) as SocialCardFormat[]) {
-    await capture(
-      `/${productId}/social-card?format=${format}`,
-      '.social-card',
-      socialCardPath(productId, format),
-    )
-  }
+  await capture(`/${productId}/social-card`, '.social-card', socialCardPath(productId))
 }
 
 for (const productId of EXHIBITION_PRODUCT_IDS) {

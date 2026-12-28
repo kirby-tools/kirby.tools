@@ -1,31 +1,24 @@
 <script setup lang="ts">
 import type { ProductId } from '#shared/products'
-import type { SocialCardFormat } from '#shared/social-card'
 import { isExhibitionProductId } from '#shared/exhibition'
 import { PRODUCTS } from '#shared/products'
-import { SOCIAL_CARD_FORMATS } from '#shared/social-card'
+import { SOCIAL_CARD_SIZE } from '#shared/social-card'
 
-const props = withDefaults(
-  defineProps<{
-    productId: ProductId
-    format?: SocialCardFormat
-  }>(),
-  { format: 'og' },
-)
+const props = defineProps<{
+  productId: ProductId
+}>()
 
 provide(panelMockInertKey, true)
 provide(panelMockFramedKey, true)
 provide(sceneInPngKey, true)
 
 const product = computed(() => PRODUCTS[props.productId])
-const size = computed(() => SOCIAL_CARD_FORMATS[props.format])
-const isWide = computed(() => props.format === 'og')
 </script>
 
 <template>
   <div
     class="social-card relative isolate flex flex-col overflow-hidden font-sans"
-    :style="{ width: `${size.width}px`, height: `${size.height}px` }"
+    :style="{ width: `${SOCIAL_CARD_SIZE.width}px`, height: `${SOCIAL_CARD_SIZE.height}px` }"
   >
     <!-- Full height, so the header doesn't darken between the light at the top and the frame. -->
     <div class="social-card-wash absolute inset-0 -z-10 opacity-80" />
@@ -33,61 +26,34 @@ const isWide = computed(() => props.format === 'og')
       class="absolute inset-x-0 top-0 -z-10 h-px bg-linear-to-r from-transparent via-primary-300 to-transparent"
     />
 
-    <div
-      class="flex min-h-0 flex-1"
-      :class="
-        isWide
-          ? 'flex-row items-center justify-between px-[75px]'
-          : 'flex-col items-start justify-between px-[100px] py-[80px]'
-      "
-    >
-      <div
-        class="flex min-w-0 flex-col"
-        :class="isWide ? 'order-1 flex-1 gap-[24px]' : 'order-2 gap-[40px]'"
-      >
+    <div class="flex min-h-0 flex-1 flex-row items-center justify-between px-[75px]">
+      <div class="flex min-w-0 flex-1 flex-col gap-[24px]">
         <h1
-          class="leading-none font-semibold tracking-[-0.02em] text-primary-100 [text-box:trim-both_cap_alphabetic]"
-          :class="isWide ? 'text-[56px]' : 'text-[100px]'"
+          class="text-[56px] leading-none font-semibold tracking-[-0.02em] text-primary-100 [text-box:trim-both_cap_alphabetic]"
         >
           {{ product.name }}
         </h1>
         <p
-          class="font-normal text-pretty whitespace-pre-line text-(--social-card-muted-color) [text-box:trim-both_cap_alphabetic]"
-          :class="isWide ? 'text-[32px] leading-[1.15]' : 'text-5xl leading-tight'"
+          class="text-[32px] leading-[1.15] font-normal text-pretty whitespace-pre-line text-(--social-card-muted-color) [text-box:trim-both_cap_alphabetic]"
         >
           {{ product.tagline.join('\n') }}
         </p>
       </div>
-      <!-- The negative margins align the hexagon's ink, not its box, with the frame. -->
+      <!-- The negative margin aligns the hexagon's ink, not its box, with the frame. -->
       <UIcon
-        v-if="isWide"
         name="i-tools-logo"
-        class="order-2 -mr-[6px] size-20 shrink-0 text-(--social-card-logo-color)"
+        class="-mr-[6px] size-20 shrink-0 text-(--social-card-logo-color)"
       />
-      <div v-else class="order-1 flex items-center gap-[14px]">
-        <UIcon name="i-tools-logo" class="-ml-[3px] size-11 text-(--social-card-logo-color)" />
-        <span
-          class="text-[32px] leading-none font-semibold text-(--social-card-muted-color) [text-box:trim-both_cap_alphabetic]"
-        >
-          Kirby Tools
-        </span>
-      </div>
     </div>
 
     <!-- The frame keeps its height, so a Tagline that wraps takes its room from the header and lifts the title. -->
     <div
-      class="flex-none rounded-t-[12px] border-b-0 border-transparent shadow-[0_0_140px] shadow-primary-500/30"
-      :class="isWide ? 'mx-[75px] h-[400px] border-4' : 'mx-[100px] h-[640px] border-6'"
+      class="mx-[75px] h-[400px] flex-none rounded-t-[12px] border-4 border-b-0 border-transparent shadow-[0_0_140px] shadow-primary-500/30"
     >
       <!-- Chrome clips each layer on its own and leaves a light seam in the corners; a no-op mask clips the subtree in one pass. -->
-      <div
-        class="relative h-full overflow-hidden mask-[linear-gradient(#000_0_0)]"
-        :class="isWide ? 'rounded-t-[8px]' : 'rounded-t-[6px]'"
-      >
-        <div class="h-full" :style="{ zoom: isWide ? 1 : 1.4 }">
-          <component :is="EXHIBITION_SCENES[productId]" v-if="isExhibitionProductId(productId)" />
-          <SocialCardCode v-else v-bind="SOCIAL_CARD_CODE[productId]" />
-        </div>
+      <div class="relative h-full overflow-hidden rounded-t-[8px] mask-[linear-gradient(#000_0_0)]">
+        <component :is="EXHIBITION_SCENES[productId]" v-if="isExhibitionProductId(productId)" />
+        <SocialCardCode v-else v-bind="SOCIAL_CARD_CODE[productId]" />
         <div class="absolute inset-x-0 bottom-0 h-14 bg-linear-to-b from-transparent to-black/50" />
       </div>
     </div>

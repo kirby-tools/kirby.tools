@@ -72,7 +72,7 @@ A browser window around Mocks and Chats, its tabs standing in for a Mock's chrom
 _Avoid_: Browser frame, chrome, tab bar
 
 **Tagline**:
-The short pitch of a Product, one line or two, that the SocialCard sets line for line in both formats. It says what the Plugin does; it does not repeat the Product's name. The short menu line next to a Product's name is its description, not its Tagline.
+The short pitch of a Product, one line or two, that the SocialCard sets line for line. It says what the Plugin does; it does not repeat the Product's name. The short menu line next to a Product's name is its description, not its Tagline.
 _Avoid_: Subtitle, subline, claim, slogan
 
 **FeatureCard**:
@@ -84,7 +84,7 @@ The three lines under a Product on the home page, each a name and one sentence. 
 _Avoid_: Feature bullets, highlights, key features
 
 **SocialCard**:
-A PNG rendered from the site's own components for sharing off-site. Every Product has one, in the Open Graph format and in 4:3. The SocialCard of a Product in the Exhibition shows its Scene; any other Product's shows a file the developer writes beside what its Plugin renders from it for the Exhibition's page. The share image of any other page is not a SocialCard.
+A PNG rendered from the site's own components for sharing off-site. Every Product has one, in the Open Graph format. The SocialCard of a Product in the Exhibition shows its Scene; any other Product's shows a file the developer writes beside what its Plugin renders from it for the Exhibition's page. The share image of any other page is not a SocialCard.
 _Avoid_: OG image, social image, header image
 
 **Scene Still**:
