@@ -30,7 +30,7 @@ function productColor(item: Product) {
 <template>
   <div class="w-[min(34rem,calc(100vw-2rem))] divide-y divide-default">
     <div v-for="group in groups" :key="group.id" class="p-2">
-      <p :id="group.id" class="px-3 py-1.5 text-xs font-semibold text-highlighted">
+      <p :id="group.id" class="px-3 py-1.5 text-sm font-semibold text-highlighted">
         {{ group.label }}
       </p>
       <ul :aria-labelledby="group.id" class="grid gap-2 sm:grid-cols-2">

@@ -105,7 +105,7 @@ Kirby Tools is built on [Kirby](https://getkirby.com) – with gratitude to the 
               class="top-0 left-[calc(100%+1px)] max-lg:hidden"
             />
             <div v-for="group in groups" :key="group.label">
-              <h3 class="text-xs font-semibold text-highlighted">
+              <h3 class="text-sm font-semibold text-highlighted">
                 {{ group.label }}
               </h3>
               <ul class="mt-6 space-y-4">
