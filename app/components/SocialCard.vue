@@ -17,26 +17,25 @@ const product = computed(() => PRODUCTS[props.productId])
 
 <template>
   <div
-    class="social-card relative isolate flex flex-col overflow-hidden font-sans"
+    class="social-card relative flex flex-col overflow-hidden font-sans"
     :style="{ width: `${SOCIAL_CARD_SIZE.width}px`, height: `${SOCIAL_CARD_SIZE.height}px` }"
   >
-    <!-- Full height, so the header doesn't darken between the light at the top and the frame. -->
-    <div class="social-card-wash absolute inset-0 -z-10 opacity-80" />
     <div
-      class="absolute inset-x-0 top-0 -z-10 h-px bg-linear-to-r from-transparent via-primary-300 to-transparent"
+      class="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary-300 to-transparent"
     />
 
-    <div class="flex min-h-0 flex-1 flex-row items-center justify-between px-[75px]">
+    <!-- The top padding sets the title and Tagline closer to the frame than to the top edge, so they belong to what it shows. -->
+    <div class="flex min-h-0 flex-1 flex-row items-center justify-between px-[75px] pt-[30px]">
       <div class="flex min-w-0 flex-1 flex-col gap-[24px]">
         <h1
-          class="text-[56px] leading-none font-semibold tracking-[-0.02em] text-primary-100 [text-box:trim-both_cap_alphabetic]"
+          class="text-[48px] leading-none font-semibold tracking-[-0.02em] text-primary-100 [text-box:trim-both_cap_alphabetic]"
         >
           {{ product.name }}
         </h1>
         <p
-          class="text-[32px] leading-[1.15] font-normal text-pretty whitespace-pre-line text-(--social-card-muted-color) [text-box:trim-both_cap_alphabetic]"
+          class="text-[28px] leading-tight font-normal text-(--social-card-muted-color) [text-box:trim-both_cap_alphabetic]"
         >
-          {{ product.tagline.join('\n') }}
+          {{ product.tagline }}
         </p>
       </div>
       <!-- The negative margin aligns the hexagon's ink, not its box, with the frame. -->
@@ -46,9 +45,8 @@ const product = computed(() => PRODUCTS[props.productId])
       />
     </div>
 
-    <!-- The frame keeps its height, so a Tagline that wraps takes its room from the header and lifts the title. -->
     <div
-      class="mx-[75px] h-[400px] flex-none rounded-t-[12px] border-4 border-b-0 border-transparent shadow-[0_0_140px] shadow-primary-500/30"
+      class="mx-[75px] h-[400px] flex-none rounded-t-[12px] border-4 border-b-0 border-transparent shadow-[0_0_170px] shadow-primary-500/42"
     >
       <!-- Chrome clips each layer on its own and leaves a light seam in the corners; a no-op mask clips the subtree in one pass. -->
       <div class="relative h-full overflow-hidden rounded-t-[8px] mask-[linear-gradient(#000_0_0)]">
@@ -62,35 +60,14 @@ const product = computed(() => PRODUCTS[props.productId])
 
 <style>
 .social-card {
-  --social-card-wash-color: oklch(from var(--ui-color-primary-700) l calc(c * 0.7) h);
   /* Below the title's chroma, so it recedes behind the title. */
   --social-card-muted-color: oklch(
     from var(--ui-color-primary-200) calc(l * 0.94) calc(c * 0.45) h
   );
-  /* Desaturated toward the wash, so the logo sits in the field rather than standing out beside the near-neutral text. */
+  /* Desaturated toward the ground, so the logo sits in it rather than standing out beside the near-neutral text. */
   --social-card-logo-color: oklch(from var(--ui-color-primary-400) l calc(c * 0.6) h);
-  /* The ground keeps the product's hue, so the wash fades into a shade of it rather than a neutral black. */
-  background: oklch(from var(--ui-color-primary-950) calc(l * 0.72) calc(c * 0.55) h);
-}
-
-/* Eased stops, since a linear ramp's kink where it ends reads as an edge. Stops from Andreas Larsen's "Easing Linear Gradients" on CSS-Tricks. */
-.social-card-wash {
-  background-image: linear-gradient(
-    to bottom,
-    oklch(from var(--social-card-wash-color) l c h / 0.8) 0%,
-    oklch(from var(--social-card-wash-color) l c h / 0.59) 19%,
-    oklch(from var(--social-card-wash-color) l c h / 0.433) 34%,
-    oklch(from var(--social-card-wash-color) l c h / 0.306) 47%,
-    oklch(from var(--social-card-wash-color) l c h / 0.222) 56.5%,
-    oklch(from var(--social-card-wash-color) l c h / 0.155) 65%,
-    oklch(from var(--social-card-wash-color) l c h / 0.101) 73%,
-    oklch(from var(--social-card-wash-color) l c h / 0.06) 80.2%,
-    oklch(from var(--social-card-wash-color) l c h / 0.034) 86.1%,
-    oklch(from var(--social-card-wash-color) l c h / 0.017) 91%,
-    oklch(from var(--social-card-wash-color) l c h / 0.006) 95.2%,
-    oklch(from var(--social-card-wash-color) l c h / 0.002) 98.2%,
-    transparent 100%
-  );
+  /* Flat and at one lightness for every hue, so the only light on the card comes from the Panel's glow. */
+  background: oklch(from var(--ui-color-primary-900) 33% calc(c * 0.8) h);
 }
 
 /* Rendered larger without reflowing, so the columns keep their layout. */

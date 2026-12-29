@@ -72,7 +72,7 @@ A browser window around Mocks and Chats, its tabs standing in for a Mock's chrom
 _Avoid_: Browser frame, chrome, tab bar
 
 **Tagline**:
-The short pitch of a Product, one line or two, that the SocialCard sets line for line. It says what the Plugin does; it does not repeat the Product's name. The short menu line next to a Product's name is its description, not its Tagline.
+The short pitch of a Product, set on one line of the SocialCard. It says what the Plugin does; it does not repeat the Product's name. The short menu line next to a Product's name is its description, not its Tagline.
 _Avoid_: Subtitle, subline, claim, slogan
 
 **FeatureCard**:
