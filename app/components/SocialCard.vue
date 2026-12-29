@@ -24,7 +24,7 @@ const product = computed(() => PRODUCTS[props.productId])
       class="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary-300 to-transparent"
     />
 
-    <!-- The top padding sets the title and Tagline closer to the frame than to the top edge, so they belong to what it shows. -->
+    <!-- The top padding sets the title as far from the top edge as from the side, and the Tagline closer to the frame, so both belong to what it shows. -->
     <div class="flex min-h-0 flex-1 flex-row items-center justify-between px-[75px] pt-[30px]">
       <div class="flex min-w-0 flex-1 flex-col gap-[24px]">
         <h1
@@ -46,7 +46,7 @@ const product = computed(() => PRODUCTS[props.productId])
     </div>
 
     <div
-      class="mx-[75px] h-[400px] flex-none rounded-t-[12px] border-4 border-b-0 border-transparent shadow-[0_0_170px] shadow-primary-500/42"
+      class="mx-[75px] h-[430px] flex-none rounded-t-[12px] border-4 border-b-0 border-transparent shadow-[0_0_170px] shadow-primary-500/42"
     >
       <!-- Chrome clips each layer on its own and leaves a light seam in the corners; a no-op mask clips the subtree in one pass. -->
       <div class="relative h-full overflow-hidden rounded-t-[8px] mask-[linear-gradient(#000_0_0)]">
