@@ -57,9 +57,10 @@ Kirby's language view, where the button translates language variables, has no bl
 
 The defaults translate every text-like field. These settings narrow the set and compose with each other. A blueprint value replaces the global one:
 
-- `fieldTypes` – which field **types** participate. A container type opens its contents but does not translate them: Kirby's text, heading, and quote blocks hold `writer` fields, so they need both `blocks` and `writer` in the list. Kirby's `code` block is never translated.
+- `fieldTypes` – which field **types** participate. A container type opens its contents but does not translate them: Kirby's text, heading, and quote blocks hold `writer` fields, so they need both `blocks` and `writer` in the list. Kirby's `code` block and a tags field with `accept: options` are never translated.
 - `includeFields` and `excludeFields` – which **top-level** field names participate. A field nested in a block, structure, layout, or object is reached through its parent, never by its own name. Both still respect `fieldTypes`.
 - `translate: false` in a field's blueprint wins over all of the above. When a field refuses to translate and the config looks right, that flag is the first thing to check.
+- `content-translator: false` on a field keeps its value out of translation at any depth, nested fields included. Set it on a block's fields, not on the block type, and on an entries field itself, not on its inner `field`. Use it for class names and other technical values a translation would break: editors can still change them in every language, while `translate: false` disables the field in the secondary languages. An import or a batch translation still overwrites the value with the source language's; a top-level field that has to keep a value per language goes into `excludeFields`.
 - `kirbyTags` – excluded by default. Opt in per tag type, naming only the attributes that carry prose: `link: [text, title]`, `image: [alt, title, caption]`.
 
 `title` and `slug` are separate booleans, both `false` by default. `slug` is ignored on file and site models and on the home and error pages.
