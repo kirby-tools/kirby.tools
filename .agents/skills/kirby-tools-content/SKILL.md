@@ -11,9 +11,11 @@ A sentence's register follows its place. Titles and CTA labels may claim or joke
 
 An AI model is "the AI model" at its first mention in a page's description and in its body, and wherever "model" alone could be a Kirby page, file, or user model; elsewhere it is "the model", never "the AI" on its own or "LLM". The text inside a Mock is exempt. Readers know JSON, prompt, and locale, so those stand unexplained; a newer term, such as eval, gets one sentence.
 
+Where editors read – home, landing pages, the Panel, Mocks – AI goes by its product: ChatGPT, Claude, Gemini, Mistral. Where developers configure a provider, it goes by the provider: OpenAI, Anthropic, Google, Mistral. An agent is always its product.
+
 ## Blog
 
-A sentence that makes a claim carries a fact of its own, said literally; a personal beat needs none. A new post's headings carry the point – "One Line in the Blueprint", "The Verdict First" – and one that summarizes a documentation page closes on a link to it. An edit to a published post changes only the sentences it has to: its hook, its beats, its order, and its closing stay, and a heading changes only where it doesn't say what its section holds. A cost in money or data is stated plainly, and a Panel action is its full click path as the Panel labels it: **Translate → Deutsch**.
+A sentence that makes a claim carries a fact of its own, said literally, and no sentence merely announces the next. A personal beat needs none, but only the author adds one. A new post's headings carry the point – "One Line in the Blueprint", "The Verdict First" – and one that summarizes a documentation page closes on a link to it. An edit to a published post changes only the sentences it has to: its hook, its beats, its order, and its closing stay, and a heading changes only where it doesn't say what its section holds. A cost in money or data is stated plainly, and a Panel action is its full click path as the Panel labels it: **Translate → Deutsch**.
 
 A post's description is its standfirst – under the title, on the blog index, and on the share image, which clamps it to three lines, about 170 characters. It says the reader's gain in plain words and may open warm, as in "Hello, Kirby 6!".
 

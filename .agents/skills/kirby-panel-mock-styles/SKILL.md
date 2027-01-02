@@ -59,6 +59,12 @@ A Mock renders into the Stage, `.panel-mock-stage`. A rule about what the Panel 
 
 A block that departs from Kirby or the Plugin names what that side does and why the Mock differs, the way `PanelLivePreviewField.vue` does.
 
+## Controls and Tests
+
+A Mock shows every control Kirby shows at rest, hover styles included. One the Mock doesn't stage does nothing on click: that is no defect, so it is neither removed nor made inert by itself; only a Still Mock is inert, as a whole. A control Kirby shows only on hover, focus, or selection stays out unless the Mock is about it.
+
+Mock and Scene logic gets no Vitest test; its proof is the browser.
+
 ## Checking a Mock
 
 A running Plugin playground is authoritative for the Plugin's own markup and for Kirby's rendering. A divergence between a Mock and the Plugin it depicts is a finding about both repos; settle which side is wrong before patching either. Kirby's templates, props and defaults are also readable in `layers/kirby-panel/kirby`.
