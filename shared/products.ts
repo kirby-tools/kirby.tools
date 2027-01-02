@@ -11,7 +11,8 @@ export interface Product {
   /**
    * One line on the SocialCard. The Plugin's `composer.json` description, its
    * subtitle on plugins.getkirby.com and, after an emoji, its GitHub About
-   * repeat it verbatim.
+   * repeat it verbatim. The listing's subtitle, features, and images change only
+   * by email to support@getkirby.com.
    */
   tagline: string
   icon: string
